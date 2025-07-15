@@ -1,0 +1,44 @@
+package com.memoire.miabefinance.repository;
+
+import com.memoire.miabefinance.domain.Tontine;
+import java.util.List;
+import java.util.Optional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.*;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+/**
+ * Spring Data JPA repository for the Tontine entity.
+ *
+ * When extending this class, extend TontineRepositoryWithBagRelationships too.
+ * For more information refer to https://github.com/jhipster/generator-jhipster/issues/17990.
+ */
+@Repository
+public interface TontineRepository
+    extends TontineRepositoryWithBagRelationships, JpaRepository<Tontine, Long>, JpaSpecificationExecutor<Tontine> {
+    default Optional<Tontine> findOneWithEagerRelationships(Long id) {
+        return this.fetchBagRelationships(this.findOneWithToOneRelationships(id));
+    }
+
+    default List<Tontine> findAllWithEagerRelationships() {
+        return this.fetchBagRelationships(this.findAllWithToOneRelationships());
+    }
+
+    default Page<Tontine> findAllWithEagerRelationships(Pageable pageable) {
+        return this.fetchBagRelationships(this.findAllWithToOneRelationships(pageable));
+    }
+
+    @Query(
+        value = "select tontine from Tontine tontine left join fetch tontine.agence",
+        countQuery = "select count(tontine) from Tontine tontine"
+    )
+    Page<Tontine> findAllWithToOneRelationships(Pageable pageable);
+
+    @Query("select tontine from Tontine tontine left join fetch tontine.agence")
+    List<Tontine> findAllWithToOneRelationships();
+
+    @Query("select tontine from Tontine tontine left join fetch tontine.agence where tontine.id =:id")
+    Optional<Tontine> findOneWithToOneRelationships(@Param("id") Long id);
+}

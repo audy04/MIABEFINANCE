@@ -1,0 +1,12 @@
+{
+  "miabefinanceApp": {
+    "TransactionType": {
+      "null": "",
+      "DEPOT": "DEPOT",
+      "RETRAIT": "RETRAIT",
+      "COTISATION": "COTISATION",
+      "VIREMENT": "VIREMENT",
+      "REMBOURSEMENT": "REMBOURSEMENT"
+    }
+  }
+}

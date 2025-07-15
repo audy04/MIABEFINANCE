@@ -1,0 +1,32 @@
+{
+  "miabefinanceApp": {
+    "agence": {
+      "home": {
+        "title": "Agences",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Agence",
+        "createOrEditLabel": "Create or edit a Agence",
+        "search": "Search for Agence",
+        "notFound": "No Agences found"
+      },
+      "created": "A new Agence is created with identifier { param }",
+      "updated": "A Agence is updated with identifier { param }",
+      "deleted": "A Agence is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Agence { id }?"
+      },
+      "detail": {
+        "title": "Agence"
+      },
+      "id": "ID",
+      "nom": "Nom",
+      "localisation": "Localisation",
+      "codeAgence": "Code Agence",
+      "contact": "Contact",
+      "ville": "Ville",
+      "agents": "Agents",
+      "gerant": "Gerant",
+      "tontines": "Tontines"
+    }
+  }
+}

@@ -23,7 +23,7 @@ logging:
 management:
   health:
     elasticsearch:
-      enabled: false
+      enabled: true
 
 spring:
   devtools:
@@ -35,11 +35,16 @@ spring:
   jackson:
     serialization:
       indent-output: true
+
+  docker:
+    compose:
+      enabled: true
+
   datasource:
     type: com.zaxxer.hikari.HikariDataSource
     url: jdbc:postgresql://localhost:5432/miabefinance
     username: miabefinance
-    password:
+    password: admin
     hikari:
       poolName: Hikari
       auto-commit: false

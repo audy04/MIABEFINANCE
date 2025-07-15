@@ -1,0 +1,11 @@
+export enum TransactionType {
+  DEPOT = 'DEPOT',
+
+  RETRAIT = 'RETRAIT',
+
+  COTISATION = 'COTISATION',
+
+  VIREMENT = 'VIREMENT',
+
+  REMBOURSEMENT = 'REMBOURSEMENT',
+}

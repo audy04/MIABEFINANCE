@@ -1,0 +1,10 @@
+{
+  "miabefinanceApp": {
+    "ModePaiement": {
+      "null": "",
+      "FLOOZ": "FLOOZ",
+      "TMONEY": "TMONEY",
+      "VIREMENT_BANCAIRE": "VIREMENT_BANCAIRE"
+    }
+  }
+}

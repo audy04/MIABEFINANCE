@@ -50,6 +50,24 @@ public class CacheConfiguration {
             createCache(cm, com.memoire.miabefinance.domain.User.class.getName());
             createCache(cm, com.memoire.miabefinance.domain.Authority.class.getName());
             createCache(cm, com.memoire.miabefinance.domain.User.class.getName() + ".authorities");
+            createCache(cm, com.memoire.miabefinance.domain.Agence.class.getName());
+            createCache(cm, com.memoire.miabefinance.domain.Client.class.getName());
+            createCache(cm, com.memoire.miabefinance.domain.Agent.class.getName());
+            createCache(cm, com.memoire.miabefinance.domain.Gerant.class.getName());
+            createCache(cm, com.memoire.miabefinance.domain.Transaction.class.getName());
+            createCache(cm, com.memoire.miabefinance.domain.Pret.class.getName());
+            createCache(cm, com.memoire.miabefinance.domain.Tontine.class.getName());
+            createCache(cm, com.memoire.miabefinance.domain.Client.class.getName() + ".tontines");
+            createCache(cm, com.memoire.miabefinance.domain.Client.class.getName() + ".prets");
+            createCache(cm, com.memoire.miabefinance.domain.Client.class.getName() + ".transactions");
+            createCache(cm, com.memoire.miabefinance.domain.Tontine.class.getName() + ".clients");
+            createCache(cm, com.memoire.miabefinance.domain.Agence.class.getName() + ".agents");
+            createCache(cm, com.memoire.miabefinance.domain.Agent.class.getName() + ".prets");
+            createCache(cm, com.memoire.miabefinance.domain.Agent.class.getName() + ".clients");
+            createCache(cm, com.memoire.miabefinance.domain.Agence.class.getName() + ".tontines");
+            createCache(cm, com.memoire.miabefinance.domain.Gerant.class.getName() + ".agences");
+            createCache(cm, com.memoire.miabefinance.domain.Pret.class.getName() + ".transactions");
+            createCache(cm, com.memoire.miabefinance.domain.Tontine.class.getName() + ".transactions");
             // jhipster-needle-ehcache-add-entry
         };
     }

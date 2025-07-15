@@ -1,0 +1,84 @@
+{
+  "annotations": {
+    "changelogDate": "20250713223322"
+  },
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "codeTontine",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique", "pattern"],
+      "fieldValidateRulesPattern": "^TONT-[0-9]{4}-[A-Z]{2}$"
+    },
+    {
+      "fieldName": "nom",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "montantCotisation",
+      "fieldType": "BigDecimal",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "frequence",
+      "fieldType": "Frequence",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "HEBDOMADAIRE,MENSUEL,TRIMESTRIEL,ANNUEL"
+    },
+    {
+      "fieldName": "dateDebut",
+      "fieldType": "LocalDate",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "dateFin",
+      "fieldType": "LocalDate",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "statut",
+      "fieldType": "StatutTontine",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "ACTIVE,TERMINE,EN_ATTENTE,SUSPENDUE"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "Tontine",
+  "pagination": "pagination",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityField": "codeAgence",
+      "otherEntityName": "agence",
+      "otherEntityRelationshipName": "tontines",
+      "relationshipName": "agence",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": ["required"]
+    },
+    {
+      "otherEntityField": "nom",
+      "otherEntityName": "client",
+      "otherEntityRelationshipName": "tontines",
+      "relationshipName": "clients",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-many",
+      "relationshipValidateRules": []
+    },
+    {
+      "otherEntityField": "reference",
+      "otherEntityName": "transaction",
+      "otherEntityRelationshipName": "tontine",
+      "relationshipName": "transactions",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "service": "serviceImpl"
+}

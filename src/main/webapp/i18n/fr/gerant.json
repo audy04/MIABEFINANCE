@@ -1,0 +1,30 @@
+{
+  "miabefinanceApp": {
+    "gerant": {
+      "home": {
+        "title": "Gerants",
+        "refreshListLabel": "Actualiser la liste",
+        "createLabel": "Créer un nouveau Gerant",
+        "createOrEditLabel": "Créer ou éditer un Gerant",
+        "search": "Recherche pour Gerant",
+        "notFound": "Aucun Gerant trouvé"
+      },
+      "created": "Un nouveau Gerant a été créé avec l'identifiant { param }",
+      "updated": "Le Gerant avec l'identifiant { param } a été mis à jour",
+      "deleted": "Le Gerant avec l'identifiant { param } a été supprimé",
+      "delete": {
+        "question": "Êtes-vous certain de vouloir supprimer le Gerant { id } ?"
+      },
+      "detail": {
+        "title": "Gerant"
+      },
+      "id": "ID",
+      "nom": "Nom",
+      "prenoms": "Prenoms",
+      "email": "Email",
+      "telephone": "Telephone",
+      "user": "User",
+      "agence": "Agence"
+    }
+  }
+}

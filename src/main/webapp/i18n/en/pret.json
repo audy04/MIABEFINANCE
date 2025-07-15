@@ -1,0 +1,36 @@
+{
+  "miabefinanceApp": {
+    "pret": {
+      "home": {
+        "title": "Prets",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Pret",
+        "createOrEditLabel": "Create or edit a Pret",
+        "search": "Search for Pret",
+        "notFound": "No Prets found"
+      },
+      "created": "A new Pret is created with identifier { param }",
+      "updated": "A Pret is updated with identifier { param }",
+      "deleted": "A Pret is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Pret { id }?"
+      },
+      "detail": {
+        "title": "Pret"
+      },
+      "id": "ID",
+      "montant": "Montant",
+      "datedemande": "Datedemande",
+      "dateApproval": "Date Approval",
+      "tauxInteret": "Taux Interet",
+      "duree": "Duree",
+      "raison": "Raison",
+      "garanties": "Garanties",
+      "statut": "Statut",
+      "reference": "Reference",
+      "client": "Client",
+      "agent": "Agent",
+      "transactions": "Transactions"
+    }
+  }
+}

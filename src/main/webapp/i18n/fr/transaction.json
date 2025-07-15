@@ -1,0 +1,34 @@
+{
+  "miabefinanceApp": {
+    "transaction": {
+      "home": {
+        "title": "Transactions",
+        "refreshListLabel": "Actualiser la liste",
+        "createLabel": "Créer un nouveau Transaction",
+        "createOrEditLabel": "Créer ou éditer un Transaction",
+        "search": "Recherche pour Transaction",
+        "notFound": "Aucun Transaction trouvé"
+      },
+      "created": "Un nouveau Transaction a été créé avec l'identifiant { param }",
+      "updated": "Le Transaction avec l'identifiant { param } a été mis à jour",
+      "deleted": "Le Transaction avec l'identifiant { param } a été supprimé",
+      "delete": {
+        "question": "Êtes-vous certain de vouloir supprimer le Transaction { id } ?"
+      },
+      "detail": {
+        "title": "Transaction"
+      },
+      "id": "ID",
+      "montant": "Montant",
+      "dateTransaction": "Date Transaction",
+      "typeTransaction": "Type Transaction",
+      "statut": "Statut",
+      "frais": "Frais",
+      "reference": "Reference",
+      "modePaiement": "Mode Paiement",
+      "client": "Client",
+      "tontine": "Tontine",
+      "pret": "Pret"
+    }
+  }
+}

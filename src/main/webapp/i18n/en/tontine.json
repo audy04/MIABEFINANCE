@@ -1,0 +1,35 @@
+{
+  "miabefinanceApp": {
+    "tontine": {
+      "home": {
+        "title": "Tontines",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Tontine",
+        "createOrEditLabel": "Create or edit a Tontine",
+        "search": "Search for Tontine",
+        "notFound": "No Tontines found"
+      },
+      "created": "A new Tontine is created with identifier { param }",
+      "updated": "A Tontine is updated with identifier { param }",
+      "deleted": "A Tontine is deleted with identifier { param }",
+      "delete": {
+        "question": "Are you sure you want to delete Tontine { id }?"
+      },
+      "detail": {
+        "title": "Tontine"
+      },
+      "id": "ID",
+      "codeTontine": "Code Tontine",
+      "nom": "Nom",
+      "description": "Description",
+      "montantCotisation": "Montant Cotisation",
+      "frequence": "Frequence",
+      "dateDebut": "Date Debut",
+      "dateFin": "Date Fin",
+      "statut": "Statut",
+      "agence": "Agence",
+      "clients": "Clients",
+      "transactions": "Transactions"
+    }
+  }
+}
