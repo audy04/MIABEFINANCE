@@ -77,7 +77,7 @@
       "relationshipValidateRules": ["required"]
     },
     {
-      "otherEntityField": "reference",
+      "otherEntityField": "id",
       "otherEntityName": "transaction",
       "otherEntityRelationshipName": "pret",
       "relationshipName": "transactions",

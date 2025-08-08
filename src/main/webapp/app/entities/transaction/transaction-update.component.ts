@@ -15,7 +15,6 @@ import PretService from '@/entities/pret/pret.service';
 import { type IPret } from '@/shared/model/pret.model';
 import { type ITransaction, Transaction } from '@/shared/model/transaction.model';
 import { TransactionType } from '@/shared/model/enumerations/transaction-type.model';
-import { StatutTransaction } from '@/shared/model/enumerations/statut-transaction.model';
 import { ModePaiement } from '@/shared/model/enumerations/mode-paiement.model';
 
 export default defineComponent({
@@ -39,7 +38,6 @@ export default defineComponent({
 
     const prets: Ref<IPret[]> = ref([]);
     const transactionTypeValues: Ref<string[]> = ref(Object.keys(TransactionType));
-    const statutTransactionValues: Ref<string[]> = ref(Object.keys(StatutTransaction));
     const modePaiementValues: Ref<string[]> = ref(Object.keys(ModePaiement));
     const isSaving = ref(false);
     const currentLanguage = inject('currentLanguage', () => computed(() => navigator.language ?? 'fr'), true);
@@ -88,19 +86,7 @@ export default defineComponent({
       montant: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
-      dateTransaction: {
-        required: validations.required(t$('entity.validation.required').toString()),
-      },
       typeTransaction: {
-        required: validations.required(t$('entity.validation.required').toString()),
-      },
-      statut: {
-        required: validations.required(t$('entity.validation.required').toString()),
-      },
-      frais: {
-        required: validations.required(t$('entity.validation.required').toString()),
-      },
-      reference: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
       modePaiement: {
@@ -125,7 +111,6 @@ export default defineComponent({
       transaction,
       previousState,
       transactionTypeValues,
-      statutTransactionValues,
       modePaiementValues,
       isSaving,
       currentLanguage,

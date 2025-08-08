@@ -11,8 +11,13 @@ import UserService from '@/entities/user/user.service';
 import AgenceService from '@/entities/agence/agence.service';
 import { type IAgence } from '@/shared/model/agence.model';
 import { Agent, type IAgent } from '@/shared/model/agent.model';
+import { SituationMatrimoniale } from '@/shared/model/enumerations/situation-matrimoniale.model';
+import SidebarGerant from '@/Sidebar/sidebar-gerant.vue';
 
 export default defineComponent({
+  components: {
+    SidebarGerant,
+  },
   compatConfig: { MODE: 3 },
   name: 'AgentUpdate',
   setup() {
@@ -26,6 +31,7 @@ export default defineComponent({
     const agenceService = inject('agenceService', () => new AgenceService());
 
     const agences: Ref<IAgence[]> = ref([]);
+    const situationMatrimonialeValues: Ref<string[]> = ref(Object.keys(SituationMatrimoniale));
     const isSaving = ref(false);
     const currentLanguage = inject('currentLanguage', () => computed(() => navigator.language ?? 'fr'), true);
 
@@ -77,6 +83,18 @@ export default defineComponent({
       email: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
+      adresse: {
+        required: validations.required(t$('entity.validation.required').toString()),
+      },
+      situationMatrimoniale: {
+        required: validations.required(t$('entity.validation.required').toString()),
+      },
+      lieuNaissance: {
+        required: validations.required(t$('entity.validation.required').toString()),
+      },
+      dateNaissance: {
+        required: validations.required(t$('entity.validation.required').toString()),
+      },
       user: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
@@ -94,6 +112,7 @@ export default defineComponent({
       alertService,
       agent,
       previousState,
+      situationMatrimonialeValues,
       isSaving,
       currentLanguage,
       users,

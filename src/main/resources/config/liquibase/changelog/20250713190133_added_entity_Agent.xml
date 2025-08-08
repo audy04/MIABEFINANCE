@@ -26,6 +26,18 @@
             <column name="email" type="varchar(255)">
                 <constraints nullable="false" />
             </column>
+            <column name="adresse" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="situation_matrimoniale" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="lieu_naissance" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="date_naissance" type="date">
+                <constraints nullable="false" />
+            </column>
             <column name="agence_id" type="bigint">
                 <constraints nullable="false" />
             </column>
@@ -54,6 +66,10 @@
             <column name="prenoms" type="string"/>
             <column name="telephone" type="string"/>
             <column name="email" type="string"/>
+            <column name="adresse" type="string"/>
+            <column name="situation_matrimoniale" type="string"/>
+            <column name="lieu_naissance" type="string"/>
+            <column name="date_naissance" type="date"/>
             <column name="agence_id" type="numeric"/>
             <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
         </loadData>

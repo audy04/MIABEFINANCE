@@ -75,6 +75,26 @@ public class SecurityConfiguration {
                     .requestMatchers(mvc.pattern("/management/info")).permitAll()
                     .requestMatchers(mvc.pattern("/management/prometheus")).permitAll()
                     .requestMatchers(mvc.pattern("/management/**")).hasAuthority(AuthoritiesConstants.ADMIN)
+                                // ADMIN - Accès complet
+                    .requestMatchers(mvc.pattern("/api/admin/**")).hasAuthority(AuthoritiesConstants.ADMIN)
+            
+                                    // GERANT - Gestion + reporting
+                    .requestMatchers(mvc.pattern("/api/gerants/**")).hasAuthority(AuthoritiesConstants.GERANT)
+                    .requestMatchers(mvc.pattern("/api/rapports/**")).hasAnyAuthority(AuthoritiesConstants.GERANT, AuthoritiesConstants.ADMIN)
+            
+                                    // AGENT - Opérations terrain
+                    .requestMatchers(mvc.pattern("/api/clients/**")).hasAnyAuthority(AuthoritiesConstants.AGENT, AuthoritiesConstants.GERANT)
+                    .requestMatchers(mvc.pattern("/api/prets/**")).hasAnyAuthority(AuthoritiesConstants.AGENT, AuthoritiesConstants.GERANT)
+            
+                                    // COMPTABLE - Transactions financières
+                   // .requestMatchers(mvc.pattern("/api/transactions/**")).hasAnyAuthority(AuthoritiesConstants.COMPTABLE, AuthoritiesConstants.ADMIN)
+            
+                                     // CLIENT - Accès limité
+                    .requestMatchers(mvc.pattern("/api/mon-compte/**")).hasAuthority(AuthoritiesConstants.CLIENT)
+            
+                                    // Authentification de base
+                    .requestMatchers(mvc.pattern("/api/authenticate")).permitAll()
+                    .requestMatchers(mvc.pattern("/api/register")).permitAll()
             )
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .exceptionHandling(exceptions ->

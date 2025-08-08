@@ -1,5 +1,6 @@
 <template>
   <div class="row justify-content-center">
+    <SidebarGerant />
     <div class="col-8">
       <div v-if="agence">
         <h2 class="jh-entity-heading" data-cy="agenceDetailsHeading">

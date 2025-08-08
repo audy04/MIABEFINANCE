@@ -1,7 +1,9 @@
 import axios from 'axios';
 import sinon from 'sinon';
+import dayjs from 'dayjs';
 
 import AgentService from './agent.service';
+import { DATE_FORMAT } from '@/shared/composables/date-format';
 import { Agent } from '@/shared/model/agent.model';
 
 const error = {
@@ -25,15 +27,17 @@ describe('Service Tests', () => {
   describe('Agent Service', () => {
     let service: AgentService;
     let elemDefault;
+    let currentDate: Date;
 
     beforeEach(() => {
       service = new AgentService();
-      elemDefault = new Agent(123, 'AAAAAAA', 'AAAAAAA', 'AAAAAAA', 'AAAAAAA');
+      currentDate = new Date();
+      elemDefault = new Agent(123, 'AAAAAAA', 'AAAAAAA', 'AAAAAAA', 'AAAAAAA', 'AAAAAAA', 'CELIBATAIRE', 'AAAAAAA', currentDate);
     });
 
     describe('Service methods', () => {
       it('should find an element', async () => {
-        const returnedFromService = { ...elemDefault };
+        const returnedFromService = { dateNaissance: dayjs(currentDate).format(DATE_FORMAT), ...elemDefault };
         axiosStub.get.resolves({ data: returnedFromService });
 
         return service.find(123).then(res => {
@@ -52,8 +56,8 @@ describe('Service Tests', () => {
       });
 
       it('should create a Agent', async () => {
-        const returnedFromService = { id: 123, ...elemDefault };
-        const expected = { ...returnedFromService };
+        const returnedFromService = { id: 123, dateNaissance: dayjs(currentDate).format(DATE_FORMAT), ...elemDefault };
+        const expected = { dateNaissance: currentDate, ...returnedFromService };
 
         axiosStub.post.resolves({ data: returnedFromService });
         return service.create({}).then(res => {
@@ -73,9 +77,19 @@ describe('Service Tests', () => {
       });
 
       it('should update a Agent', async () => {
-        const returnedFromService = { nom: 'BBBBBB', prenoms: 'BBBBBB', telephone: 'BBBBBB', email: 'BBBBBB', ...elemDefault };
+        const returnedFromService = {
+          nom: 'BBBBBB',
+          prenoms: 'BBBBBB',
+          telephone: 'BBBBBB',
+          email: 'BBBBBB',
+          adresse: 'BBBBBB',
+          situationMatrimoniale: 'BBBBBB',
+          lieuNaissance: 'BBBBBB',
+          dateNaissance: dayjs(currentDate).format(DATE_FORMAT),
+          ...elemDefault,
+        };
 
-        const expected = { ...returnedFromService };
+        const expected = { dateNaissance: currentDate, ...returnedFromService };
         axiosStub.put.resolves({ data: returnedFromService });
 
         return service.update(expected).then(res => {
@@ -95,10 +109,16 @@ describe('Service Tests', () => {
       });
 
       it('should partial update a Agent', async () => {
-        const patchObject = { prenoms: 'BBBBBB', telephone: 'BBBBBB', email: 'BBBBBB', ...new Agent() };
+        const patchObject = {
+          prenoms: 'BBBBBB',
+          email: 'BBBBBB',
+          lieuNaissance: 'BBBBBB',
+          dateNaissance: dayjs(currentDate).format(DATE_FORMAT),
+          ...new Agent(),
+        };
         const returnedFromService = Object.assign(patchObject, elemDefault);
 
-        const expected = { ...returnedFromService };
+        const expected = { dateNaissance: currentDate, ...returnedFromService };
         axiosStub.patch.resolves({ data: returnedFromService });
 
         return service.partialUpdate(patchObject).then(res => {
@@ -118,8 +138,18 @@ describe('Service Tests', () => {
       });
 
       it('should return a list of Agent', async () => {
-        const returnedFromService = { nom: 'BBBBBB', prenoms: 'BBBBBB', telephone: 'BBBBBB', email: 'BBBBBB', ...elemDefault };
-        const expected = { ...returnedFromService };
+        const returnedFromService = {
+          nom: 'BBBBBB',
+          prenoms: 'BBBBBB',
+          telephone: 'BBBBBB',
+          email: 'BBBBBB',
+          adresse: 'BBBBBB',
+          situationMatrimoniale: 'BBBBBB',
+          lieuNaissance: 'BBBBBB',
+          dateNaissance: dayjs(currentDate).format(DATE_FORMAT),
+          ...elemDefault,
+        };
+        const expected = { dateNaissance: currentDate, ...returnedFromService };
         axiosStub.get.resolves([returnedFromService]);
         return service.retrieve({ sort: {}, page: 0, size: 10 }).then(res => {
           expect(res).toContainEqual(expected);

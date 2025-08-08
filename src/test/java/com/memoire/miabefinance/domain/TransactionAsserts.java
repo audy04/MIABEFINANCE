@@ -1,6 +1,5 @@
 package com.memoire.miabefinance.domain;
 
-import static com.memoire.miabefinance.domain.AssertUtils.bigDecimalCompareTo;
 import static org.assertj.core.api.Assertions.assertThat;
 
 public class TransactionAsserts {
@@ -49,11 +48,7 @@ public class TransactionAsserts {
         assertThat(actual)
             .as("Verify Transaction relevant properties")
             .satisfies(a -> assertThat(a.getMontant()).as("check montant").isEqualTo(expected.getMontant()))
-            .satisfies(a -> assertThat(a.getDateTransaction()).as("check dateTransaction").isEqualTo(expected.getDateTransaction()))
             .satisfies(a -> assertThat(a.getTypeTransaction()).as("check typeTransaction").isEqualTo(expected.getTypeTransaction()))
-            .satisfies(a -> assertThat(a.getStatut()).as("check statut").isEqualTo(expected.getStatut()))
-            .satisfies(a -> assertThat(a.getFrais()).as("check frais").usingComparator(bigDecimalCompareTo).isEqualTo(expected.getFrais()))
-            .satisfies(a -> assertThat(a.getReference()).as("check reference").isEqualTo(expected.getReference()))
             .satisfies(a -> assertThat(a.getModePaiement()).as("check modePaiement").isEqualTo(expected.getModePaiement()));
     }
 

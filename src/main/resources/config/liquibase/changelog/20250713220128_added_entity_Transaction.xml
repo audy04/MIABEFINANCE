@@ -17,19 +17,7 @@
             <column name="montant" type="varchar(255)">
                 <constraints nullable="false" />
             </column>
-            <column name="date_transaction" type="date">
-                <constraints nullable="false" unique="true" uniqueConstraintName="ux_transaction__date_transaction" />
-            </column>
             <column name="type_transaction" type="varchar(255)">
-                <constraints nullable="false" />
-            </column>
-            <column name="statut" type="varchar(255)">
-                <constraints nullable="false" />
-            </column>
-            <column name="frais" type="decimal(21,2)">
-                <constraints nullable="false" />
-            </column>
-            <column name="reference" type="varchar(255)">
                 <constraints nullable="false" />
             </column>
             <column name="mode_paiement" type="varchar(255)">
@@ -66,11 +54,7 @@
                   usePreparedStatements="true">
             <column name="id" type="numeric"/>
             <column name="montant" type="string"/>
-            <column name="date_transaction" type="date"/>
             <column name="type_transaction" type="string"/>
-            <column name="statut" type="string"/>
-            <column name="frais" type="numeric"/>
-            <column name="reference" type="string"/>
             <column name="mode_paiement" type="string"/>
             <column name="client_id" type="numeric"/>
             <column name="tontine_id" type="numeric"/>

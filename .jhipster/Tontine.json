@@ -72,7 +72,7 @@
       "relationshipValidateRules": []
     },
     {
-      "otherEntityField": "reference",
+      "otherEntityField": "id",
       "otherEntityName": "transaction",
       "otherEntityRelationshipName": "tontine",
       "relationshipName": "transactions",

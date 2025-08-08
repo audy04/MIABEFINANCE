@@ -10,8 +10,8 @@
         "notFound": "Aucun Client trouvé"
       },
       "created": "Un nouveau Client a été créé avec l'identifiant { param }",
-      "updated": "Le Client avec l'identifiant { param } a été mis à jour",
-      "deleted": "Le Client avec l'identifiant { param } a été supprimé",
+      "updated": "Le Client a été mis à jour",
+      "deleted": "Le Client a été supprimé",
       "delete": {
         "question": "Êtes-vous certain de vouloir supprimer le Client { id } ?"
       },
@@ -25,7 +25,7 @@
       "email": "Email",
       "solde": "Solde",
       "adresse": "Adresse",
-      "user": "User",
+      "user": "Nom d'utilisateur",
       "tontines": "Tontines",
       "prets": "Prets",
       "transactions": "Transactions",

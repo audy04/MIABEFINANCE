@@ -1,12 +1,9 @@
 package com.memoire.miabefinance.service.dto;
 
 import com.memoire.miabefinance.domain.enumeration.ModePaiement;
-import com.memoire.miabefinance.domain.enumeration.StatutTransaction;
 import com.memoire.miabefinance.domain.enumeration.TransactionType;
 import jakarta.validation.constraints.*;
 import java.io.Serializable;
-import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.util.Objects;
 
 /**
@@ -21,19 +18,7 @@ public class TransactionDTO implements Serializable {
     private String montant;
 
     @NotNull
-    private LocalDate dateTransaction;
-
-    @NotNull
     private TransactionType typeTransaction;
-
-    @NotNull
-    private StatutTransaction statut;
-
-    @NotNull
-    private BigDecimal frais;
-
-    @NotNull
-    private String reference;
 
     @NotNull
     private ModePaiement modePaiement;
@@ -63,44 +48,12 @@ public class TransactionDTO implements Serializable {
         this.montant = montant;
     }
 
-    public LocalDate getDateTransaction() {
-        return dateTransaction;
-    }
-
-    public void setDateTransaction(LocalDate dateTransaction) {
-        this.dateTransaction = dateTransaction;
-    }
-
     public TransactionType getTypeTransaction() {
         return typeTransaction;
     }
 
     public void setTypeTransaction(TransactionType typeTransaction) {
         this.typeTransaction = typeTransaction;
-    }
-
-    public StatutTransaction getStatut() {
-        return statut;
-    }
-
-    public void setStatut(StatutTransaction statut) {
-        this.statut = statut;
-    }
-
-    public BigDecimal getFrais() {
-        return frais;
-    }
-
-    public void setFrais(BigDecimal frais) {
-        this.frais = frais;
-    }
-
-    public String getReference() {
-        return reference;
-    }
-
-    public void setReference(String reference) {
-        this.reference = reference;
     }
 
     public ModePaiement getModePaiement() {
@@ -162,11 +115,7 @@ public class TransactionDTO implements Serializable {
         return "TransactionDTO{" +
             "id=" + getId() +
             ", montant='" + getMontant() + "'" +
-            ", dateTransaction='" + getDateTransaction() + "'" +
             ", typeTransaction='" + getTypeTransaction() + "'" +
-            ", statut='" + getStatut() + "'" +
-            ", frais=" + getFrais() +
-            ", reference='" + getReference() + "'" +
             ", modePaiement='" + getModePaiement() + "'" +
             ", client=" + getClient() +
             ", tontine=" + getTontine() +

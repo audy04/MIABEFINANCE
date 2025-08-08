@@ -1,7 +1,9 @@
 package com.memoire.miabefinance.service.dto;
 
+import com.memoire.miabefinance.domain.enumeration.SituationMatrimoniale;
 import jakarta.validation.constraints.*;
 import java.io.Serializable;
+import java.time.LocalDate;
 import java.util.Objects;
 
 /**
@@ -23,6 +25,18 @@ public class AgentDTO implements Serializable {
 
     @NotNull
     private String email;
+
+    @NotNull
+    private String adresse;
+
+    @NotNull
+    private SituationMatrimoniale situationMatrimoniale;
+
+    @NotNull
+    private String lieuNaissance;
+
+    @NotNull
+    private LocalDate dateNaissance;
 
     @NotNull
     private UserDTO user;
@@ -68,6 +82,38 @@ public class AgentDTO implements Serializable {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getAdresse() {
+        return adresse;
+    }
+
+    public void setAdresse(String adresse) {
+        this.adresse = adresse;
+    }
+
+    public SituationMatrimoniale getSituationMatrimoniale() {
+        return situationMatrimoniale;
+    }
+
+    public void setSituationMatrimoniale(SituationMatrimoniale situationMatrimoniale) {
+        this.situationMatrimoniale = situationMatrimoniale;
+    }
+
+    public String getLieuNaissance() {
+        return lieuNaissance;
+    }
+
+    public void setLieuNaissance(String lieuNaissance) {
+        this.lieuNaissance = lieuNaissance;
+    }
+
+    public LocalDate getDateNaissance() {
+        return dateNaissance;
+    }
+
+    public void setDateNaissance(LocalDate dateNaissance) {
+        this.dateNaissance = dateNaissance;
     }
 
     public UserDTO getUser() {
@@ -116,6 +162,10 @@ public class AgentDTO implements Serializable {
             ", prenoms='" + getPrenoms() + "'" +
             ", telephone='" + getTelephone() + "'" +
             ", email='" + getEmail() + "'" +
+            ", adresse='" + getAdresse() + "'" +
+            ", situationMatrimoniale='" + getSituationMatrimoniale() + "'" +
+            ", lieuNaissance='" + getLieuNaissance() + "'" +
+            ", dateNaissance='" + getDateNaissance() + "'" +
             ", user=" + getUser() +
             ", agence=" + getAgence() +
             "}";

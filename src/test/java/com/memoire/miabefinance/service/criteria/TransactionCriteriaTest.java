@@ -77,11 +77,7 @@ class TransactionCriteriaTest {
     private static void setAllFilters(TransactionCriteria transactionCriteria) {
         transactionCriteria.id();
         transactionCriteria.montant();
-        transactionCriteria.dateTransaction();
         transactionCriteria.typeTransaction();
-        transactionCriteria.statut();
-        transactionCriteria.frais();
-        transactionCriteria.reference();
         transactionCriteria.modePaiement();
         transactionCriteria.clientId();
         transactionCriteria.tontineId();
@@ -94,11 +90,7 @@ class TransactionCriteriaTest {
             criteria ->
                 condition.apply(criteria.getId()) &&
                 condition.apply(criteria.getMontant()) &&
-                condition.apply(criteria.getDateTransaction()) &&
                 condition.apply(criteria.getTypeTransaction()) &&
-                condition.apply(criteria.getStatut()) &&
-                condition.apply(criteria.getFrais()) &&
-                condition.apply(criteria.getReference()) &&
                 condition.apply(criteria.getModePaiement()) &&
                 condition.apply(criteria.getClientId()) &&
                 condition.apply(criteria.getTontineId()) &&
@@ -113,11 +105,7 @@ class TransactionCriteriaTest {
             criteria ->
                 condition.apply(criteria.getId(), copy.getId()) &&
                 condition.apply(criteria.getMontant(), copy.getMontant()) &&
-                condition.apply(criteria.getDateTransaction(), copy.getDateTransaction()) &&
                 condition.apply(criteria.getTypeTransaction(), copy.getTypeTransaction()) &&
-                condition.apply(criteria.getStatut(), copy.getStatut()) &&
-                condition.apply(criteria.getFrais(), copy.getFrais()) &&
-                condition.apply(criteria.getReference(), copy.getReference()) &&
                 condition.apply(criteria.getModePaiement(), copy.getModePaiement()) &&
                 condition.apply(criteria.getClientId(), copy.getClientId()) &&
                 condition.apply(criteria.getTontineId(), copy.getTontineId()) &&

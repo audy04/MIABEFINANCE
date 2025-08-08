@@ -33,13 +33,10 @@ public class ClientDTO implements Serializable {
     @NotNull
     private String adresse;
 
-    @NotNull
     private UserDTO user;
 
-    @NotNull
     private Set<TontineDTO> tontines = new HashSet<>();
 
-    @NotNull
     private AgentDTO agent;
 
     public Long getId() {

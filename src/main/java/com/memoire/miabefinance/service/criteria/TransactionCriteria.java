@@ -1,7 +1,6 @@
 package com.memoire.miabefinance.service.criteria;
 
 import com.memoire.miabefinance.domain.enumeration.ModePaiement;
-import com.memoire.miabefinance.domain.enumeration.StatutTransaction;
 import com.memoire.miabefinance.domain.enumeration.TransactionType;
 import java.io.Serializable;
 import java.util.Objects;
@@ -41,23 +40,6 @@ public class TransactionCriteria implements Serializable, Criteria {
     }
 
     /**
-     * Class for filtering StatutTransaction
-     */
-    public static class StatutTransactionFilter extends Filter<StatutTransaction> {
-
-        public StatutTransactionFilter() {}
-
-        public StatutTransactionFilter(StatutTransactionFilter filter) {
-            super(filter);
-        }
-
-        @Override
-        public StatutTransactionFilter copy() {
-            return new StatutTransactionFilter(this);
-        }
-    }
-
-    /**
      * Class for filtering ModePaiement
      */
     public static class ModePaiementFilter extends Filter<ModePaiement> {
@@ -80,15 +62,7 @@ public class TransactionCriteria implements Serializable, Criteria {
 
     private StringFilter montant;
 
-    private LocalDateFilter dateTransaction;
-
     private TransactionTypeFilter typeTransaction;
-
-    private StatutTransactionFilter statut;
-
-    private BigDecimalFilter frais;
-
-    private StringFilter reference;
 
     private ModePaiementFilter modePaiement;
 
@@ -105,11 +79,7 @@ public class TransactionCriteria implements Serializable, Criteria {
     public TransactionCriteria(TransactionCriteria other) {
         this.id = other.optionalId().map(LongFilter::copy).orElse(null);
         this.montant = other.optionalMontant().map(StringFilter::copy).orElse(null);
-        this.dateTransaction = other.optionalDateTransaction().map(LocalDateFilter::copy).orElse(null);
         this.typeTransaction = other.optionalTypeTransaction().map(TransactionTypeFilter::copy).orElse(null);
-        this.statut = other.optionalStatut().map(StatutTransactionFilter::copy).orElse(null);
-        this.frais = other.optionalFrais().map(BigDecimalFilter::copy).orElse(null);
-        this.reference = other.optionalReference().map(StringFilter::copy).orElse(null);
         this.modePaiement = other.optionalModePaiement().map(ModePaiementFilter::copy).orElse(null);
         this.clientId = other.optionalClientId().map(LongFilter::copy).orElse(null);
         this.tontineId = other.optionalTontineId().map(LongFilter::copy).orElse(null);
@@ -160,25 +130,6 @@ public class TransactionCriteria implements Serializable, Criteria {
         this.montant = montant;
     }
 
-    public LocalDateFilter getDateTransaction() {
-        return dateTransaction;
-    }
-
-    public Optional<LocalDateFilter> optionalDateTransaction() {
-        return Optional.ofNullable(dateTransaction);
-    }
-
-    public LocalDateFilter dateTransaction() {
-        if (dateTransaction == null) {
-            setDateTransaction(new LocalDateFilter());
-        }
-        return dateTransaction;
-    }
-
-    public void setDateTransaction(LocalDateFilter dateTransaction) {
-        this.dateTransaction = dateTransaction;
-    }
-
     public TransactionTypeFilter getTypeTransaction() {
         return typeTransaction;
     }
@@ -196,63 +147,6 @@ public class TransactionCriteria implements Serializable, Criteria {
 
     public void setTypeTransaction(TransactionTypeFilter typeTransaction) {
         this.typeTransaction = typeTransaction;
-    }
-
-    public StatutTransactionFilter getStatut() {
-        return statut;
-    }
-
-    public Optional<StatutTransactionFilter> optionalStatut() {
-        return Optional.ofNullable(statut);
-    }
-
-    public StatutTransactionFilter statut() {
-        if (statut == null) {
-            setStatut(new StatutTransactionFilter());
-        }
-        return statut;
-    }
-
-    public void setStatut(StatutTransactionFilter statut) {
-        this.statut = statut;
-    }
-
-    public BigDecimalFilter getFrais() {
-        return frais;
-    }
-
-    public Optional<BigDecimalFilter> optionalFrais() {
-        return Optional.ofNullable(frais);
-    }
-
-    public BigDecimalFilter frais() {
-        if (frais == null) {
-            setFrais(new BigDecimalFilter());
-        }
-        return frais;
-    }
-
-    public void setFrais(BigDecimalFilter frais) {
-        this.frais = frais;
-    }
-
-    public StringFilter getReference() {
-        return reference;
-    }
-
-    public Optional<StringFilter> optionalReference() {
-        return Optional.ofNullable(reference);
-    }
-
-    public StringFilter reference() {
-        if (reference == null) {
-            setReference(new StringFilter());
-        }
-        return reference;
-    }
-
-    public void setReference(StringFilter reference) {
-        this.reference = reference;
     }
 
     public ModePaiementFilter getModePaiement() {
@@ -362,11 +256,7 @@ public class TransactionCriteria implements Serializable, Criteria {
         return (
             Objects.equals(id, that.id) &&
             Objects.equals(montant, that.montant) &&
-            Objects.equals(dateTransaction, that.dateTransaction) &&
             Objects.equals(typeTransaction, that.typeTransaction) &&
-            Objects.equals(statut, that.statut) &&
-            Objects.equals(frais, that.frais) &&
-            Objects.equals(reference, that.reference) &&
             Objects.equals(modePaiement, that.modePaiement) &&
             Objects.equals(clientId, that.clientId) &&
             Objects.equals(tontineId, that.tontineId) &&
@@ -377,20 +267,7 @@ public class TransactionCriteria implements Serializable, Criteria {
 
     @Override
     public int hashCode() {
-        return Objects.hash(
-            id,
-            montant,
-            dateTransaction,
-            typeTransaction,
-            statut,
-            frais,
-            reference,
-            modePaiement,
-            clientId,
-            tontineId,
-            pretId,
-            distinct
-        );
+        return Objects.hash(id, montant, typeTransaction, modePaiement, clientId, tontineId, pretId, distinct);
     }
 
     // prettier-ignore
@@ -399,11 +276,7 @@ public class TransactionCriteria implements Serializable, Criteria {
         return "TransactionCriteria{" +
             optionalId().map(f -> "id=" + f + ", ").orElse("") +
             optionalMontant().map(f -> "montant=" + f + ", ").orElse("") +
-            optionalDateTransaction().map(f -> "dateTransaction=" + f + ", ").orElse("") +
             optionalTypeTransaction().map(f -> "typeTransaction=" + f + ", ").orElse("") +
-            optionalStatut().map(f -> "statut=" + f + ", ").orElse("") +
-            optionalFrais().map(f -> "frais=" + f + ", ").orElse("") +
-            optionalReference().map(f -> "reference=" + f + ", ").orElse("") +
             optionalModePaiement().map(f -> "modePaiement=" + f + ", ").orElse("") +
             optionalClientId().map(f -> "clientId=" + f + ", ").orElse("") +
             optionalTontineId().map(f -> "tontineId=" + f + ", ").orElse("") +

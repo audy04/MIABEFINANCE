@@ -10,31 +10,10 @@
       "fieldValidateRules": ["required"]
     },
     {
-      "fieldName": "dateTransaction",
-      "fieldType": "LocalDate",
-      "fieldValidateRules": ["required", "unique"]
-    },
-    {
       "fieldName": "typeTransaction",
       "fieldType": "TransactionType",
       "fieldValidateRules": ["required"],
       "fieldValues": "DEPOT,RETRAIT,COTISATION,VIREMENT,REMBOURSEMENT"
-    },
-    {
-      "fieldName": "statut",
-      "fieldType": "StatutTransaction",
-      "fieldValidateRules": ["required"],
-      "fieldValues": "VALIDEE,ANNULEE,EN_ATTENTE"
-    },
-    {
-      "fieldName": "frais",
-      "fieldType": "BigDecimal",
-      "fieldValidateRules": ["required"]
-    },
-    {
-      "fieldName": "reference",
-      "fieldType": "String",
-      "fieldValidateRules": ["required"]
     },
     {
       "fieldName": "modePaiement",

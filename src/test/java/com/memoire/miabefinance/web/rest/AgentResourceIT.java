@@ -14,6 +14,7 @@ import com.memoire.miabefinance.IntegrationTest;
 import com.memoire.miabefinance.domain.Agence;
 import com.memoire.miabefinance.domain.Agent;
 import com.memoire.miabefinance.domain.User;
+import com.memoire.miabefinance.domain.enumeration.SituationMatrimoniale;
 import com.memoire.miabefinance.repository.AgentRepository;
 import com.memoire.miabefinance.repository.UserRepository;
 import com.memoire.miabefinance.repository.search.AgentSearchRepository;
@@ -21,6 +22,8 @@ import com.memoire.miabefinance.service.AgentService;
 import com.memoire.miabefinance.service.dto.AgentDTO;
 import com.memoire.miabefinance.service.mapper.AgentMapper;
 import jakarta.persistence.EntityManager;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -63,6 +66,19 @@ class AgentResourceIT {
 
     private static final String DEFAULT_EMAIL = "AAAAAAAAAA";
     private static final String UPDATED_EMAIL = "BBBBBBBBBB";
+
+    private static final String DEFAULT_ADRESSE = "AAAAAAAAAA";
+    private static final String UPDATED_ADRESSE = "BBBBBBBBBB";
+
+    private static final SituationMatrimoniale DEFAULT_SITUATION_MATRIMONIALE = SituationMatrimoniale.CELIBATAIRE;
+    private static final SituationMatrimoniale UPDATED_SITUATION_MATRIMONIALE = SituationMatrimoniale.MARIE;
+
+    private static final String DEFAULT_LIEU_NAISSANCE = "AAAAAAAAAA";
+    private static final String UPDATED_LIEU_NAISSANCE = "BBBBBBBBBB";
+
+    private static final LocalDate DEFAULT_DATE_NAISSANCE = LocalDate.ofEpochDay(0L);
+    private static final LocalDate UPDATED_DATE_NAISSANCE = LocalDate.now(ZoneId.systemDefault());
+    private static final LocalDate SMALLER_DATE_NAISSANCE = LocalDate.ofEpochDay(-1L);
 
     private static final String ENTITY_API_URL = "/api/agents";
     private static final String ENTITY_API_URL_ID = ENTITY_API_URL + "/{id}";
@@ -109,7 +125,15 @@ class AgentResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static Agent createEntity(EntityManager em) {
-        Agent agent = new Agent().nom(DEFAULT_NOM).prenoms(DEFAULT_PRENOMS).telephone(DEFAULT_TELEPHONE).email(DEFAULT_EMAIL);
+        Agent agent = new Agent()
+            .nom(DEFAULT_NOM)
+            .prenoms(DEFAULT_PRENOMS)
+            .telephone(DEFAULT_TELEPHONE)
+            .email(DEFAULT_EMAIL)
+            .adresse(DEFAULT_ADRESSE)
+            .situationMatrimoniale(DEFAULT_SITUATION_MATRIMONIALE)
+            .lieuNaissance(DEFAULT_LIEU_NAISSANCE)
+            .dateNaissance(DEFAULT_DATE_NAISSANCE);
         // Add required entity
         User user = UserResourceIT.createEntity();
         em.persist(user);
@@ -135,7 +159,15 @@ class AgentResourceIT {
      * if they test an entity which requires the current entity.
      */
     public static Agent createUpdatedEntity(EntityManager em) {
-        Agent updatedAgent = new Agent().nom(UPDATED_NOM).prenoms(UPDATED_PRENOMS).telephone(UPDATED_TELEPHONE).email(UPDATED_EMAIL);
+        Agent updatedAgent = new Agent()
+            .nom(UPDATED_NOM)
+            .prenoms(UPDATED_PRENOMS)
+            .telephone(UPDATED_TELEPHONE)
+            .email(UPDATED_EMAIL)
+            .adresse(UPDATED_ADRESSE)
+            .situationMatrimoniale(UPDATED_SITUATION_MATRIMONIALE)
+            .lieuNaissance(UPDATED_LIEU_NAISSANCE)
+            .dateNaissance(UPDATED_DATE_NAISSANCE);
         // Add required entity
         User user = UserResourceIT.createEntity();
         em.persist(user);
@@ -350,6 +382,90 @@ class AgentResourceIT {
 
     @Test
     @Transactional
+    void checkAdresseIsRequired() throws Exception {
+        long databaseSizeBeforeTest = getRepositoryCount();
+        int searchDatabaseSizeBefore = IterableUtil.sizeOf(agentSearchRepository.findAll());
+        // set the field null
+        agent.setAdresse(null);
+
+        // Create the Agent, which fails.
+        AgentDTO agentDTO = agentMapper.toDto(agent);
+
+        restAgentMockMvc
+            .perform(post(ENTITY_API_URL).contentType(MediaType.APPLICATION_JSON).content(om.writeValueAsBytes(agentDTO)))
+            .andExpect(status().isBadRequest());
+
+        assertSameRepositoryCount(databaseSizeBeforeTest);
+
+        int searchDatabaseSizeAfter = IterableUtil.sizeOf(agentSearchRepository.findAll());
+        assertThat(searchDatabaseSizeAfter).isEqualTo(searchDatabaseSizeBefore);
+    }
+
+    @Test
+    @Transactional
+    void checkSituationMatrimonialeIsRequired() throws Exception {
+        long databaseSizeBeforeTest = getRepositoryCount();
+        int searchDatabaseSizeBefore = IterableUtil.sizeOf(agentSearchRepository.findAll());
+        // set the field null
+        agent.setSituationMatrimoniale(null);
+
+        // Create the Agent, which fails.
+        AgentDTO agentDTO = agentMapper.toDto(agent);
+
+        restAgentMockMvc
+            .perform(post(ENTITY_API_URL).contentType(MediaType.APPLICATION_JSON).content(om.writeValueAsBytes(agentDTO)))
+            .andExpect(status().isBadRequest());
+
+        assertSameRepositoryCount(databaseSizeBeforeTest);
+
+        int searchDatabaseSizeAfter = IterableUtil.sizeOf(agentSearchRepository.findAll());
+        assertThat(searchDatabaseSizeAfter).isEqualTo(searchDatabaseSizeBefore);
+    }
+
+    @Test
+    @Transactional
+    void checkLieuNaissanceIsRequired() throws Exception {
+        long databaseSizeBeforeTest = getRepositoryCount();
+        int searchDatabaseSizeBefore = IterableUtil.sizeOf(agentSearchRepository.findAll());
+        // set the field null
+        agent.setLieuNaissance(null);
+
+        // Create the Agent, which fails.
+        AgentDTO agentDTO = agentMapper.toDto(agent);
+
+        restAgentMockMvc
+            .perform(post(ENTITY_API_URL).contentType(MediaType.APPLICATION_JSON).content(om.writeValueAsBytes(agentDTO)))
+            .andExpect(status().isBadRequest());
+
+        assertSameRepositoryCount(databaseSizeBeforeTest);
+
+        int searchDatabaseSizeAfter = IterableUtil.sizeOf(agentSearchRepository.findAll());
+        assertThat(searchDatabaseSizeAfter).isEqualTo(searchDatabaseSizeBefore);
+    }
+
+    @Test
+    @Transactional
+    void checkDateNaissanceIsRequired() throws Exception {
+        long databaseSizeBeforeTest = getRepositoryCount();
+        int searchDatabaseSizeBefore = IterableUtil.sizeOf(agentSearchRepository.findAll());
+        // set the field null
+        agent.setDateNaissance(null);
+
+        // Create the Agent, which fails.
+        AgentDTO agentDTO = agentMapper.toDto(agent);
+
+        restAgentMockMvc
+            .perform(post(ENTITY_API_URL).contentType(MediaType.APPLICATION_JSON).content(om.writeValueAsBytes(agentDTO)))
+            .andExpect(status().isBadRequest());
+
+        assertSameRepositoryCount(databaseSizeBeforeTest);
+
+        int searchDatabaseSizeAfter = IterableUtil.sizeOf(agentSearchRepository.findAll());
+        assertThat(searchDatabaseSizeAfter).isEqualTo(searchDatabaseSizeBefore);
+    }
+
+    @Test
+    @Transactional
     void getAllAgents() throws Exception {
         // Initialize the database
         insertedAgent = agentRepository.saveAndFlush(agent);
@@ -363,7 +479,11 @@ class AgentResourceIT {
             .andExpect(jsonPath("$.[*].nom").value(hasItem(DEFAULT_NOM)))
             .andExpect(jsonPath("$.[*].prenoms").value(hasItem(DEFAULT_PRENOMS)))
             .andExpect(jsonPath("$.[*].telephone").value(hasItem(DEFAULT_TELEPHONE)))
-            .andExpect(jsonPath("$.[*].email").value(hasItem(DEFAULT_EMAIL)));
+            .andExpect(jsonPath("$.[*].email").value(hasItem(DEFAULT_EMAIL)))
+            .andExpect(jsonPath("$.[*].adresse").value(hasItem(DEFAULT_ADRESSE)))
+            .andExpect(jsonPath("$.[*].situationMatrimoniale").value(hasItem(DEFAULT_SITUATION_MATRIMONIALE.toString())))
+            .andExpect(jsonPath("$.[*].lieuNaissance").value(hasItem(DEFAULT_LIEU_NAISSANCE)))
+            .andExpect(jsonPath("$.[*].dateNaissance").value(hasItem(DEFAULT_DATE_NAISSANCE.toString())));
     }
 
     @SuppressWarnings({ "unchecked" })
@@ -398,7 +518,11 @@ class AgentResourceIT {
             .andExpect(jsonPath("$.nom").value(DEFAULT_NOM))
             .andExpect(jsonPath("$.prenoms").value(DEFAULT_PRENOMS))
             .andExpect(jsonPath("$.telephone").value(DEFAULT_TELEPHONE))
-            .andExpect(jsonPath("$.email").value(DEFAULT_EMAIL));
+            .andExpect(jsonPath("$.email").value(DEFAULT_EMAIL))
+            .andExpect(jsonPath("$.adresse").value(DEFAULT_ADRESSE))
+            .andExpect(jsonPath("$.situationMatrimoniale").value(DEFAULT_SITUATION_MATRIMONIALE.toString()))
+            .andExpect(jsonPath("$.lieuNaissance").value(DEFAULT_LIEU_NAISSANCE))
+            .andExpect(jsonPath("$.dateNaissance").value(DEFAULT_DATE_NAISSANCE.toString()));
     }
 
     @Test
@@ -618,6 +742,227 @@ class AgentResourceIT {
 
     @Test
     @Transactional
+    void getAllAgentsByAdresseIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedAgent = agentRepository.saveAndFlush(agent);
+
+        // Get all the agentList where adresse equals to
+        defaultAgentFiltering("adresse.equals=" + DEFAULT_ADRESSE, "adresse.equals=" + UPDATED_ADRESSE);
+    }
+
+    @Test
+    @Transactional
+    void getAllAgentsByAdresseIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedAgent = agentRepository.saveAndFlush(agent);
+
+        // Get all the agentList where adresse in
+        defaultAgentFiltering("adresse.in=" + DEFAULT_ADRESSE + "," + UPDATED_ADRESSE, "adresse.in=" + UPDATED_ADRESSE);
+    }
+
+    @Test
+    @Transactional
+    void getAllAgentsByAdresseIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedAgent = agentRepository.saveAndFlush(agent);
+
+        // Get all the agentList where adresse is not null
+        defaultAgentFiltering("adresse.specified=true", "adresse.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllAgentsByAdresseContainsSomething() throws Exception {
+        // Initialize the database
+        insertedAgent = agentRepository.saveAndFlush(agent);
+
+        // Get all the agentList where adresse contains
+        defaultAgentFiltering("adresse.contains=" + DEFAULT_ADRESSE, "adresse.contains=" + UPDATED_ADRESSE);
+    }
+
+    @Test
+    @Transactional
+    void getAllAgentsByAdresseNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedAgent = agentRepository.saveAndFlush(agent);
+
+        // Get all the agentList where adresse does not contain
+        defaultAgentFiltering("adresse.doesNotContain=" + UPDATED_ADRESSE, "adresse.doesNotContain=" + DEFAULT_ADRESSE);
+    }
+
+    @Test
+    @Transactional
+    void getAllAgentsBySituationMatrimonialeIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedAgent = agentRepository.saveAndFlush(agent);
+
+        // Get all the agentList where situationMatrimoniale equals to
+        defaultAgentFiltering(
+            "situationMatrimoniale.equals=" + DEFAULT_SITUATION_MATRIMONIALE,
+            "situationMatrimoniale.equals=" + UPDATED_SITUATION_MATRIMONIALE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAgentsBySituationMatrimonialeIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedAgent = agentRepository.saveAndFlush(agent);
+
+        // Get all the agentList where situationMatrimoniale in
+        defaultAgentFiltering(
+            "situationMatrimoniale.in=" + DEFAULT_SITUATION_MATRIMONIALE + "," + UPDATED_SITUATION_MATRIMONIALE,
+            "situationMatrimoniale.in=" + UPDATED_SITUATION_MATRIMONIALE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAgentsBySituationMatrimonialeIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedAgent = agentRepository.saveAndFlush(agent);
+
+        // Get all the agentList where situationMatrimoniale is not null
+        defaultAgentFiltering("situationMatrimoniale.specified=true", "situationMatrimoniale.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllAgentsByLieuNaissanceIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedAgent = agentRepository.saveAndFlush(agent);
+
+        // Get all the agentList where lieuNaissance equals to
+        defaultAgentFiltering("lieuNaissance.equals=" + DEFAULT_LIEU_NAISSANCE, "lieuNaissance.equals=" + UPDATED_LIEU_NAISSANCE);
+    }
+
+    @Test
+    @Transactional
+    void getAllAgentsByLieuNaissanceIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedAgent = agentRepository.saveAndFlush(agent);
+
+        // Get all the agentList where lieuNaissance in
+        defaultAgentFiltering(
+            "lieuNaissance.in=" + DEFAULT_LIEU_NAISSANCE + "," + UPDATED_LIEU_NAISSANCE,
+            "lieuNaissance.in=" + UPDATED_LIEU_NAISSANCE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAgentsByLieuNaissanceIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedAgent = agentRepository.saveAndFlush(agent);
+
+        // Get all the agentList where lieuNaissance is not null
+        defaultAgentFiltering("lieuNaissance.specified=true", "lieuNaissance.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllAgentsByLieuNaissanceContainsSomething() throws Exception {
+        // Initialize the database
+        insertedAgent = agentRepository.saveAndFlush(agent);
+
+        // Get all the agentList where lieuNaissance contains
+        defaultAgentFiltering("lieuNaissance.contains=" + DEFAULT_LIEU_NAISSANCE, "lieuNaissance.contains=" + UPDATED_LIEU_NAISSANCE);
+    }
+
+    @Test
+    @Transactional
+    void getAllAgentsByLieuNaissanceNotContainsSomething() throws Exception {
+        // Initialize the database
+        insertedAgent = agentRepository.saveAndFlush(agent);
+
+        // Get all the agentList where lieuNaissance does not contain
+        defaultAgentFiltering(
+            "lieuNaissance.doesNotContain=" + UPDATED_LIEU_NAISSANCE,
+            "lieuNaissance.doesNotContain=" + DEFAULT_LIEU_NAISSANCE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAgentsByDateNaissanceIsEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedAgent = agentRepository.saveAndFlush(agent);
+
+        // Get all the agentList where dateNaissance equals to
+        defaultAgentFiltering("dateNaissance.equals=" + DEFAULT_DATE_NAISSANCE, "dateNaissance.equals=" + UPDATED_DATE_NAISSANCE);
+    }
+
+    @Test
+    @Transactional
+    void getAllAgentsByDateNaissanceIsInShouldWork() throws Exception {
+        // Initialize the database
+        insertedAgent = agentRepository.saveAndFlush(agent);
+
+        // Get all the agentList where dateNaissance in
+        defaultAgentFiltering(
+            "dateNaissance.in=" + DEFAULT_DATE_NAISSANCE + "," + UPDATED_DATE_NAISSANCE,
+            "dateNaissance.in=" + UPDATED_DATE_NAISSANCE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAgentsByDateNaissanceIsNullOrNotNull() throws Exception {
+        // Initialize the database
+        insertedAgent = agentRepository.saveAndFlush(agent);
+
+        // Get all the agentList where dateNaissance is not null
+        defaultAgentFiltering("dateNaissance.specified=true", "dateNaissance.specified=false");
+    }
+
+    @Test
+    @Transactional
+    void getAllAgentsByDateNaissanceIsGreaterThanOrEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedAgent = agentRepository.saveAndFlush(agent);
+
+        // Get all the agentList where dateNaissance is greater than or equal to
+        defaultAgentFiltering(
+            "dateNaissance.greaterThanOrEqual=" + DEFAULT_DATE_NAISSANCE,
+            "dateNaissance.greaterThanOrEqual=" + UPDATED_DATE_NAISSANCE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAgentsByDateNaissanceIsLessThanOrEqualToSomething() throws Exception {
+        // Initialize the database
+        insertedAgent = agentRepository.saveAndFlush(agent);
+
+        // Get all the agentList where dateNaissance is less than or equal to
+        defaultAgentFiltering(
+            "dateNaissance.lessThanOrEqual=" + DEFAULT_DATE_NAISSANCE,
+            "dateNaissance.lessThanOrEqual=" + SMALLER_DATE_NAISSANCE
+        );
+    }
+
+    @Test
+    @Transactional
+    void getAllAgentsByDateNaissanceIsLessThanSomething() throws Exception {
+        // Initialize the database
+        insertedAgent = agentRepository.saveAndFlush(agent);
+
+        // Get all the agentList where dateNaissance is less than
+        defaultAgentFiltering("dateNaissance.lessThan=" + UPDATED_DATE_NAISSANCE, "dateNaissance.lessThan=" + DEFAULT_DATE_NAISSANCE);
+    }
+
+    @Test
+    @Transactional
+    void getAllAgentsByDateNaissanceIsGreaterThanSomething() throws Exception {
+        // Initialize the database
+        insertedAgent = agentRepository.saveAndFlush(agent);
+
+        // Get all the agentList where dateNaissance is greater than
+        defaultAgentFiltering("dateNaissance.greaterThan=" + SMALLER_DATE_NAISSANCE, "dateNaissance.greaterThan=" + DEFAULT_DATE_NAISSANCE);
+    }
+
+    @Test
+    @Transactional
     void getAllAgentsByUserIsEqualToSomething() throws Exception {
         // Get already existing entity
         User user = agent.getUser();
@@ -669,7 +1014,11 @@ class AgentResourceIT {
             .andExpect(jsonPath("$.[*].nom").value(hasItem(DEFAULT_NOM)))
             .andExpect(jsonPath("$.[*].prenoms").value(hasItem(DEFAULT_PRENOMS)))
             .andExpect(jsonPath("$.[*].telephone").value(hasItem(DEFAULT_TELEPHONE)))
-            .andExpect(jsonPath("$.[*].email").value(hasItem(DEFAULT_EMAIL)));
+            .andExpect(jsonPath("$.[*].email").value(hasItem(DEFAULT_EMAIL)))
+            .andExpect(jsonPath("$.[*].adresse").value(hasItem(DEFAULT_ADRESSE)))
+            .andExpect(jsonPath("$.[*].situationMatrimoniale").value(hasItem(DEFAULT_SITUATION_MATRIMONIALE.toString())))
+            .andExpect(jsonPath("$.[*].lieuNaissance").value(hasItem(DEFAULT_LIEU_NAISSANCE)))
+            .andExpect(jsonPath("$.[*].dateNaissance").value(hasItem(DEFAULT_DATE_NAISSANCE.toString())));
 
         // Check, that the count call also returns 1
         restAgentMockMvc
@@ -719,7 +1068,15 @@ class AgentResourceIT {
         Agent updatedAgent = agentRepository.findById(agent.getId()).orElseThrow();
         // Disconnect from session so that the updates on updatedAgent are not directly saved in db
         em.detach(updatedAgent);
-        updatedAgent.nom(UPDATED_NOM).prenoms(UPDATED_PRENOMS).telephone(UPDATED_TELEPHONE).email(UPDATED_EMAIL);
+        updatedAgent
+            .nom(UPDATED_NOM)
+            .prenoms(UPDATED_PRENOMS)
+            .telephone(UPDATED_TELEPHONE)
+            .email(UPDATED_EMAIL)
+            .adresse(UPDATED_ADRESSE)
+            .situationMatrimoniale(UPDATED_SITUATION_MATRIMONIALE)
+            .lieuNaissance(UPDATED_LIEU_NAISSANCE)
+            .dateNaissance(UPDATED_DATE_NAISSANCE);
         AgentDTO agentDTO = agentMapper.toDto(updatedAgent);
 
         restAgentMockMvc
@@ -825,7 +1182,13 @@ class AgentResourceIT {
         Agent partialUpdatedAgent = new Agent();
         partialUpdatedAgent.setId(agent.getId());
 
-        partialUpdatedAgent.prenoms(UPDATED_PRENOMS).telephone(UPDATED_TELEPHONE).email(UPDATED_EMAIL);
+        partialUpdatedAgent
+            .prenoms(UPDATED_PRENOMS)
+            .telephone(UPDATED_TELEPHONE)
+            .email(UPDATED_EMAIL)
+            .situationMatrimoniale(UPDATED_SITUATION_MATRIMONIALE)
+            .lieuNaissance(UPDATED_LIEU_NAISSANCE)
+            .dateNaissance(UPDATED_DATE_NAISSANCE);
 
         restAgentMockMvc
             .perform(
@@ -853,7 +1216,15 @@ class AgentResourceIT {
         Agent partialUpdatedAgent = new Agent();
         partialUpdatedAgent.setId(agent.getId());
 
-        partialUpdatedAgent.nom(UPDATED_NOM).prenoms(UPDATED_PRENOMS).telephone(UPDATED_TELEPHONE).email(UPDATED_EMAIL);
+        partialUpdatedAgent
+            .nom(UPDATED_NOM)
+            .prenoms(UPDATED_PRENOMS)
+            .telephone(UPDATED_TELEPHONE)
+            .email(UPDATED_EMAIL)
+            .adresse(UPDATED_ADRESSE)
+            .situationMatrimoniale(UPDATED_SITUATION_MATRIMONIALE)
+            .lieuNaissance(UPDATED_LIEU_NAISSANCE)
+            .dateNaissance(UPDATED_DATE_NAISSANCE);
 
         restAgentMockMvc
             .perform(
@@ -979,7 +1350,11 @@ class AgentResourceIT {
             .andExpect(jsonPath("$.[*].nom").value(hasItem(DEFAULT_NOM)))
             .andExpect(jsonPath("$.[*].prenoms").value(hasItem(DEFAULT_PRENOMS)))
             .andExpect(jsonPath("$.[*].telephone").value(hasItem(DEFAULT_TELEPHONE)))
-            .andExpect(jsonPath("$.[*].email").value(hasItem(DEFAULT_EMAIL)));
+            .andExpect(jsonPath("$.[*].email").value(hasItem(DEFAULT_EMAIL)))
+            .andExpect(jsonPath("$.[*].adresse").value(hasItem(DEFAULT_ADRESSE)))
+            .andExpect(jsonPath("$.[*].situationMatrimoniale").value(hasItem(DEFAULT_SITUATION_MATRIMONIALE.toString())))
+            .andExpect(jsonPath("$.[*].lieuNaissance").value(hasItem(DEFAULT_LIEU_NAISSANCE)))
+            .andExpect(jsonPath("$.[*].dateNaissance").value(hasItem(DEFAULT_DATE_NAISSANCE.toString())));
     }
 
     protected long getRepositoryCount() {

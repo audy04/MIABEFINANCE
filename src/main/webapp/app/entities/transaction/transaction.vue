@@ -58,25 +58,9 @@
               <span v-text="t$('miabefinanceApp.transaction.montant')"></span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" :field-name="'montant'"></jhi-sort-indicator>
             </th>
-            <th scope="row" @click="changeOrder('dateTransaction')">
-              <span v-text="t$('miabefinanceApp.transaction.dateTransaction')"></span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" :field-name="'dateTransaction'"></jhi-sort-indicator>
-            </th>
             <th scope="row" @click="changeOrder('typeTransaction')">
               <span v-text="t$('miabefinanceApp.transaction.typeTransaction')"></span>
               <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" :field-name="'typeTransaction'"></jhi-sort-indicator>
-            </th>
-            <th scope="row" @click="changeOrder('statut')">
-              <span v-text="t$('miabefinanceApp.transaction.statut')"></span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" :field-name="'statut'"></jhi-sort-indicator>
-            </th>
-            <th scope="row" @click="changeOrder('frais')">
-              <span v-text="t$('miabefinanceApp.transaction.frais')"></span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" :field-name="'frais'"></jhi-sort-indicator>
-            </th>
-            <th scope="row" @click="changeOrder('reference')">
-              <span v-text="t$('miabefinanceApp.transaction.reference')"></span>
-              <jhi-sort-indicator :current-order="propOrder" :reverse="reverse" :field-name="'reference'"></jhi-sort-indicator>
             </th>
             <th scope="row" @click="changeOrder('modePaiement')">
               <span v-text="t$('miabefinanceApp.transaction.modePaiement')"></span>
@@ -103,11 +87,7 @@
               <router-link :to="{ name: 'TransactionView', params: { transactionId: transaction.id } }">{{ transaction.id }}</router-link>
             </td>
             <td>{{ transaction.montant }}</td>
-            <td>{{ transaction.dateTransaction }}</td>
             <td v-text="t$('miabefinanceApp.TransactionType.' + transaction.typeTransaction)"></td>
-            <td v-text="t$('miabefinanceApp.StatutTransaction.' + transaction.statut)"></td>
-            <td>{{ transaction.frais }}</td>
-            <td>{{ transaction.reference }}</td>
             <td v-text="t$('miabefinanceApp.ModePaiement.' + transaction.modePaiement)"></td>
             <td>
               <div v-if="transaction.client">

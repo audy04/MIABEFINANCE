@@ -13,34 +13,10 @@
             <span>{{ transaction.montant }}</span>
           </dd>
           <dt>
-            <span v-text="t$('miabefinanceApp.transaction.dateTransaction')"></span>
-          </dt>
-          <dd>
-            <span>{{ transaction.dateTransaction }}</span>
-          </dd>
-          <dt>
             <span v-text="t$('miabefinanceApp.transaction.typeTransaction')"></span>
           </dt>
           <dd>
             <span v-text="t$('miabefinanceApp.TransactionType.' + transaction.typeTransaction)"></span>
-          </dd>
-          <dt>
-            <span v-text="t$('miabefinanceApp.transaction.statut')"></span>
-          </dt>
-          <dd>
-            <span v-text="t$('miabefinanceApp.StatutTransaction.' + transaction.statut)"></span>
-          </dd>
-          <dt>
-            <span v-text="t$('miabefinanceApp.transaction.frais')"></span>
-          </dt>
-          <dd>
-            <span>{{ transaction.frais }}</span>
-          </dd>
-          <dt>
-            <span v-text="t$('miabefinanceApp.transaction.reference')"></span>
-          </dt>
-          <dd>
-            <span>{{ transaction.reference }}</span>
           </dd>
           <dt>
             <span v-text="t$('miabefinanceApp.transaction.modePaiement')"></span>

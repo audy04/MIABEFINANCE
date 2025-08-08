@@ -5,10 +5,14 @@ import { useRoute, useRouter } from 'vue-router';
 import AgenceService from './agence.service';
 import { type IAgence } from '@/shared/model/agence.model';
 import { useAlertService } from '@/shared/alert/alert.service';
+import SidebarGerant from '@/Sidebar/sidebar-gerant.vue';
 
 export default defineComponent({
   compatConfig: { MODE: 3 },
   name: 'AgenceDetails',
+  components: {
+    SidebarGerant,
+  },
   setup() {
     const agenceService = inject('agenceService', () => new AgenceService());
     const alertService = inject('alertService', () => useAlertService(), true);

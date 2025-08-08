@@ -80,6 +80,10 @@ class AgentCriteriaTest {
         agentCriteria.prenoms();
         agentCriteria.telephone();
         agentCriteria.email();
+        agentCriteria.adresse();
+        agentCriteria.situationMatrimoniale();
+        agentCriteria.lieuNaissance();
+        agentCriteria.dateNaissance();
         agentCriteria.userId();
         agentCriteria.agenceId();
         agentCriteria.pretsId();
@@ -95,6 +99,10 @@ class AgentCriteriaTest {
                 condition.apply(criteria.getPrenoms()) &&
                 condition.apply(criteria.getTelephone()) &&
                 condition.apply(criteria.getEmail()) &&
+                condition.apply(criteria.getAdresse()) &&
+                condition.apply(criteria.getSituationMatrimoniale()) &&
+                condition.apply(criteria.getLieuNaissance()) &&
+                condition.apply(criteria.getDateNaissance()) &&
                 condition.apply(criteria.getUserId()) &&
                 condition.apply(criteria.getAgenceId()) &&
                 condition.apply(criteria.getPretsId()) &&
@@ -112,6 +120,10 @@ class AgentCriteriaTest {
                 condition.apply(criteria.getPrenoms(), copy.getPrenoms()) &&
                 condition.apply(criteria.getTelephone(), copy.getTelephone()) &&
                 condition.apply(criteria.getEmail(), copy.getEmail()) &&
+                condition.apply(criteria.getAdresse(), copy.getAdresse()) &&
+                condition.apply(criteria.getSituationMatrimoniale(), copy.getSituationMatrimoniale()) &&
+                condition.apply(criteria.getLieuNaissance(), copy.getLieuNaissance()) &&
+                condition.apply(criteria.getDateNaissance(), copy.getDateNaissance()) &&
                 condition.apply(criteria.getUserId(), copy.getUserId()) &&
                 condition.apply(criteria.getAgenceId(), copy.getAgenceId()) &&
                 condition.apply(criteria.getPretsId(), copy.getPretsId()) &&

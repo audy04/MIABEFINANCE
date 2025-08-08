@@ -1,12 +1,16 @@
 package com.memoire.miabefinance.service.impl;
 
+import com.memoire.miabefinance.domain.Authority;
 import com.memoire.miabefinance.domain.Client;
+import com.memoire.miabefinance.domain.User;
 import com.memoire.miabefinance.repository.ClientRepository;
 import com.memoire.miabefinance.repository.UserRepository;
 import com.memoire.miabefinance.repository.search.ClientSearchRepository;
+import com.memoire.miabefinance.security.AuthoritiesConstants;
 import com.memoire.miabefinance.service.ClientService;
 import com.memoire.miabefinance.service.dto.ClientDTO;
 import com.memoire.miabefinance.service.mapper.ClientMapper;
+import java.util.HashSet;
 import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,9 +19,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/**
- * Service Implementation for managing {@link com.memoire.miabefinance.domain.Client}.
- */
 @Service
 @Transactional
 public class ClientServiceImpl implements ClientService {
@@ -25,11 +26,8 @@ public class ClientServiceImpl implements ClientService {
     private static final Logger LOG = LoggerFactory.getLogger(ClientServiceImpl.class);
 
     private final ClientRepository clientRepository;
-
     private final ClientMapper clientMapper;
-
     private final ClientSearchRepository clientSearchRepository;
-
     private final UserRepository userRepository;
 
     public ClientServiceImpl(
@@ -47,12 +45,30 @@ public class ClientServiceImpl implements ClientService {
     @Override
     public ClientDTO save(ClientDTO clientDTO) {
         LOG.debug("Request to save Client : {}", clientDTO);
-        Client client = clientMapper.toEntity(clientDTO);
+        final Client client = clientMapper.toEntity(clientDTO);
+
         Long userId = client.getUser().getId();
-        userRepository.findById(userId).ifPresent(client::user);
-        client = clientRepository.save(client);
-        clientSearchRepository.index(client);
-        return clientMapper.toDto(client);
+        userRepository
+            .findById(userId)
+            .ifPresent(user -> {
+                // Assigner le rôle ROLE_CLIENT s’il ne l’a pas déjà
+                if (user.getAuthorities().stream().noneMatch(auth -> AuthoritiesConstants.CLIENT.equals(auth.getName()))) {
+                    Authority clientAuthority = new Authority();
+                    clientAuthority.setName(AuthoritiesConstants.CLIENT);
+
+                    if (user.getAuthorities() == null) {
+                        user.setAuthorities(new HashSet<>());
+                    }
+                    user.getAuthorities().add(clientAuthority);
+                    userRepository.save(user);
+                }
+
+                client.user(user);
+            });
+
+        Client savedClient = clientRepository.save(client);
+        clientSearchRepository.index(savedClient);
+        return clientMapper.toDto(savedClient);
     }
 
     @Override
@@ -72,7 +88,6 @@ public class ClientServiceImpl implements ClientService {
             .findById(clientDTO.getId())
             .map(existingClient -> {
                 clientMapper.partialUpdate(existingClient, clientDTO);
-
                 return existingClient;
             })
             .map(clientRepository::save)

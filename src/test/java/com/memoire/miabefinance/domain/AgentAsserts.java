@@ -61,7 +61,13 @@ public class AgentAsserts {
             .satisfies(a -> assertThat(a.getNom()).as("check nom").isEqualTo(expected.getNom()))
             .satisfies(a -> assertThat(a.getPrenoms()).as("check prenoms").isEqualTo(expected.getPrenoms()))
             .satisfies(a -> assertThat(a.getTelephone()).as("check telephone").isEqualTo(expected.getTelephone()))
-            .satisfies(a -> assertThat(a.getEmail()).as("check email").isEqualTo(expected.getEmail()));
+            .satisfies(a -> assertThat(a.getEmail()).as("check email").isEqualTo(expected.getEmail()))
+            .satisfies(a -> assertThat(a.getAdresse()).as("check adresse").isEqualTo(expected.getAdresse()))
+            .satisfies(a ->
+                assertThat(a.getSituationMatrimoniale()).as("check situationMatrimoniale").isEqualTo(expected.getSituationMatrimoniale())
+            )
+            .satisfies(a -> assertThat(a.getLieuNaissance()).as("check lieuNaissance").isEqualTo(expected.getLieuNaissance()))
+            .satisfies(a -> assertThat(a.getDateNaissance()).as("check dateNaissance").isEqualTo(expected.getDateNaissance()));
     }
 
     /**

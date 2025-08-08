@@ -4,14 +4,14 @@
       "home": {
         "title": "Agents",
         "refreshListLabel": "Actualiser la liste",
-        "createLabel": "Créer un nouveau Agent",
+        "createLabel": "Créer un nouvel Agent",
         "createOrEditLabel": "Créer ou éditer un Agent",
         "search": "Recherche pour Agent",
         "notFound": "Aucun Agent trouvé"
       },
       "created": "Un nouveau Agent a été créé avec l'identifiant { param }",
-      "updated": "Le Agent avec l'identifiant { param } a été mis à jour",
-      "deleted": "Le Agent avec l'identifiant { param } a été supprimé",
+      "updated": "L'Agent a été mis à jour",
+      "deleted": "L'Agent a été supprimé",
       "delete": {
         "question": "Êtes-vous certain de vouloir supprimer le Agent { id } ?"
       },
@@ -23,7 +23,11 @@
       "prenoms": "Prenoms",
       "telephone": "Telephone",
       "email": "Email",
-      "user": "User",
+      "adresse": "Adresse",
+      "situationMatrimoniale": "Situation Matrimoniale",
+      "lieuNaissance": "Lieu Naissance",
+      "dateNaissance": "Date Naissance",
+      "user": "Nom d'utilisateur",
       "agence": "Agence",
       "prets": "Prets",
       "clients": "Clients"

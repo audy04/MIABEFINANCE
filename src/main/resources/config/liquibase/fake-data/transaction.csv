@@ -1,11 +1,11 @@
-id;montant;date_transaction;type_transaction;statut;frais;reference;mode_paiement;client_id;tontine_id;pret_id
-1;hebdomadaire ouf atchoum;2025-07-13;REMBOURSEMENT;ANNULEE;32216.08;administration hors de;FLOOZ;1;1;1
-2;hôte drelin d'abord;2025-07-13;RETRAIT;ANNULEE;16351.57;mature athlète;VIREMENT_BANCAIRE;2;2;2
-3;avant de;2025-07-13;RETRAIT;ANNULEE;23122.57;à même membre de l’équipe;VIREMENT_BANCAIRE;2;3;3
-4;personnel professionnel tsoin-tsoin dense;2025-07-13;RETRAIT;ANNULEE;23632.73;d'entre que hebdomadaire;FLOOZ;1;4;4
-5;ferme membre du personnel;2025-07-13;RETRAIT;EN_ATTENTE;24565.04;maigre;FLOOZ;2;5;5
-6;coin-coin soit;2025-07-13;VIREMENT;ANNULEE;3961.55;autour de au défaut de si;VIREMENT_BANCAIRE;1;6;6
-7;dès que hirsute;2025-07-13;COTISATION;ANNULEE;23900.76;pour que que menacer;FLOOZ;2;7;7
-8;avant que au prix de;2025-07-13;REMBOURSEMENT;EN_ATTENTE;21702.02;tant commis de cuisine;VIREMENT_BANCAIRE;2;8;8
-9;prier;2025-07-13;RETRAIT;EN_ATTENTE;4308.85;de peur que à défaut de de sorte que;FLOOZ;1;9;9
-10;depuis hier;2025-07-13;DEPOT;ANNULEE;28477.01;ha;VIREMENT_BANCAIRE;2;10;10
+id;montant;type_transaction;mode_paiement;client_id;tontine_id;pret_id
+1;hebdomadaire ouf atchoum;COTISATION;VIREMENT_BANCAIRE;1;1;1
+2;lors hors de;RETRAIT;VIREMENT_BANCAIRE;2;2;2
+3;croâ;COTISATION;FLOOZ;2;3;3
+4;membre à vie quoique aussitôt;VIREMENT;VIREMENT_BANCAIRE;1;4;4
+5;athlète camarade;COTISATION;VIREMENT_BANCAIRE;1;5;5
+6;durant à même;REMBOURSEMENT;TMONEY;1;6;6
+7;étonner;COTISATION;VIREMENT_BANCAIRE;2;7;7
+8;tsoin-tsoin dense membre du personnel;REMBOURSEMENT;FLOOZ;1;8;8
+9;à l'insu de;RETRAIT;FLOOZ;2;9;9
+10;carrément ouin groin groin;RETRAIT;TMONEY;1;10;10

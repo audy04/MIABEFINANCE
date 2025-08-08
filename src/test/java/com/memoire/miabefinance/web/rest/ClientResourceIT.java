@@ -131,26 +131,6 @@ class ClientResourceIT {
         em.persist(user);
         em.flush();
         client.setUser(user);
-        // Add required entity
-        Tontine tontine;
-        if (TestUtil.findAll(em, Tontine.class).isEmpty()) {
-            tontine = TontineResourceIT.createEntity(em);
-            em.persist(tontine);
-            em.flush();
-        } else {
-            tontine = TestUtil.findAll(em, Tontine.class).get(0);
-        }
-        client.getTontines().add(tontine);
-        // Add required entity
-        Agent agent;
-        if (TestUtil.findAll(em, Agent.class).isEmpty()) {
-            agent = AgentResourceIT.createEntity(em);
-            em.persist(agent);
-            em.flush();
-        } else {
-            agent = TestUtil.findAll(em, Agent.class).get(0);
-        }
-        client.setAgent(agent);
         return client;
     }
 
@@ -173,18 +153,6 @@ class ClientResourceIT {
         em.persist(user);
         em.flush();
         updatedClient.setUser(user);
-        // Add required entity
-        Tontine tontine;
-        tontine = TontineResourceIT.createUpdatedEntity(em);
-        em.persist(tontine);
-        em.flush();
-        updatedClient.getTontines().add(tontine);
-        // Add required entity
-        Agent agent;
-        agent = AgentResourceIT.createUpdatedEntity(em);
-        em.persist(agent);
-        em.flush();
-        updatedClient.setAgent(agent);
         return updatedClient;
     }
 

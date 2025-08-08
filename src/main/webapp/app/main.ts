@@ -16,6 +16,10 @@ import JhiSortIndicatorComponent from '@/shared/sort/jhi-sort-indicator.vue';
 import { useLoginModal } from '@/account/login-modal';
 import AccountService from '@/account/account.service';
 
+import 'bootstrap';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import 'bootstrap/dist/js/bootstrap.bundle.min.js';
+
 import '../content/scss/global.scss';
 import '../content/scss/vendor.scss';
 import TranslationService from '@/locale/translation.service';
@@ -122,7 +126,7 @@ const app = createApp({
     });
 
     setupAxiosInterceptors(
-      error => {
+      (error: { response: { config: { url: any }; status: any }; status: any }) => {
         const url = error.response?.config?.url;
         const status = error.status || error.response.status;
         if (status === 401) {
@@ -136,7 +140,7 @@ const app = createApp({
         }
         return Promise.reject(error);
       },
-      error => {
+      (error: any) => {
         return Promise.reject(error);
       },
     );

@@ -31,6 +31,30 @@
             <span>{{ agent.email }}</span>
           </dd>
           <dt>
+            <span v-text="t$('miabefinanceApp.agent.adresse')"></span>
+          </dt>
+          <dd>
+            <span>{{ agent.adresse }}</span>
+          </dd>
+          <dt>
+            <span v-text="t$('miabefinanceApp.agent.situationMatrimoniale')"></span>
+          </dt>
+          <dd>
+            <span v-text="t$('miabefinanceApp.SituationMatrimoniale.' + agent.situationMatrimoniale)"></span>
+          </dd>
+          <dt>
+            <span v-text="t$('miabefinanceApp.agent.lieuNaissance')"></span>
+          </dt>
+          <dd>
+            <span>{{ agent.lieuNaissance }}</span>
+          </dd>
+          <dt>
+            <span v-text="t$('miabefinanceApp.agent.dateNaissance')"></span>
+          </dt>
+          <dd>
+            <span>{{ agent.dateNaissance }}</span>
+          </dd>
+          <dt>
             <span v-text="t$('miabefinanceApp.agent.user')"></span>
           </dt>
           <dd>

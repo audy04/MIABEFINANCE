@@ -26,20 +26,20 @@ export default class AccountService {
     }
   }
 
-  async retrieveAccount(): Promise<boolean> {
+  async retrieveAccount(): Promise<any | null> {
     try {
       const response = await axios.get<any>('api/account');
       if (response.status === 200 && response.data?.login) {
         const account = response.data;
         this.store.setAuthentication(account);
-        return true;
+        return account;
       }
     } catch {
       // Ignore error
     }
 
     this.store.logout();
-    return false;
+    return null;
   }
 
   async loadAccount() {

@@ -31,44 +31,6 @@
           <div class="form-group">
             <label
               class="form-control-label"
-              v-text="t$('miabefinanceApp.transaction.dateTransaction')"
-              for="transaction-dateTransaction"
-            ></label>
-            <b-input-group class="mb-3">
-              <b-input-group-prepend>
-                <b-form-datepicker
-                  aria-controls="transaction-dateTransaction"
-                  v-model="v$.dateTransaction.$model"
-                  name="dateTransaction"
-                  class="form-control"
-                  :locale="currentLanguage"
-                  button-only
-                  today-button
-                  reset-button
-                  close-button
-                >
-                </b-form-datepicker>
-              </b-input-group-prepend>
-              <b-form-input
-                id="transaction-dateTransaction"
-                data-cy="dateTransaction"
-                type="text"
-                class="form-control"
-                name="dateTransaction"
-                :class="{ valid: !v$.dateTransaction.$invalid, invalid: v$.dateTransaction.$invalid }"
-                v-model="v$.dateTransaction.$model"
-                required
-              />
-            </b-input-group>
-            <div v-if="v$.dateTransaction.$anyDirty && v$.dateTransaction.$invalid">
-              <small class="form-text text-danger" v-for="error of v$.dateTransaction.$errors" :key="error.$uid">{{
-                error.$message
-              }}</small>
-            </div>
-          </div>
-          <div class="form-group">
-            <label
-              class="form-control-label"
               v-text="t$('miabefinanceApp.transaction.typeTransaction')"
               for="transaction-typeTransaction"
             ></label>
@@ -94,62 +56,6 @@
               <small class="form-text text-danger" v-for="error of v$.typeTransaction.$errors" :key="error.$uid">{{
                 error.$message
               }}</small>
-            </div>
-          </div>
-          <div class="form-group">
-            <label class="form-control-label" v-text="t$('miabefinanceApp.transaction.statut')" for="transaction-statut"></label>
-            <select
-              class="form-control"
-              name="statut"
-              :class="{ valid: !v$.statut.$invalid, invalid: v$.statut.$invalid }"
-              v-model="v$.statut.$model"
-              id="transaction-statut"
-              data-cy="statut"
-              required
-            >
-              <option
-                v-for="statutTransaction in statutTransactionValues"
-                :key="statutTransaction"
-                :value="statutTransaction"
-                :label="t$('miabefinanceApp.StatutTransaction.' + statutTransaction)"
-              >
-                {{ statutTransaction }}
-              </option>
-            </select>
-            <div v-if="v$.statut.$anyDirty && v$.statut.$invalid">
-              <small class="form-text text-danger" v-for="error of v$.statut.$errors" :key="error.$uid">{{ error.$message }}</small>
-            </div>
-          </div>
-          <div class="form-group">
-            <label class="form-control-label" v-text="t$('miabefinanceApp.transaction.frais')" for="transaction-frais"></label>
-            <input
-              type="number"
-              class="form-control"
-              name="frais"
-              id="transaction-frais"
-              data-cy="frais"
-              :class="{ valid: !v$.frais.$invalid, invalid: v$.frais.$invalid }"
-              v-model.number="v$.frais.$model"
-              required
-            />
-            <div v-if="v$.frais.$anyDirty && v$.frais.$invalid">
-              <small class="form-text text-danger" v-for="error of v$.frais.$errors" :key="error.$uid">{{ error.$message }}</small>
-            </div>
-          </div>
-          <div class="form-group">
-            <label class="form-control-label" v-text="t$('miabefinanceApp.transaction.reference')" for="transaction-reference"></label>
-            <input
-              type="text"
-              class="form-control"
-              name="reference"
-              id="transaction-reference"
-              data-cy="reference"
-              :class="{ valid: !v$.reference.$invalid, invalid: v$.reference.$invalid }"
-              v-model="v$.reference.$model"
-              required
-            />
-            <div v-if="v$.reference.$anyDirty && v$.reference.$invalid">
-              <small class="form-text text-danger" v-for="error of v$.reference.$errors" :key="error.$uid">{{ error.$message }}</small>
             </div>
           </div>
           <div class="form-group">

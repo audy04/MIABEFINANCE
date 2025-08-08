@@ -55,14 +55,12 @@ public class Client implements Serializable {
     @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Text)
     private String adresse;
 
-    @OneToOne(fetch = FetchType.LAZY, optional = false)
-    @NotNull
+    @OneToOne(fetch = FetchType.LAZY)
     @MapsId
     @JoinColumn(name = "id")
     private User user;
 
     @ManyToMany(fetch = FetchType.LAZY)
-    @NotNull
     @JoinTable(
         name = "rel_client__tontines",
         joinColumns = @JoinColumn(name = "client_id"),
@@ -84,8 +82,7 @@ public class Client implements Serializable {
     @JsonIgnoreProperties(value = { "client", "tontine", "pret" }, allowSetters = true)
     private Set<Transaction> transactions = new HashSet<>();
 
-    @ManyToOne(optional = false)
-    @NotNull
+    @ManyToOne(fetch = FetchType.LAZY)
     @JsonIgnoreProperties(value = { "user", "agence", "prets", "clients" }, allowSetters = true)
     private Agent agent;
 

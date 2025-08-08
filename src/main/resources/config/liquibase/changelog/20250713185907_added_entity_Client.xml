@@ -33,7 +33,7 @@
                 <constraints nullable="false" />
             </column>
             <column name="agent_id" type="bigint">
-                <constraints nullable="false" />
+                <constraints nullable="true" />
             </column>
             <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
         </createTable>
@@ -76,7 +76,6 @@
             <column name="email" type="string"/>
             <column name="solde" type="numeric"/>
             <column name="adresse" type="string"/>
-            <column name="agent_id" type="numeric"/>
             <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
         </loadData>
     </changeSet>

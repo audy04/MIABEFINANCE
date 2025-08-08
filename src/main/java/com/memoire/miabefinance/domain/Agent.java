@@ -1,9 +1,11 @@
 package com.memoire.miabefinance.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.memoire.miabefinance.domain.enumeration.SituationMatrimoniale;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import java.io.Serializable;
+import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
 import org.hibernate.annotations.Cache;
@@ -44,6 +46,26 @@ public class Agent implements Serializable {
     @Column(name = "email", nullable = false)
     @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Text)
     private String email;
+
+    @NotNull
+    @Column(name = "adresse", nullable = false)
+    @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Text)
+    private String adresse;
+
+    @NotNull
+    @Enumerated(EnumType.STRING)
+    @Column(name = "situation_matrimoniale", nullable = false)
+    @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Keyword)
+    private SituationMatrimoniale situationMatrimoniale;
+
+    @NotNull
+    @Column(name = "lieu_naissance", nullable = false)
+    @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Text)
+    private String lieuNaissance;
+
+    @NotNull
+    @Column(name = "date_naissance", nullable = false)
+    private LocalDate dateNaissance;
 
     @OneToOne(fetch = FetchType.LAZY, optional = false)
     @NotNull
@@ -133,6 +155,58 @@ public class Agent implements Serializable {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getAdresse() {
+        return this.adresse;
+    }
+
+    public Agent adresse(String adresse) {
+        this.setAdresse(adresse);
+        return this;
+    }
+
+    public void setAdresse(String adresse) {
+        this.adresse = adresse;
+    }
+
+    public SituationMatrimoniale getSituationMatrimoniale() {
+        return this.situationMatrimoniale;
+    }
+
+    public Agent situationMatrimoniale(SituationMatrimoniale situationMatrimoniale) {
+        this.setSituationMatrimoniale(situationMatrimoniale);
+        return this;
+    }
+
+    public void setSituationMatrimoniale(SituationMatrimoniale situationMatrimoniale) {
+        this.situationMatrimoniale = situationMatrimoniale;
+    }
+
+    public String getLieuNaissance() {
+        return this.lieuNaissance;
+    }
+
+    public Agent lieuNaissance(String lieuNaissance) {
+        this.setLieuNaissance(lieuNaissance);
+        return this;
+    }
+
+    public void setLieuNaissance(String lieuNaissance) {
+        this.lieuNaissance = lieuNaissance;
+    }
+
+    public LocalDate getDateNaissance() {
+        return this.dateNaissance;
+    }
+
+    public Agent dateNaissance(LocalDate dateNaissance) {
+        this.setDateNaissance(dateNaissance);
+        return this;
+    }
+
+    public void setDateNaissance(LocalDate dateNaissance) {
+        this.dateNaissance = dateNaissance;
     }
 
     public User getUser() {
@@ -251,6 +325,10 @@ public class Agent implements Serializable {
             ", prenoms='" + getPrenoms() + "'" +
             ", telephone='" + getTelephone() + "'" +
             ", email='" + getEmail() + "'" +
+            ", adresse='" + getAdresse() + "'" +
+            ", situationMatrimoniale='" + getSituationMatrimoniale() + "'" +
+            ", lieuNaissance='" + getLieuNaissance() + "'" +
+            ", dateNaissance='" + getDateNaissance() + "'" +
             "}";
     }
 }

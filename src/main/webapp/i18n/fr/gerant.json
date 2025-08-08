@@ -23,7 +23,7 @@
       "prenoms": "Prenoms",
       "email": "Email",
       "telephone": "Telephone",
-      "user": "User",
+      "user": "nom d'utilisateur",
       "agence": "Agence"
     }
   }

@@ -47,8 +47,7 @@
       "otherEntityRelationshipName": "client",
       "relationshipName": "user",
       "relationshipSide": "left",
-      "relationshipType": "one-to-one",
-      "relationshipValidateRules": ["required"]
+      "relationshipType": "one-to-one"
     },
     {
       "otherEntityField": "nom",
@@ -56,8 +55,7 @@
       "otherEntityRelationshipName": "clients",
       "relationshipName": "tontines",
       "relationshipSide": "left",
-      "relationshipType": "many-to-many",
-      "relationshipValidateRules": ["required"]
+      "relationshipType": "many-to-many"
     },
     {
       "otherEntityField": "raison",
@@ -81,8 +79,7 @@
       "otherEntityRelationshipName": "clients",
       "relationshipName": "agent",
       "relationshipSide": "left",
-      "relationshipType": "many-to-one",
-      "relationshipValidateRules": ["required"]
+      "relationshipType": "many-to-one"
     }
   ],
   "service": "serviceImpl"

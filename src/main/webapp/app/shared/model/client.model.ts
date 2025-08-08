@@ -10,9 +10,9 @@ export interface IClient {
   email?: string;
   solde?: number;
   adresse?: string;
-  user?: IUser;
-  tontines?: ITontine[];
-  agent?: IAgent;
+  user?: IUser | null;
+  tontines?: ITontine[] | null;
+  agent?: IAgent | null;
 }
 
 export class Client implements IClient {
@@ -24,8 +24,8 @@ export class Client implements IClient {
     public email?: string,
     public solde?: number,
     public adresse?: string,
-    public user?: IUser,
-    public tontines?: ITontine[],
-    public agent?: IAgent,
+    public user?: IUser | null,
+    public tontines?: ITontine[] | null,
+    public agent?: IAgent | null,
   ) {}
 }

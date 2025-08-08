@@ -2,13 +2,10 @@ package com.memoire.miabefinance.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.memoire.miabefinance.domain.enumeration.ModePaiement;
-import com.memoire.miabefinance.domain.enumeration.StatutTransaction;
 import com.memoire.miabefinance.domain.enumeration.TransactionType;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import java.io.Serializable;
-import java.math.BigDecimal;
-import java.time.LocalDate;
 import org.hibernate.annotations.Cache;
 import org.hibernate.annotations.CacheConcurrencyStrategy;
 
@@ -36,29 +33,10 @@ public class Transaction implements Serializable {
     private String montant;
 
     @NotNull
-    @Column(name = "date_transaction", nullable = false, unique = true)
-    private LocalDate dateTransaction;
-
-    @NotNull
     @Enumerated(EnumType.STRING)
     @Column(name = "type_transaction", nullable = false)
     @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Keyword)
     private TransactionType typeTransaction;
-
-    @NotNull
-    @Enumerated(EnumType.STRING)
-    @Column(name = "statut", nullable = false)
-    @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Keyword)
-    private StatutTransaction statut;
-
-    @NotNull
-    @Column(name = "frais", precision = 21, scale = 2, nullable = false)
-    private BigDecimal frais;
-
-    @NotNull
-    @Column(name = "reference", nullable = false)
-    @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Text)
-    private String reference;
 
     @NotNull
     @Enumerated(EnumType.STRING)
@@ -109,19 +87,6 @@ public class Transaction implements Serializable {
         this.montant = montant;
     }
 
-    public LocalDate getDateTransaction() {
-        return this.dateTransaction;
-    }
-
-    public Transaction dateTransaction(LocalDate dateTransaction) {
-        this.setDateTransaction(dateTransaction);
-        return this;
-    }
-
-    public void setDateTransaction(LocalDate dateTransaction) {
-        this.dateTransaction = dateTransaction;
-    }
-
     public TransactionType getTypeTransaction() {
         return this.typeTransaction;
     }
@@ -133,45 +98,6 @@ public class Transaction implements Serializable {
 
     public void setTypeTransaction(TransactionType typeTransaction) {
         this.typeTransaction = typeTransaction;
-    }
-
-    public StatutTransaction getStatut() {
-        return this.statut;
-    }
-
-    public Transaction statut(StatutTransaction statut) {
-        this.setStatut(statut);
-        return this;
-    }
-
-    public void setStatut(StatutTransaction statut) {
-        this.statut = statut;
-    }
-
-    public BigDecimal getFrais() {
-        return this.frais;
-    }
-
-    public Transaction frais(BigDecimal frais) {
-        this.setFrais(frais);
-        return this;
-    }
-
-    public void setFrais(BigDecimal frais) {
-        this.frais = frais;
-    }
-
-    public String getReference() {
-        return this.reference;
-    }
-
-    public Transaction reference(String reference) {
-        this.setReference(reference);
-        return this;
-    }
-
-    public void setReference(String reference) {
-        this.reference = reference;
     }
 
     public ModePaiement getModePaiement() {
@@ -251,11 +177,7 @@ public class Transaction implements Serializable {
         return "Transaction{" +
             "id=" + getId() +
             ", montant='" + getMontant() + "'" +
-            ", dateTransaction='" + getDateTransaction() + "'" +
             ", typeTransaction='" + getTypeTransaction() + "'" +
-            ", statut='" + getStatut() + "'" +
-            ", frais=" + getFrais() +
-            ", reference='" + getReference() + "'" +
             ", modePaiement='" + getModePaiement() + "'" +
             "}";
     }

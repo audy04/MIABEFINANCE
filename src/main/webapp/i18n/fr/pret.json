@@ -4,7 +4,7 @@
       "home": {
         "title": "Prets",
         "refreshListLabel": "Actualiser la liste",
-        "createLabel": "Créer un nouveau Pret",
+        "createLabel": " nouveau Pret",
         "createOrEditLabel": "Créer ou éditer un Pret",
         "search": "Recherche pour Pret",
         "notFound": "Aucun Pret trouvé"

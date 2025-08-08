@@ -9,7 +9,6 @@
       "fieldType": "String",
       "fieldValidateRules": ["required"]
     },
-
     {
       "fieldName": "localisation",
       "fieldType": "String",

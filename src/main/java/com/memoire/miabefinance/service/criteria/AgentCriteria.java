@@ -1,5 +1,6 @@
 package com.memoire.miabefinance.service.criteria;
 
+import com.memoire.miabefinance.domain.enumeration.SituationMatrimoniale;
 import java.io.Serializable;
 import java.util.Objects;
 import java.util.Optional;
@@ -20,6 +21,23 @@ import tech.jhipster.service.filter.*;
 @SuppressWarnings("common-java:DuplicatedBlocks")
 public class AgentCriteria implements Serializable, Criteria {
 
+    /**
+     * Class for filtering SituationMatrimoniale
+     */
+    public static class SituationMatrimonialeFilter extends Filter<SituationMatrimoniale> {
+
+        public SituationMatrimonialeFilter() {}
+
+        public SituationMatrimonialeFilter(SituationMatrimonialeFilter filter) {
+            super(filter);
+        }
+
+        @Override
+        public SituationMatrimonialeFilter copy() {
+            return new SituationMatrimonialeFilter(this);
+        }
+    }
+
     private static final long serialVersionUID = 1L;
 
     private LongFilter id;
@@ -31,6 +49,14 @@ public class AgentCriteria implements Serializable, Criteria {
     private StringFilter telephone;
 
     private StringFilter email;
+
+    private StringFilter adresse;
+
+    private SituationMatrimonialeFilter situationMatrimoniale;
+
+    private StringFilter lieuNaissance;
+
+    private LocalDateFilter dateNaissance;
 
     private LongFilter userId;
 
@@ -50,6 +76,10 @@ public class AgentCriteria implements Serializable, Criteria {
         this.prenoms = other.optionalPrenoms().map(StringFilter::copy).orElse(null);
         this.telephone = other.optionalTelephone().map(StringFilter::copy).orElse(null);
         this.email = other.optionalEmail().map(StringFilter::copy).orElse(null);
+        this.adresse = other.optionalAdresse().map(StringFilter::copy).orElse(null);
+        this.situationMatrimoniale = other.optionalSituationMatrimoniale().map(SituationMatrimonialeFilter::copy).orElse(null);
+        this.lieuNaissance = other.optionalLieuNaissance().map(StringFilter::copy).orElse(null);
+        this.dateNaissance = other.optionalDateNaissance().map(LocalDateFilter::copy).orElse(null);
         this.userId = other.optionalUserId().map(LongFilter::copy).orElse(null);
         this.agenceId = other.optionalAgenceId().map(LongFilter::copy).orElse(null);
         this.pretsId = other.optionalPretsId().map(LongFilter::copy).orElse(null);
@@ -155,6 +185,82 @@ public class AgentCriteria implements Serializable, Criteria {
 
     public void setEmail(StringFilter email) {
         this.email = email;
+    }
+
+    public StringFilter getAdresse() {
+        return adresse;
+    }
+
+    public Optional<StringFilter> optionalAdresse() {
+        return Optional.ofNullable(adresse);
+    }
+
+    public StringFilter adresse() {
+        if (adresse == null) {
+            setAdresse(new StringFilter());
+        }
+        return adresse;
+    }
+
+    public void setAdresse(StringFilter adresse) {
+        this.adresse = adresse;
+    }
+
+    public SituationMatrimonialeFilter getSituationMatrimoniale() {
+        return situationMatrimoniale;
+    }
+
+    public Optional<SituationMatrimonialeFilter> optionalSituationMatrimoniale() {
+        return Optional.ofNullable(situationMatrimoniale);
+    }
+
+    public SituationMatrimonialeFilter situationMatrimoniale() {
+        if (situationMatrimoniale == null) {
+            setSituationMatrimoniale(new SituationMatrimonialeFilter());
+        }
+        return situationMatrimoniale;
+    }
+
+    public void setSituationMatrimoniale(SituationMatrimonialeFilter situationMatrimoniale) {
+        this.situationMatrimoniale = situationMatrimoniale;
+    }
+
+    public StringFilter getLieuNaissance() {
+        return lieuNaissance;
+    }
+
+    public Optional<StringFilter> optionalLieuNaissance() {
+        return Optional.ofNullable(lieuNaissance);
+    }
+
+    public StringFilter lieuNaissance() {
+        if (lieuNaissance == null) {
+            setLieuNaissance(new StringFilter());
+        }
+        return lieuNaissance;
+    }
+
+    public void setLieuNaissance(StringFilter lieuNaissance) {
+        this.lieuNaissance = lieuNaissance;
+    }
+
+    public LocalDateFilter getDateNaissance() {
+        return dateNaissance;
+    }
+
+    public Optional<LocalDateFilter> optionalDateNaissance() {
+        return Optional.ofNullable(dateNaissance);
+    }
+
+    public LocalDateFilter dateNaissance() {
+        if (dateNaissance == null) {
+            setDateNaissance(new LocalDateFilter());
+        }
+        return dateNaissance;
+    }
+
+    public void setDateNaissance(LocalDateFilter dateNaissance) {
+        this.dateNaissance = dateNaissance;
     }
 
     public LongFilter getUserId() {
@@ -267,6 +373,10 @@ public class AgentCriteria implements Serializable, Criteria {
             Objects.equals(prenoms, that.prenoms) &&
             Objects.equals(telephone, that.telephone) &&
             Objects.equals(email, that.email) &&
+            Objects.equals(adresse, that.adresse) &&
+            Objects.equals(situationMatrimoniale, that.situationMatrimoniale) &&
+            Objects.equals(lieuNaissance, that.lieuNaissance) &&
+            Objects.equals(dateNaissance, that.dateNaissance) &&
             Objects.equals(userId, that.userId) &&
             Objects.equals(agenceId, that.agenceId) &&
             Objects.equals(pretsId, that.pretsId) &&
@@ -277,7 +387,22 @@ public class AgentCriteria implements Serializable, Criteria {
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, nom, prenoms, telephone, email, userId, agenceId, pretsId, clientsId, distinct);
+        return Objects.hash(
+            id,
+            nom,
+            prenoms,
+            telephone,
+            email,
+            adresse,
+            situationMatrimoniale,
+            lieuNaissance,
+            dateNaissance,
+            userId,
+            agenceId,
+            pretsId,
+            clientsId,
+            distinct
+        );
     }
 
     // prettier-ignore
@@ -289,6 +414,10 @@ public class AgentCriteria implements Serializable, Criteria {
             optionalPrenoms().map(f -> "prenoms=" + f + ", ").orElse("") +
             optionalTelephone().map(f -> "telephone=" + f + ", ").orElse("") +
             optionalEmail().map(f -> "email=" + f + ", ").orElse("") +
+            optionalAdresse().map(f -> "adresse=" + f + ", ").orElse("") +
+            optionalSituationMatrimoniale().map(f -> "situationMatrimoniale=" + f + ", ").orElse("") +
+            optionalLieuNaissance().map(f -> "lieuNaissance=" + f + ", ").orElse("") +
+            optionalDateNaissance().map(f -> "dateNaissance=" + f + ", ").orElse("") +
             optionalUserId().map(f -> "userId=" + f + ", ").orElse("") +
             optionalAgenceId().map(f -> "agenceId=" + f + ", ").orElse("") +
             optionalPretsId().map(f -> "pretsId=" + f + ", ").orElse("") +

@@ -13,6 +13,7 @@ export default [
     name: 'Register',
     component: Register,
   },
+
   {
     path: '/account/activate',
     name: 'Activate',
@@ -32,7 +33,7 @@ export default [
     path: '/account/password',
     name: 'ChangePassword',
     component: ChangePassword,
-    meta: { authorities: [Authority.USER] },
+    meta: { authorities: [Authority.USER, Authority.AGENT, Authority.CLIENT, Authority.GERANT] },
   },
   {
     path: '/account/settings',

@@ -1,9 +1,7 @@
 import axios from 'axios';
 import sinon from 'sinon';
-import dayjs from 'dayjs';
 
 import TransactionService from './transaction.service';
-import { DATE_FORMAT } from '@/shared/composables/date-format';
 import { Transaction } from '@/shared/model/transaction.model';
 
 const error = {
@@ -27,17 +25,15 @@ describe('Service Tests', () => {
   describe('Transaction Service', () => {
     let service: TransactionService;
     let elemDefault;
-    let currentDate: Date;
 
     beforeEach(() => {
       service = new TransactionService();
-      currentDate = new Date();
-      elemDefault = new Transaction(123, 'AAAAAAA', currentDate, 'DEPOT', 'VALIDEE', 0, 'AAAAAAA', 'FLOOZ');
+      elemDefault = new Transaction(123, 'AAAAAAA', 'DEPOT', 'FLOOZ');
     });
 
     describe('Service methods', () => {
       it('should find an element', async () => {
-        const returnedFromService = { dateTransaction: dayjs(currentDate).format(DATE_FORMAT), ...elemDefault };
+        const returnedFromService = { ...elemDefault };
         axiosStub.get.resolves({ data: returnedFromService });
 
         return service.find(123).then(res => {
@@ -56,8 +52,8 @@ describe('Service Tests', () => {
       });
 
       it('should create a Transaction', async () => {
-        const returnedFromService = { id: 123, dateTransaction: dayjs(currentDate).format(DATE_FORMAT), ...elemDefault };
-        const expected = { dateTransaction: currentDate, ...returnedFromService };
+        const returnedFromService = { id: 123, ...elemDefault };
+        const expected = { ...returnedFromService };
 
         axiosStub.post.resolves({ data: returnedFromService });
         return service.create({}).then(res => {
@@ -77,18 +73,9 @@ describe('Service Tests', () => {
       });
 
       it('should update a Transaction', async () => {
-        const returnedFromService = {
-          montant: 'BBBBBB',
-          dateTransaction: dayjs(currentDate).format(DATE_FORMAT),
-          typeTransaction: 'BBBBBB',
-          statut: 'BBBBBB',
-          frais: 1,
-          reference: 'BBBBBB',
-          modePaiement: 'BBBBBB',
-          ...elemDefault,
-        };
+        const returnedFromService = { montant: 'BBBBBB', typeTransaction: 'BBBBBB', modePaiement: 'BBBBBB', ...elemDefault };
 
-        const expected = { dateTransaction: currentDate, ...returnedFromService };
+        const expected = { ...returnedFromService };
         axiosStub.put.resolves({ data: returnedFromService });
 
         return service.update(expected).then(res => {
@@ -108,10 +95,10 @@ describe('Service Tests', () => {
       });
 
       it('should partial update a Transaction', async () => {
-        const patchObject = { statut: 'BBBBBB', frais: 1, reference: 'BBBBBB', ...new Transaction() };
+        const patchObject = { modePaiement: 'BBBBBB', ...new Transaction() };
         const returnedFromService = Object.assign(patchObject, elemDefault);
 
-        const expected = { dateTransaction: currentDate, ...returnedFromService };
+        const expected = { ...returnedFromService };
         axiosStub.patch.resolves({ data: returnedFromService });
 
         return service.partialUpdate(patchObject).then(res => {
@@ -131,17 +118,8 @@ describe('Service Tests', () => {
       });
 
       it('should return a list of Transaction', async () => {
-        const returnedFromService = {
-          montant: 'BBBBBB',
-          dateTransaction: dayjs(currentDate).format(DATE_FORMAT),
-          typeTransaction: 'BBBBBB',
-          statut: 'BBBBBB',
-          frais: 1,
-          reference: 'BBBBBB',
-          modePaiement: 'BBBBBB',
-          ...elemDefault,
-        };
-        const expected = { dateTransaction: currentDate, ...returnedFromService };
+        const returnedFromService = { montant: 'BBBBBB', typeTransaction: 'BBBBBB', modePaiement: 'BBBBBB', ...elemDefault };
+        const expected = { ...returnedFromService };
         axiosStub.get.resolves([returnedFromService]);
         return service.retrieve({ sort: {}, page: 0, size: 10 }).then(res => {
           expect(res).toContainEqual(expected);

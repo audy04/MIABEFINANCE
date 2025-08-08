@@ -2,7 +2,6 @@ package com.memoire.miabefinance.web.rest;
 
 import static com.memoire.miabefinance.domain.TransactionAsserts.*;
 import static com.memoire.miabefinance.web.rest.TestUtil.createUpdateProxyForBean;
-import static com.memoire.miabefinance.web.rest.TestUtil.sameNumber;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 import static org.hamcrest.Matchers.hasItem;
@@ -17,7 +16,6 @@ import com.memoire.miabefinance.domain.Pret;
 import com.memoire.miabefinance.domain.Tontine;
 import com.memoire.miabefinance.domain.Transaction;
 import com.memoire.miabefinance.domain.enumeration.ModePaiement;
-import com.memoire.miabefinance.domain.enumeration.StatutTransaction;
 import com.memoire.miabefinance.domain.enumeration.TransactionType;
 import com.memoire.miabefinance.repository.TransactionRepository;
 import com.memoire.miabefinance.repository.search.TransactionSearchRepository;
@@ -25,9 +23,6 @@ import com.memoire.miabefinance.service.TransactionService;
 import com.memoire.miabefinance.service.dto.TransactionDTO;
 import com.memoire.miabefinance.service.mapper.TransactionMapper;
 import jakarta.persistence.EntityManager;
-import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -62,22 +57,8 @@ class TransactionResourceIT {
     private static final String DEFAULT_MONTANT = "AAAAAAAAAA";
     private static final String UPDATED_MONTANT = "BBBBBBBBBB";
 
-    private static final LocalDate DEFAULT_DATE_TRANSACTION = LocalDate.ofEpochDay(0L);
-    private static final LocalDate UPDATED_DATE_TRANSACTION = LocalDate.now(ZoneId.systemDefault());
-    private static final LocalDate SMALLER_DATE_TRANSACTION = LocalDate.ofEpochDay(-1L);
-
     private static final TransactionType DEFAULT_TYPE_TRANSACTION = TransactionType.DEPOT;
     private static final TransactionType UPDATED_TYPE_TRANSACTION = TransactionType.RETRAIT;
-
-    private static final StatutTransaction DEFAULT_STATUT = StatutTransaction.VALIDEE;
-    private static final StatutTransaction UPDATED_STATUT = StatutTransaction.ANNULEE;
-
-    private static final BigDecimal DEFAULT_FRAIS = new BigDecimal(1);
-    private static final BigDecimal UPDATED_FRAIS = new BigDecimal(2);
-    private static final BigDecimal SMALLER_FRAIS = new BigDecimal(1 - 1);
-
-    private static final String DEFAULT_REFERENCE = "AAAAAAAAAA";
-    private static final String UPDATED_REFERENCE = "BBBBBBBBBB";
 
     private static final ModePaiement DEFAULT_MODE_PAIEMENT = ModePaiement.FLOOZ;
     private static final ModePaiement UPDATED_MODE_PAIEMENT = ModePaiement.TMONEY;
@@ -126,11 +107,7 @@ class TransactionResourceIT {
     public static Transaction createEntity(EntityManager em) {
         Transaction transaction = new Transaction()
             .montant(DEFAULT_MONTANT)
-            .dateTransaction(DEFAULT_DATE_TRANSACTION)
             .typeTransaction(DEFAULT_TYPE_TRANSACTION)
-            .statut(DEFAULT_STATUT)
-            .frais(DEFAULT_FRAIS)
-            .reference(DEFAULT_REFERENCE)
             .modePaiement(DEFAULT_MODE_PAIEMENT);
         // Add required entity
         Client client;
@@ -174,11 +151,7 @@ class TransactionResourceIT {
     public static Transaction createUpdatedEntity(EntityManager em) {
         Transaction updatedTransaction = new Transaction()
             .montant(UPDATED_MONTANT)
-            .dateTransaction(UPDATED_DATE_TRANSACTION)
             .typeTransaction(UPDATED_TYPE_TRANSACTION)
-            .statut(UPDATED_STATUT)
-            .frais(UPDATED_FRAIS)
-            .reference(UPDATED_REFERENCE)
             .modePaiement(UPDATED_MODE_PAIEMENT);
         // Add required entity
         Client client;
@@ -303,95 +276,11 @@ class TransactionResourceIT {
 
     @Test
     @Transactional
-    void checkDateTransactionIsRequired() throws Exception {
-        long databaseSizeBeforeTest = getRepositoryCount();
-        int searchDatabaseSizeBefore = IterableUtil.sizeOf(transactionSearchRepository.findAll());
-        // set the field null
-        transaction.setDateTransaction(null);
-
-        // Create the Transaction, which fails.
-        TransactionDTO transactionDTO = transactionMapper.toDto(transaction);
-
-        restTransactionMockMvc
-            .perform(post(ENTITY_API_URL).contentType(MediaType.APPLICATION_JSON).content(om.writeValueAsBytes(transactionDTO)))
-            .andExpect(status().isBadRequest());
-
-        assertSameRepositoryCount(databaseSizeBeforeTest);
-
-        int searchDatabaseSizeAfter = IterableUtil.sizeOf(transactionSearchRepository.findAll());
-        assertThat(searchDatabaseSizeAfter).isEqualTo(searchDatabaseSizeBefore);
-    }
-
-    @Test
-    @Transactional
     void checkTypeTransactionIsRequired() throws Exception {
         long databaseSizeBeforeTest = getRepositoryCount();
         int searchDatabaseSizeBefore = IterableUtil.sizeOf(transactionSearchRepository.findAll());
         // set the field null
         transaction.setTypeTransaction(null);
-
-        // Create the Transaction, which fails.
-        TransactionDTO transactionDTO = transactionMapper.toDto(transaction);
-
-        restTransactionMockMvc
-            .perform(post(ENTITY_API_URL).contentType(MediaType.APPLICATION_JSON).content(om.writeValueAsBytes(transactionDTO)))
-            .andExpect(status().isBadRequest());
-
-        assertSameRepositoryCount(databaseSizeBeforeTest);
-
-        int searchDatabaseSizeAfter = IterableUtil.sizeOf(transactionSearchRepository.findAll());
-        assertThat(searchDatabaseSizeAfter).isEqualTo(searchDatabaseSizeBefore);
-    }
-
-    @Test
-    @Transactional
-    void checkStatutIsRequired() throws Exception {
-        long databaseSizeBeforeTest = getRepositoryCount();
-        int searchDatabaseSizeBefore = IterableUtil.sizeOf(transactionSearchRepository.findAll());
-        // set the field null
-        transaction.setStatut(null);
-
-        // Create the Transaction, which fails.
-        TransactionDTO transactionDTO = transactionMapper.toDto(transaction);
-
-        restTransactionMockMvc
-            .perform(post(ENTITY_API_URL).contentType(MediaType.APPLICATION_JSON).content(om.writeValueAsBytes(transactionDTO)))
-            .andExpect(status().isBadRequest());
-
-        assertSameRepositoryCount(databaseSizeBeforeTest);
-
-        int searchDatabaseSizeAfter = IterableUtil.sizeOf(transactionSearchRepository.findAll());
-        assertThat(searchDatabaseSizeAfter).isEqualTo(searchDatabaseSizeBefore);
-    }
-
-    @Test
-    @Transactional
-    void checkFraisIsRequired() throws Exception {
-        long databaseSizeBeforeTest = getRepositoryCount();
-        int searchDatabaseSizeBefore = IterableUtil.sizeOf(transactionSearchRepository.findAll());
-        // set the field null
-        transaction.setFrais(null);
-
-        // Create the Transaction, which fails.
-        TransactionDTO transactionDTO = transactionMapper.toDto(transaction);
-
-        restTransactionMockMvc
-            .perform(post(ENTITY_API_URL).contentType(MediaType.APPLICATION_JSON).content(om.writeValueAsBytes(transactionDTO)))
-            .andExpect(status().isBadRequest());
-
-        assertSameRepositoryCount(databaseSizeBeforeTest);
-
-        int searchDatabaseSizeAfter = IterableUtil.sizeOf(transactionSearchRepository.findAll());
-        assertThat(searchDatabaseSizeAfter).isEqualTo(searchDatabaseSizeBefore);
-    }
-
-    @Test
-    @Transactional
-    void checkReferenceIsRequired() throws Exception {
-        long databaseSizeBeforeTest = getRepositoryCount();
-        int searchDatabaseSizeBefore = IterableUtil.sizeOf(transactionSearchRepository.findAll());
-        // set the field null
-        transaction.setReference(null);
 
         // Create the Transaction, which fails.
         TransactionDTO transactionDTO = transactionMapper.toDto(transaction);
@@ -440,11 +329,7 @@ class TransactionResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(transaction.getId().intValue())))
             .andExpect(jsonPath("$.[*].montant").value(hasItem(DEFAULT_MONTANT)))
-            .andExpect(jsonPath("$.[*].dateTransaction").value(hasItem(DEFAULT_DATE_TRANSACTION.toString())))
             .andExpect(jsonPath("$.[*].typeTransaction").value(hasItem(DEFAULT_TYPE_TRANSACTION.toString())))
-            .andExpect(jsonPath("$.[*].statut").value(hasItem(DEFAULT_STATUT.toString())))
-            .andExpect(jsonPath("$.[*].frais").value(hasItem(sameNumber(DEFAULT_FRAIS))))
-            .andExpect(jsonPath("$.[*].reference").value(hasItem(DEFAULT_REFERENCE)))
             .andExpect(jsonPath("$.[*].modePaiement").value(hasItem(DEFAULT_MODE_PAIEMENT.toString())));
     }
 
@@ -478,11 +363,7 @@ class TransactionResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.id").value(transaction.getId().intValue()))
             .andExpect(jsonPath("$.montant").value(DEFAULT_MONTANT))
-            .andExpect(jsonPath("$.dateTransaction").value(DEFAULT_DATE_TRANSACTION.toString()))
             .andExpect(jsonPath("$.typeTransaction").value(DEFAULT_TYPE_TRANSACTION.toString()))
-            .andExpect(jsonPath("$.statut").value(DEFAULT_STATUT.toString()))
-            .andExpect(jsonPath("$.frais").value(sameNumber(DEFAULT_FRAIS)))
-            .andExpect(jsonPath("$.reference").value(DEFAULT_REFERENCE))
             .andExpect(jsonPath("$.modePaiement").value(DEFAULT_MODE_PAIEMENT.toString()));
     }
 
@@ -553,94 +434,6 @@ class TransactionResourceIT {
 
     @Test
     @Transactional
-    void getAllTransactionsByDateTransactionIsEqualToSomething() throws Exception {
-        // Initialize the database
-        insertedTransaction = transactionRepository.saveAndFlush(transaction);
-
-        // Get all the transactionList where dateTransaction equals to
-        defaultTransactionFiltering(
-            "dateTransaction.equals=" + DEFAULT_DATE_TRANSACTION,
-            "dateTransaction.equals=" + UPDATED_DATE_TRANSACTION
-        );
-    }
-
-    @Test
-    @Transactional
-    void getAllTransactionsByDateTransactionIsInShouldWork() throws Exception {
-        // Initialize the database
-        insertedTransaction = transactionRepository.saveAndFlush(transaction);
-
-        // Get all the transactionList where dateTransaction in
-        defaultTransactionFiltering(
-            "dateTransaction.in=" + DEFAULT_DATE_TRANSACTION + "," + UPDATED_DATE_TRANSACTION,
-            "dateTransaction.in=" + UPDATED_DATE_TRANSACTION
-        );
-    }
-
-    @Test
-    @Transactional
-    void getAllTransactionsByDateTransactionIsNullOrNotNull() throws Exception {
-        // Initialize the database
-        insertedTransaction = transactionRepository.saveAndFlush(transaction);
-
-        // Get all the transactionList where dateTransaction is not null
-        defaultTransactionFiltering("dateTransaction.specified=true", "dateTransaction.specified=false");
-    }
-
-    @Test
-    @Transactional
-    void getAllTransactionsByDateTransactionIsGreaterThanOrEqualToSomething() throws Exception {
-        // Initialize the database
-        insertedTransaction = transactionRepository.saveAndFlush(transaction);
-
-        // Get all the transactionList where dateTransaction is greater than or equal to
-        defaultTransactionFiltering(
-            "dateTransaction.greaterThanOrEqual=" + DEFAULT_DATE_TRANSACTION,
-            "dateTransaction.greaterThanOrEqual=" + UPDATED_DATE_TRANSACTION
-        );
-    }
-
-    @Test
-    @Transactional
-    void getAllTransactionsByDateTransactionIsLessThanOrEqualToSomething() throws Exception {
-        // Initialize the database
-        insertedTransaction = transactionRepository.saveAndFlush(transaction);
-
-        // Get all the transactionList where dateTransaction is less than or equal to
-        defaultTransactionFiltering(
-            "dateTransaction.lessThanOrEqual=" + DEFAULT_DATE_TRANSACTION,
-            "dateTransaction.lessThanOrEqual=" + SMALLER_DATE_TRANSACTION
-        );
-    }
-
-    @Test
-    @Transactional
-    void getAllTransactionsByDateTransactionIsLessThanSomething() throws Exception {
-        // Initialize the database
-        insertedTransaction = transactionRepository.saveAndFlush(transaction);
-
-        // Get all the transactionList where dateTransaction is less than
-        defaultTransactionFiltering(
-            "dateTransaction.lessThan=" + UPDATED_DATE_TRANSACTION,
-            "dateTransaction.lessThan=" + DEFAULT_DATE_TRANSACTION
-        );
-    }
-
-    @Test
-    @Transactional
-    void getAllTransactionsByDateTransactionIsGreaterThanSomething() throws Exception {
-        // Initialize the database
-        insertedTransaction = transactionRepository.saveAndFlush(transaction);
-
-        // Get all the transactionList where dateTransaction is greater than
-        defaultTransactionFiltering(
-            "dateTransaction.greaterThan=" + SMALLER_DATE_TRANSACTION,
-            "dateTransaction.greaterThan=" + DEFAULT_DATE_TRANSACTION
-        );
-    }
-
-    @Test
-    @Transactional
     void getAllTransactionsByTypeTransactionIsEqualToSomething() throws Exception {
         // Initialize the database
         insertedTransaction = transactionRepository.saveAndFlush(transaction);
@@ -673,156 +466,6 @@ class TransactionResourceIT {
 
         // Get all the transactionList where typeTransaction is not null
         defaultTransactionFiltering("typeTransaction.specified=true", "typeTransaction.specified=false");
-    }
-
-    @Test
-    @Transactional
-    void getAllTransactionsByStatutIsEqualToSomething() throws Exception {
-        // Initialize the database
-        insertedTransaction = transactionRepository.saveAndFlush(transaction);
-
-        // Get all the transactionList where statut equals to
-        defaultTransactionFiltering("statut.equals=" + DEFAULT_STATUT, "statut.equals=" + UPDATED_STATUT);
-    }
-
-    @Test
-    @Transactional
-    void getAllTransactionsByStatutIsInShouldWork() throws Exception {
-        // Initialize the database
-        insertedTransaction = transactionRepository.saveAndFlush(transaction);
-
-        // Get all the transactionList where statut in
-        defaultTransactionFiltering("statut.in=" + DEFAULT_STATUT + "," + UPDATED_STATUT, "statut.in=" + UPDATED_STATUT);
-    }
-
-    @Test
-    @Transactional
-    void getAllTransactionsByStatutIsNullOrNotNull() throws Exception {
-        // Initialize the database
-        insertedTransaction = transactionRepository.saveAndFlush(transaction);
-
-        // Get all the transactionList where statut is not null
-        defaultTransactionFiltering("statut.specified=true", "statut.specified=false");
-    }
-
-    @Test
-    @Transactional
-    void getAllTransactionsByFraisIsEqualToSomething() throws Exception {
-        // Initialize the database
-        insertedTransaction = transactionRepository.saveAndFlush(transaction);
-
-        // Get all the transactionList where frais equals to
-        defaultTransactionFiltering("frais.equals=" + DEFAULT_FRAIS, "frais.equals=" + UPDATED_FRAIS);
-    }
-
-    @Test
-    @Transactional
-    void getAllTransactionsByFraisIsInShouldWork() throws Exception {
-        // Initialize the database
-        insertedTransaction = transactionRepository.saveAndFlush(transaction);
-
-        // Get all the transactionList where frais in
-        defaultTransactionFiltering("frais.in=" + DEFAULT_FRAIS + "," + UPDATED_FRAIS, "frais.in=" + UPDATED_FRAIS);
-    }
-
-    @Test
-    @Transactional
-    void getAllTransactionsByFraisIsNullOrNotNull() throws Exception {
-        // Initialize the database
-        insertedTransaction = transactionRepository.saveAndFlush(transaction);
-
-        // Get all the transactionList where frais is not null
-        defaultTransactionFiltering("frais.specified=true", "frais.specified=false");
-    }
-
-    @Test
-    @Transactional
-    void getAllTransactionsByFraisIsGreaterThanOrEqualToSomething() throws Exception {
-        // Initialize the database
-        insertedTransaction = transactionRepository.saveAndFlush(transaction);
-
-        // Get all the transactionList where frais is greater than or equal to
-        defaultTransactionFiltering("frais.greaterThanOrEqual=" + DEFAULT_FRAIS, "frais.greaterThanOrEqual=" + UPDATED_FRAIS);
-    }
-
-    @Test
-    @Transactional
-    void getAllTransactionsByFraisIsLessThanOrEqualToSomething() throws Exception {
-        // Initialize the database
-        insertedTransaction = transactionRepository.saveAndFlush(transaction);
-
-        // Get all the transactionList where frais is less than or equal to
-        defaultTransactionFiltering("frais.lessThanOrEqual=" + DEFAULT_FRAIS, "frais.lessThanOrEqual=" + SMALLER_FRAIS);
-    }
-
-    @Test
-    @Transactional
-    void getAllTransactionsByFraisIsLessThanSomething() throws Exception {
-        // Initialize the database
-        insertedTransaction = transactionRepository.saveAndFlush(transaction);
-
-        // Get all the transactionList where frais is less than
-        defaultTransactionFiltering("frais.lessThan=" + UPDATED_FRAIS, "frais.lessThan=" + DEFAULT_FRAIS);
-    }
-
-    @Test
-    @Transactional
-    void getAllTransactionsByFraisIsGreaterThanSomething() throws Exception {
-        // Initialize the database
-        insertedTransaction = transactionRepository.saveAndFlush(transaction);
-
-        // Get all the transactionList where frais is greater than
-        defaultTransactionFiltering("frais.greaterThan=" + SMALLER_FRAIS, "frais.greaterThan=" + DEFAULT_FRAIS);
-    }
-
-    @Test
-    @Transactional
-    void getAllTransactionsByReferenceIsEqualToSomething() throws Exception {
-        // Initialize the database
-        insertedTransaction = transactionRepository.saveAndFlush(transaction);
-
-        // Get all the transactionList where reference equals to
-        defaultTransactionFiltering("reference.equals=" + DEFAULT_REFERENCE, "reference.equals=" + UPDATED_REFERENCE);
-    }
-
-    @Test
-    @Transactional
-    void getAllTransactionsByReferenceIsInShouldWork() throws Exception {
-        // Initialize the database
-        insertedTransaction = transactionRepository.saveAndFlush(transaction);
-
-        // Get all the transactionList where reference in
-        defaultTransactionFiltering("reference.in=" + DEFAULT_REFERENCE + "," + UPDATED_REFERENCE, "reference.in=" + UPDATED_REFERENCE);
-    }
-
-    @Test
-    @Transactional
-    void getAllTransactionsByReferenceIsNullOrNotNull() throws Exception {
-        // Initialize the database
-        insertedTransaction = transactionRepository.saveAndFlush(transaction);
-
-        // Get all the transactionList where reference is not null
-        defaultTransactionFiltering("reference.specified=true", "reference.specified=false");
-    }
-
-    @Test
-    @Transactional
-    void getAllTransactionsByReferenceContainsSomething() throws Exception {
-        // Initialize the database
-        insertedTransaction = transactionRepository.saveAndFlush(transaction);
-
-        // Get all the transactionList where reference contains
-        defaultTransactionFiltering("reference.contains=" + DEFAULT_REFERENCE, "reference.contains=" + UPDATED_REFERENCE);
-    }
-
-    @Test
-    @Transactional
-    void getAllTransactionsByReferenceNotContainsSomething() throws Exception {
-        // Initialize the database
-        insertedTransaction = transactionRepository.saveAndFlush(transaction);
-
-        // Get all the transactionList where reference does not contain
-        defaultTransactionFiltering("reference.doesNotContain=" + UPDATED_REFERENCE, "reference.doesNotContain=" + DEFAULT_REFERENCE);
     }
 
     @Test
@@ -939,11 +582,7 @@ class TransactionResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(transaction.getId().intValue())))
             .andExpect(jsonPath("$.[*].montant").value(hasItem(DEFAULT_MONTANT)))
-            .andExpect(jsonPath("$.[*].dateTransaction").value(hasItem(DEFAULT_DATE_TRANSACTION.toString())))
             .andExpect(jsonPath("$.[*].typeTransaction").value(hasItem(DEFAULT_TYPE_TRANSACTION.toString())))
-            .andExpect(jsonPath("$.[*].statut").value(hasItem(DEFAULT_STATUT.toString())))
-            .andExpect(jsonPath("$.[*].frais").value(hasItem(sameNumber(DEFAULT_FRAIS))))
-            .andExpect(jsonPath("$.[*].reference").value(hasItem(DEFAULT_REFERENCE)))
             .andExpect(jsonPath("$.[*].modePaiement").value(hasItem(DEFAULT_MODE_PAIEMENT.toString())));
 
         // Check, that the count call also returns 1
@@ -994,14 +633,7 @@ class TransactionResourceIT {
         Transaction updatedTransaction = transactionRepository.findById(transaction.getId()).orElseThrow();
         // Disconnect from session so that the updates on updatedTransaction are not directly saved in db
         em.detach(updatedTransaction);
-        updatedTransaction
-            .montant(UPDATED_MONTANT)
-            .dateTransaction(UPDATED_DATE_TRANSACTION)
-            .typeTransaction(UPDATED_TYPE_TRANSACTION)
-            .statut(UPDATED_STATUT)
-            .frais(UPDATED_FRAIS)
-            .reference(UPDATED_REFERENCE)
-            .modePaiement(UPDATED_MODE_PAIEMENT);
+        updatedTransaction.montant(UPDATED_MONTANT).typeTransaction(UPDATED_TYPE_TRANSACTION).modePaiement(UPDATED_MODE_PAIEMENT);
         TransactionDTO transactionDTO = transactionMapper.toDto(updatedTransaction);
 
         restTransactionMockMvc
@@ -1111,11 +743,7 @@ class TransactionResourceIT {
         Transaction partialUpdatedTransaction = new Transaction();
         partialUpdatedTransaction.setId(transaction.getId());
 
-        partialUpdatedTransaction
-            .typeTransaction(UPDATED_TYPE_TRANSACTION)
-            .frais(UPDATED_FRAIS)
-            .reference(UPDATED_REFERENCE)
-            .modePaiement(UPDATED_MODE_PAIEMENT);
+        partialUpdatedTransaction.modePaiement(UPDATED_MODE_PAIEMENT);
 
         restTransactionMockMvc
             .perform(
@@ -1146,14 +774,7 @@ class TransactionResourceIT {
         Transaction partialUpdatedTransaction = new Transaction();
         partialUpdatedTransaction.setId(transaction.getId());
 
-        partialUpdatedTransaction
-            .montant(UPDATED_MONTANT)
-            .dateTransaction(UPDATED_DATE_TRANSACTION)
-            .typeTransaction(UPDATED_TYPE_TRANSACTION)
-            .statut(UPDATED_STATUT)
-            .frais(UPDATED_FRAIS)
-            .reference(UPDATED_REFERENCE)
-            .modePaiement(UPDATED_MODE_PAIEMENT);
+        partialUpdatedTransaction.montant(UPDATED_MONTANT).typeTransaction(UPDATED_TYPE_TRANSACTION).modePaiement(UPDATED_MODE_PAIEMENT);
 
         restTransactionMockMvc
             .perform(
@@ -1277,11 +898,7 @@ class TransactionResourceIT {
             .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
             .andExpect(jsonPath("$.[*].id").value(hasItem(transaction.getId().intValue())))
             .andExpect(jsonPath("$.[*].montant").value(hasItem(DEFAULT_MONTANT)))
-            .andExpect(jsonPath("$.[*].dateTransaction").value(hasItem(DEFAULT_DATE_TRANSACTION.toString())))
             .andExpect(jsonPath("$.[*].typeTransaction").value(hasItem(DEFAULT_TYPE_TRANSACTION.toString())))
-            .andExpect(jsonPath("$.[*].statut").value(hasItem(DEFAULT_STATUT.toString())))
-            .andExpect(jsonPath("$.[*].frais").value(hasItem(sameNumber(DEFAULT_FRAIS))))
-            .andExpect(jsonPath("$.[*].reference").value(hasItem(DEFAULT_REFERENCE)))
             .andExpect(jsonPath("$.[*].modePaiement").value(hasItem(DEFAULT_MODE_PAIEMENT.toString())));
     }
 
