@@ -139,7 +139,7 @@
           </button>
           <button class="action-btn" @click="showPaymentModal">
             <i class="fas fa-money-bill-wave"></i>
-            <span>Paiement</span>
+            <span>tontine</span>
           </button>
           <button class="action-btn" @click="showLoanRequestModal">
             <i class="fas fa-hand-holding-usd"></i>
