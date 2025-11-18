@@ -19,6 +19,19 @@
     <include file="config/liquibase/changelog/20250713220128_added_entity_Transaction.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250713221928_added_entity_Pret.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250713223322_added_entity_Tontine.xml" relativeToChangelogFile="false"/>
+    <!-- Nouvelles migrations pour le workflow complet -->
+    <include file="config/liquibase/changelog/20251114100000_added_entity_DemandeAdhesion.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251115000000_added_entity_DemandeSuppression.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251115000001_added_entity_constraints_DemandeSuppression.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251115100000_added_columns_client.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251115100001_added_columns_tontine.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251115100002_added_columns_pret.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251115100003_added_entity_StatutPaiementTontine.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251115100004_added_entity_DemandeModificationTontine.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251115100005_added_entity_DemandeDesactivationClient.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251115100006_added_entity_HistoriqueAgence.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251115100007_added_entity_Rapport.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251117000000_alter_client_numero_compte_nullable.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
     <include file="config/liquibase/changelog/20250713185907_added_entity_constraints_Client.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250713220128_added_entity_constraints_Transaction.xml" relativeToChangelogFile="false"/>

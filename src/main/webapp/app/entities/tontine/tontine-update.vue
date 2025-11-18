@@ -30,13 +30,13 @@
                       name="codeTontine"
                       id="tontine-codeTontine"
                       data-cy="codeTontine"
-                      :class="{ 'is-valid': !v$.codeTontine.$invalid, 'is-invalid': v$.codeTontine.$invalid }"
+                      :class="{ 'is-valid': isFieldValid('codeTontine'), 'is-invalid': isFieldInvalid('codeTontine') }"
                       v-model="v$.codeTontine.$model"
                       required
                       placeholder=" "
                     />
                     <label for="tontine-codeTontine" v-text="t$('miabefinanceApp.tontine.codeTontine')"></label>
-                    <div class="invalid-feedback" v-if="v$.codeTontine.$anyDirty && v$.codeTontine.$invalid">
+                    <div class="invalid-feedback" v-if="isFieldInvalid('codeTontine')">
                       <small v-for="error of v$.codeTontine.$errors" :key="error.$uid">{{ error.$message }}</small>
                     </div>
                   </div>
@@ -51,13 +51,13 @@
                       name="nom"
                       id="tontine-nom"
                       data-cy="nom"
-                      :class="{ 'is-valid': !v$.nom.$invalid, 'is-invalid': v$.nom.$invalid }"
+                      :class="{ 'is-valid': isFieldValid('nom'), 'is-invalid': isFieldInvalid('nom') }"
                       v-model="v$.nom.$model"
                       required
                       placeholder=" "
                     />
                     <label for="tontine-nom" v-text="t$('miabefinanceApp.tontine.nom')"></label>
-                    <div class="invalid-feedback" v-if="v$.nom.$anyDirty && v$.nom.$invalid">
+                    <div class="invalid-feedback" v-if="isFieldInvalid('nom')">
                       <small v-for="error of v$.nom.$errors" :key="error.$uid">{{ error.$message }}</small>
                     </div>
                   </div>
@@ -72,13 +72,13 @@
                       name="description"
                       id="tontine-description"
                       data-cy="description"
-                      :class="{ 'is-valid': !v$.description.$invalid, 'is-invalid': v$.description.$invalid }"
+                      :class="{ 'is-valid': isFieldValid('description'), 'is-invalid': isFieldInvalid('description') }"
                       v-model="v$.description.$model"
                       required
                       placeholder=" "
                     />
                     <label for="tontine-description" v-text="t$('miabefinanceApp.tontine.description')"></label>
-                    <div class="invalid-feedback" v-if="v$.description.$anyDirty && v$.description.$invalid">
+                    <div class="invalid-feedback" v-if="isFieldInvalid('description')">
                       <small v-for="error of v$.description.$errors" :key="error.$uid">{{ error.$message }}</small>
                     </div>
                   </div>
@@ -93,14 +93,38 @@
                       name="montantCotisation"
                       id="tontine-montantCotisation"
                       data-cy="montantCotisation"
-                      :class="{ 'is-valid': !v$.montantCotisation.$invalid, 'is-invalid': v$.montantCotisation.$invalid }"
+                      :class="{ 'is-valid': isFieldValid('montantCotisation'), 'is-invalid': isFieldInvalid('montantCotisation') }"
                       v-model.number="v$.montantCotisation.$model"
                       required
+                      min="0"
+                      step="0.01"
                       placeholder=" "
                     />
                     <label for="tontine-montantCotisation" v-text="t$('miabefinanceApp.tontine.montantCotisation')"></label>
-                    <div class="invalid-feedback" v-if="v$.montantCotisation.$anyDirty && v$.montantCotisation.$invalid">
+                    <div class="invalid-feedback" v-if="isFieldInvalid('montantCotisation')">
                       <small v-for="error of v$.montantCotisation.$errors" :key="error.$uid">{{ error.$message }}</small>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Nombre Max Participants Field -->
+                <div class="form-group animated-input">
+                  <div class="floating-label">
+                    <input
+                      type="number"
+                      class="form-control"
+                      name="nombreMaxParticipants"
+                      id="tontine-nombreMaxParticipants"
+                      data-cy="nombreMaxParticipants"
+                      :class="{ 'is-valid': isFieldValid('nombreMaxParticipants'), 'is-invalid': isFieldInvalid('nombreMaxParticipants') }"
+                      v-model.number="v$.nombreMaxParticipants.$model"
+                      required
+                      min="2"
+                      placeholder=" "
+                    />
+                    <label for="tontine-nombreMaxParticipants">Nombre Max Participants</label>
+                    <div class="invalid-feedback" v-if="isFieldInvalid('nombreMaxParticipants')">
+                      <small v-for="error of v$.nombreMaxParticipants.$errors" :key="error.$uid">{{ error.$message }}</small>
                     </div>
                   </div>
                 </div>
@@ -114,7 +138,7 @@
                       name="frequence"
                       id="tontine-frequence"
                       data-cy="frequence"
-                      :class="{ 'is-valid': !v$.frequence.$invalid, 'is-invalid': v$.frequence.$invalid }"
+                      :class="{ 'is-valid': isFieldValid('frequence'), 'is-invalid': isFieldInvalid('frequence') }"
                       v-model="v$.frequence.$model"
                       required
                     >
@@ -124,7 +148,7 @@
                       </option>
                     </select>
                     <i class="fas fa-chevron-down select-arrow"></i>
-                    <div class="invalid-feedback" v-if="v$.frequence.$anyDirty && v$.frequence.$invalid">
+                    <div class="invalid-feedback" v-if="isFieldInvalid('frequence')">
                       <small v-for="error of v$.frequence.$errors" :key="error.$uid">{{ error.$message }}</small>
                     </div>
                   </div>
@@ -143,7 +167,7 @@
                         reset-button
                         close-button
                         class="form-control"
-                        :class="{ 'is-valid': !v$.dateDebut.$invalid, 'is-invalid': v$.dateDebut.$invalid }"
+                        :class="{ 'is-valid': isFieldValid('dateDebut'), 'is-invalid': isFieldInvalid('dateDebut') }"
                       ></b-form-datepicker>
                       <b-form-input
                         id="tontine-dateDebut"
@@ -151,13 +175,13 @@
                         type="text"
                         class="form-control"
                         name="dateDebut"
-                        :class="{ 'is-valid': !v$.dateDebut.$invalid, 'is-invalid': v$.dateDebut.$invalid }"
+                        :class="{ 'is-valid': isFieldValid('dateDebut'), 'is-invalid': isFieldInvalid('dateDebut') }"
                         v-model="v$.dateDebut.$model"
                         required
                         placeholder=" "
                       />
                     </b-input-group>
-                    <div class="invalid-feedback" v-if="v$.dateDebut.$anyDirty && v$.dateDebut.$invalid">
+                    <div class="invalid-feedback" v-if="isFieldInvalid('dateDebut')">
                       <small v-for="error of v$.dateDebut.$errors" :key="error.$uid">{{ error.$message }}</small>
                     </div>
                   </div>
@@ -176,7 +200,7 @@
                         reset-button
                         close-button
                         class="form-control"
-                        :class="{ 'is-valid': !v$.dateFin.$invalid, 'is-invalid': v$.dateFin.$invalid }"
+                        :class="{ 'is-valid': isFieldValid('dateFin'), 'is-invalid': isFieldInvalid('dateFin') }"
                       ></b-form-datepicker>
                       <b-form-input
                         id="tontine-dateFin"
@@ -184,13 +208,13 @@
                         type="text"
                         class="form-control"
                         name="dateFin"
-                        :class="{ 'is-valid': !v$.dateFin.$invalid, 'is-invalid': v$.dateFin.$invalid }"
+                        :class="{ 'is-valid': isFieldValid('dateFin'), 'is-invalid': isFieldInvalid('dateFin') }"
                         v-model="v$.dateFin.$model"
                         required
                         placeholder=" "
                       />
                     </b-input-group>
-                    <div class="invalid-feedback" v-if="v$.dateFin.$anyDirty && v$.dateFin.$invalid">
+                    <div class="invalid-feedback" v-if="isFieldInvalid('dateFin')">
                       <small v-for="error of v$.dateFin.$errors" :key="error.$uid">{{ error.$message }}</small>
                     </div>
                   </div>
@@ -205,7 +229,7 @@
                       name="statut"
                       id="tontine-statut"
                       data-cy="statut"
-                      :class="{ 'is-valid': !v$.statut.$invalid, 'is-invalid': v$.statut.$invalid }"
+                      :class="{ 'is-valid': isFieldValid('statut'), 'is-invalid': isFieldInvalid('statut') }"
                       v-model="v$.statut.$model"
                       required
                     >
@@ -215,7 +239,7 @@
                       </option>
                     </select>
                     <i class="fas fa-chevron-down select-arrow"></i>
-                    <div class="invalid-feedback" v-if="v$.statut.$anyDirty && v$.statut.$invalid">
+                    <div class="invalid-feedback" v-if="isFieldInvalid('statut')">
                       <small v-for="error of v$.statut.$errors" :key="error.$uid">{{ error.$message }}</small>
                     </div>
                   </div>
@@ -225,17 +249,24 @@
                 <div class="form-group">
                   <div class="select-wrapper">
                     <label class="select-label" v-text="t$('miabefinanceApp.tontine.agence')"></label>
-                    <select class="form-select" id="tontine-agence" data-cy="agence" name="agence" v-model="tontine.agence" required>
+                    <select
+                      class="form-select"
+                      id="tontine-agence"
+                      data-cy="agence"
+                      name="agence"
+                      v-model="tontine.agence"
+                      required
+                      :class="{ 'is-valid': isFieldValid('agence'), 'is-invalid': isFieldInvalid('agence') }"
+                    >
                       <option :value="null" disabled selected>Sélectionnez une agence</option>
-                      <option
-                        :value="tontine.agence && agenceOption.id === tontine.agence.id ? tontine.agence : agenceOption"
-                        v-for="agenceOption in agences"
-                        :key="agenceOption.id"
-                      >
+                      <option v-for="agenceOption in agences" :key="agenceOption.id" :value="agenceOption">
                         {{ agenceOption.codeAgence }} - {{ agenceOption.nom }}
                       </option>
                     </select>
                     <i class="fas fa-chevron-down select-arrow"></i>
+                    <div class="invalid-feedback" v-if="isFieldInvalid('agence')">
+                      <small v-for="error of v$.agence.$errors" :key="error.$uid">{{ error.$message }}</small>
+                    </div>
                   </div>
                 </div>
 
@@ -243,20 +274,8 @@
                 <div class="form-group">
                   <div class="select-wrapper">
                     <label class="select-label" v-text="t$('miabefinanceApp.tontine.clients')"></label>
-                    <select
-                      class="form-select"
-                      id="tontine-clients"
-                      data-cy="clients"
-                      multiple
-                      name="clients"
-                      v-if="tontine.clients !== undefined"
-                      v-model="tontine.clients"
-                    >
-                      <option
-                        :value="getSelected(tontine.clients, clientOption, 'id')"
-                        v-for="clientOption in clients"
-                        :key="clientOption.id"
-                      >
+                    <select class="form-select" id="tontine-clients" data-cy="clients" multiple name="clients" v-model="tontine.clients">
+                      <option v-for="clientOption in clients" :key="clientOption.id" :value="clientOption">
                         {{ clientOption.nom }} {{ clientOption.prenoms }}
                       </option>
                     </select>
@@ -297,13 +316,13 @@
 </template>
 
 <script lang="ts">
-import { type Ref, computed, defineComponent, inject, ref } from 'vue';
+import { type Ref, computed, defineComponent, inject, ref, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import { useVuelidate } from '@vuelidate/core';
+import { required, decimal, minValue } from '@vuelidate/validators';
 
 import TontineService from './tontine.service';
-import { useValidation } from '@/shared/composables';
 import { useAlertService } from '@/shared/alert/alert.service';
 
 import AgenceService from '@/entities/agence/agence.service';
@@ -323,7 +342,22 @@ export default defineComponent({
     const tontineService = inject('tontineService', () => new TontineService());
     const alertService = inject('alertService', () => useAlertService(), true);
 
-    const tontine: Ref<ITontine> = ref(new Tontine());
+    // Initialiser avec des valeurs par défaut
+    const tontine: Ref<ITontine> = ref({
+      ...new Tontine(),
+      codeTontine: '',
+      nom: '',
+      description: '',
+      montantCotisation: 0,
+      nombreMaxParticipants: 2,
+      frequence: '',
+      dateDebut: '',
+      dateFin: '',
+      statut: '',
+      agence: null,
+      clients: [],
+    });
+
     const agenceService = inject('agenceService', () => new AgenceService());
     const agences: Ref<IAgence[]> = ref([]);
     const clientService = inject('clientService', () => new ClientService());
@@ -332,24 +366,28 @@ export default defineComponent({
     const currentLanguage = inject('currentLanguage', () => computed(() => navigator.language ?? 'fr'), true);
 
     const frequenceValues: Ref<string[]> = ref(['HEBDOMADAIRE', 'MENSUEL', 'TRIMESTRIEL', 'SEMESTRIEL', 'ANNUEL']);
-    const statutTontineValues: Ref<string[]> = ref(['ACTIVE', 'SUSPENDUE', 'TERMINEE']);
+    const statutTontineValues: Ref<string[]> = ref(['ACTIVE', 'SUSPENDUE', 'TERMINE']);
 
     const route = useRoute();
     const router = useRouter();
 
     const previousState = () => router.go(-1);
 
-    const retrieveTontine = async tontineId => {
+    const retrieveTontine = async (tontineId: string) => {
       try {
         const res = await tontineService().find(tontineId);
-        tontine.value = res;
+        tontine.value = {
+          ...res,
+          clients: res.clients || [],
+        };
       } catch (error) {
         alertService.showHttpError(error.response);
       }
     };
 
+    // Récupérer les données si on est en mode édition
     if (route.params?.tontineId) {
-      retrieveTontine(route.params.tontineId);
+      retrieveTontine(route.params.tontineId as string);
     }
 
     const initRelationships = () => {
@@ -357,51 +395,73 @@ export default defineComponent({
         .retrieve()
         .then(res => {
           agences.value = res.data;
+        })
+        .catch(error => {
+          console.error('Erreur lors du chargement des agences:', error);
         });
+
       clientService()
         .retrieve()
         .then(res => {
           clients.value = res.data;
+        })
+        .catch(error => {
+          console.error('Erreur lors du chargement des clients:', error);
         });
     };
 
     initRelationships();
 
     const { t: t$ } = useI18n();
-    const validations = useValidation();
+
+    // Règles de validation
     const validationRules = {
       codeTontine: {
-        required: validations.required(t$('entity.validation.required').toString()),
+        required,
       },
       nom: {
-        required: validations.required(t$('entity.validation.required').toString()),
+        required,
       },
       description: {
-        required: validations.required(t$('entity.validation.required').toString()),
+        required,
       },
       montantCotisation: {
-        required: validations.required(t$('entity.validation.required').toString()),
-        numeric: validations.numeric(t$('entity.validation.number').toString()),
+        required,
+        decimal,
+        minValue: minValue(0),
+      },
+      nombreMaxParticipants: {
+        required,
+        minValue: minValue(2),
       },
       frequence: {
-        required: validations.required(t$('entity.validation.required').toString()),
+        required,
       },
       dateDebut: {
-        required: validations.required(t$('entity.validation.required').toString()),
+        required,
       },
       dateFin: {
-        required: validations.required(t$('entity.validation.required').toString()),
+        required,
       },
       statut: {
-        required: validations.required(t$('entity.validation.required').toString()),
+        required,
       },
       agence: {
-        required: validations.required(t$('entity.validation.required').toString()),
+        required,
       },
       clients: {},
     };
-    const v$ = useVuelidate(validationRules, tontine as any);
-    v$.value.$validate();
+
+    const v$ = useVuelidate(validationRules, tontine);
+
+    // Méthodes pour vérifier la validation des champs
+    const isFieldValid = (fieldName: string) => {
+      return v$.value[fieldName] && !v$.value[fieldName].$invalid;
+    };
+
+    const isFieldInvalid = (fieldName: string) => {
+      return v$.value[fieldName] && v$.value[fieldName].$anyDirty && v$.value[fieldName].$invalid;
+    };
 
     return {
       tontineService,
@@ -416,40 +476,39 @@ export default defineComponent({
       clients,
       v$,
       t$,
+      isFieldValid,
+      isFieldInvalid,
     };
   },
   methods: {
-    save(): void {
+    async save(): Promise<void> {
+      // Déclencher la validation
+      const isFormCorrect = await this.v$.$validate();
+
+      if (!isFormCorrect) {
+        this.alertService.showError('Veuillez corriger les erreurs dans le formulaire.');
+        return;
+      }
+
       this.isSaving = true;
-      if (this.tontine.id) {
-        this.tontineService()
-          .update(this.tontine)
-          .then(param => {
-            this.isSaving = false;
-            this.previousState();
-            this.alertService.showInfo(this.t$('miabefinanceApp.tontine.updated', { param: param.id }));
-          })
-          .catch(error => {
-            this.isSaving = false;
-            this.alertService.showHttpError(error.response);
-          });
-      } else {
-        this.tontineService()
-          .create(this.tontine)
-          .then(param => {
-            this.isSaving = false;
-            this.previousState();
-            this.alertService.showSuccess(this.t$('miabefinanceApp.tontine.created', { param: param.id }).toString());
-          })
-          .catch(error => {
-            this.isSaving = false;
-            this.alertService.showHttpError(error.response);
-          });
+      try {
+        if (this.tontine.id) {
+          const param = await this.tontineService().update(this.tontine);
+          this.alertService.showInfo(this.t$('miabefinanceApp.tontine.updated', { param: param.id }));
+        } else {
+          const param = await this.tontineService().create(this.tontine);
+          this.alertService.showSuccess(this.t$('miabefinanceApp.tontine.created', { param: param.id }).toString());
+        }
+        this.previousState();
+      } catch (error) {
+        this.alertService.showHttpError(error.response);
+      } finally {
+        this.isSaving = false;
       }
     },
 
-    getSelected(selectedVals, option, pkField = 'id'): any {
-      if (selectedVals) {
+    getSelected(selectedVals: any[], option: any, pkField: string = 'id'): any {
+      if (selectedVals && selectedVals.length > 0) {
         return selectedVals.find(value => option[pkField] === value[pkField]) ?? option;
       }
       return option;
@@ -459,7 +518,6 @@ export default defineComponent({
 </script>
 
 <style scoped>
-/* Les styles sont identiques à ceux du composant précédent */
 .page-layout {
   display: flex;
   min-height: 100vh;

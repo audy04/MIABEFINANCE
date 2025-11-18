@@ -29,6 +29,9 @@ const Tontine = () => import('@/entities/tontine/tontine.vue');
 const TontineUpdate = () => import('@/entities/tontine/tontine-update.vue');
 const TontineDetails = () => import('@/entities/tontine/tontine-details.vue');
 
+const DemandeAdhesion = () => import('@/entities/demande-adhesion/demande-adhesion.vue');
+const DemandeAdhesionDetails = () => import('@/entities/demande-adhesion/demande-adhesion-details.vue');
+
 // jhipster-needle-add-entity-to-router-import - JHipster will import entities to the router here
 
 export default {
@@ -202,6 +205,18 @@ export default {
       name: 'TontineView',
       component: TontineDetails,
       meta: { authorities: [Authority.CLIENT] },
+    },
+    {
+      path: 'demande-adhesion',
+      name: 'DemandeAdhesion',
+      component: DemandeAdhesion,
+      meta: { authorities: [Authority.AGENT, Authority.GERANT] },
+    },
+    {
+      path: 'demande-adhesion/:demandeAdhesionId/view',
+      name: 'DemandeAdhesionView',
+      component: DemandeAdhesionDetails,
+      meta: { authorities: [Authority.AGENT, Authority.GERANT] },
     },
     // jhipster-needle-add-entity-to-router - JHipster will add entities to the router here
   ],

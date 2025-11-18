@@ -74,6 +74,10 @@ public class Pret implements Serializable {
     @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Text)
     private String reference;
 
+    @Column(name = "justification", columnDefinition = "TEXT")
+    @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Text)
+    private String justification;
+
     @ManyToOne(optional = false)
     @NotNull
     @JsonIgnoreProperties(value = { "user", "tontines", "prets", "transactions", "agent" }, allowSetters = true)
@@ -279,6 +283,19 @@ public class Pret implements Serializable {
         return this;
     }
 
+    public String getJustification() {
+        return this.justification;
+    }
+
+    public Pret justification(String justification) {
+        this.setJustification(justification);
+        return this;
+    }
+
+    public void setJustification(String justification) {
+        this.justification = justification;
+    }
+
     // jhipster-needle-entity-add-getters-setters - JHipster will add getters and setters here
 
     @Override
@@ -312,6 +329,7 @@ public class Pret implements Serializable {
             ", garanties='" + getGaranties() + "'" +
             ", statut='" + getStatut() + "'" +
             ", reference='" + getReference() + "'" +
+            ", justification='" + getJustification() + "'" +
             "}";
     }
 }

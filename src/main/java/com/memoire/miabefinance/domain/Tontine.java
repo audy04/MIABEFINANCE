@@ -71,6 +71,11 @@ public class Tontine implements Serializable {
     @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Keyword)
     private StatutTontine statut;
 
+    @NotNull
+    @Column(name = "nombre_max_participants", nullable = false)
+    @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Integer)
+    private Integer nombreMaxParticipants;
+
     @ManyToOne(optional = false)
     @NotNull
     @JsonIgnoreProperties(value = { "agents", "gerant", "tontines" }, allowSetters = true)
@@ -278,6 +283,37 @@ public class Tontine implements Serializable {
         return this;
     }
 
+    public Integer getNombreMaxParticipants() {
+        return this.nombreMaxParticipants;
+    }
+
+    public Tontine nombreMaxParticipants(Integer nombreMaxParticipants) {
+        this.setNombreMaxParticipants(nombreMaxParticipants);
+        return this;
+    }
+
+    public void setNombreMaxParticipants(Integer nombreMaxParticipants) {
+        this.nombreMaxParticipants = nombreMaxParticipants;
+    }
+
+    /**
+     * Calcule le nombre de places restantes dans la tontine
+     */
+    public Integer getNombrePlacesRestantes() {
+        if (this.nombreMaxParticipants == null) {
+            return 0;
+        }
+        int nombreActuel = this.clients != null ? this.clients.size() : 0;
+        return Math.max(0, this.nombreMaxParticipants - nombreActuel);
+    }
+
+    /**
+     * Vérifie si la tontine est complète
+     */
+    public boolean estComplete() {
+        return getNombrePlacesRestantes() == 0;
+    }
+
     // jhipster-needle-entity-add-getters-setters - JHipster will add getters and setters here
 
     @Override
@@ -310,6 +346,7 @@ public class Tontine implements Serializable {
             ", dateDebut='" + getDateDebut() + "'" +
             ", dateFin='" + getDateFin() + "'" +
             ", statut='" + getStatut() + "'" +
+            ", nombreMaxParticipants=" + getNombreMaxParticipants() +
             "}";
     }
 }

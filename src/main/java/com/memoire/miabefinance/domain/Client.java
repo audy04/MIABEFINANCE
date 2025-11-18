@@ -46,14 +46,20 @@ public class Client implements Serializable {
     @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Text)
     private String email;
 
-    @NotNull
-    @Column(name = "solde", precision = 21, scale = 2, nullable = false)
-    private BigDecimal solde;
+    @Column(name = "solde", precision = 21, scale = 2, nullable = true)
+    private BigDecimal solde = BigDecimal.ZERO;
 
     @NotNull
     @Column(name = "adresse", nullable = false)
     @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Text)
     private String adresse;
+
+    @Column(name = "numero_compte", nullable = true, unique = true, length = 6)
+    @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Keyword)
+    private String numeroCompte;
+
+    @Column(name = "actif", nullable = true)
+    private Boolean actif = true;
 
     @OneToOne(fetch = FetchType.LAZY)
     @MapsId
@@ -290,6 +296,32 @@ public class Client implements Serializable {
         return this;
     }
 
+    public String getNumeroCompte() {
+        return this.numeroCompte;
+    }
+
+    public Client numeroCompte(String numeroCompte) {
+        this.setNumeroCompte(numeroCompte);
+        return this;
+    }
+
+    public void setNumeroCompte(String numeroCompte) {
+        this.numeroCompte = numeroCompte;
+    }
+
+    public Boolean getActif() {
+        return this.actif;
+    }
+
+    public Client actif(Boolean actif) {
+        this.setActif(actif);
+        return this;
+    }
+
+    public void setActif(Boolean actif) {
+        this.actif = actif;
+    }
+
     // jhipster-needle-entity-add-getters-setters - JHipster will add getters and setters here
 
     @Override
@@ -320,6 +352,8 @@ public class Client implements Serializable {
             ", email='" + getEmail() + "'" +
             ", solde=" + getSolde() +
             ", adresse='" + getAdresse() + "'" +
+            ", numeroCompte='" + getNumeroCompte() + "'" +
+            ", actif='" + getActif() + "'" +
             "}";
     }
 }

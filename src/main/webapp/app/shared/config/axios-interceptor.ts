@@ -10,7 +10,9 @@ const onRequestSuccess = config => {
     config.headers.Authorization = `Bearer ${token}`;
   }
   config.timeout = TIMEOUT;
-  config.url = `${SERVER_API_URL}${config.url}`;
+  // Avoid double slashes when SERVER_API_URL ends with / and config.url starts with /
+  const baseUrl = SERVER_API_URL.endsWith('/') && config.url.startsWith('/') ? SERVER_API_URL.slice(0, -1) : SERVER_API_URL;
+  config.url = `${baseUrl}${config.url}`;
   return config;
 };
 const setupAxiosInterceptors = (onUnauthenticated, onServerError) => {

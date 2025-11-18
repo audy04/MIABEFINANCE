@@ -37,4 +37,10 @@ public interface PretRepository extends JpaRepository<Pret, Long>, JpaSpecificat
 
     @Query("select pret from Pret pret left join fetch pret.client left join fetch pret.agent where pret.id =:id")
     Optional<Pret> findOneWithToOneRelationships(@Param("id") Long id);
+
+    List<Pret> findByAgentIdAndStatut(Long agentId, com.memoire.miabefinance.domain.enumeration.StatutPret statut);
+
+    long countByAgentIdAndDateApprovalBetween(Long agentId, java.time.LocalDate dateDebut, java.time.LocalDate dateFin);
+
+    long countByStatut(com.memoire.miabefinance.domain.enumeration.StatutPret statut);
 }

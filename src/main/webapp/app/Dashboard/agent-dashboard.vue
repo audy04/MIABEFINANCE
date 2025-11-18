@@ -18,133 +18,160 @@
         </div>
       </header>
 
-      <div class="stats-summary">
-        <div class="stat-card blue-gradient">
-          <div class="stat-content">
-            <h3>Dépôts aujourd'hui</h3>
-            <p class="stat-value">{{ formatCurrency(todayDeposits) }}</p>
-            <span class="stat-detail"> <i class="fas fa-calendar-day mr-1"></i> {{ todayTransactions }} opérations </span>
-          </div>
-          <div class="stat-icon">
-            <i class="fas fa-coins"></i>
-          </div>
-        </div>
-
-        <div class="stat-card yellow-gradient">
-          <div class="stat-content">
-            <h3>Retraits aujourd'hui</h3>
-            <p class="stat-value">{{ formatCurrency(todayWithdrawals) }}</p>
-            <span class="stat-detail"> <i class="fas fa-calendar-day mr-1"></i> {{ todayWithdrawalCount }} opérations </span>
-          </div>
-          <div class="stat-icon">
-            <i class="fas fa-wallet"></i>
-          </div>
-        </div>
-
-        <div class="stat-card blue-light">
-          <div class="stat-content">
-            <h3>Clients attribués</h3>
-            <p class="stat-value">{{ assignedClients }}</p>
-            <span class="stat-detail"> <i class="fas fa-user-check mr-1"></i> {{ newClientsThisMonth }} nouveaux ce mois </span>
-          </div>
-          <div class="stat-icon">
-            <i class="fas fa-users"></i>
-          </div>
-        </div>
-
-        <div class="stat-card yellow-light">
-          <div class="stat-content">
-            <h3>Objectif mensuel</h3>
-            <p class="stat-value">{{ monthlyGoalProgress }}%</p>
-            <div class="progress mt-2" style="height: 6px">
-              <div class="progress-bar bg-success" role="progressbar" :style="{ width: monthlyGoalProgress + '%' }"></div>
-            </div>
-          </div>
-          <div class="stat-icon">
-            <i class="fas fa-bullseye"></i>
-          </div>
-        </div>
+      <div v-if="loading" class="text-center">
+        <b-spinner label="Chargement..."></b-spinner>
       </div>
 
-      <div class="charts-container">
-        <div class="main-chart">
-          <h3 class="chart-title">Vos performances cette semaine</h3>
-          <div class="chart-wrapper">
-            <canvas ref="performanceChart"></canvas>
+      <div v-else>
+        <div class="stats-summary">
+          <div class="stat-card blue-gradient">
+            <div class="stat-content">
+              <h3>Clients attribués</h3>
+              <p class="stat-value">{{ dashboardData.nombreClientsGeres || 0 }}</p>
+              <span class="stat-detail"> <i class="fas fa-user-check mr-1"></i> Clients sous votre gestion </span>
+            </div>
+            <div class="stat-icon">
+              <i class="fas fa-users"></i>
+            </div>
+          </div>
+
+          <div class="stat-card yellow-gradient">
+            <div class="stat-content">
+              <h3>Prêts en attente</h3>
+              <p class="stat-value">{{ demandesPret.length }}</p>
+              <span class="stat-detail"> <i class="fas fa-calendar-day mr-1"></i> Demandes à traiter </span>
+            </div>
+            <div class="stat-icon">
+              <i class="fas fa-hand-holding-usd"></i>
+            </div>
+          </div>
+
+          <div class="stat-card green-gradient">
+            <div class="stat-content">
+              <h3>Demandes d'adhésion</h3>
+              <p class="stat-value">{{ demandesAdhesion.length }}</p>
+              <span class="stat-detail"> <i class="fas fa-user-plus mr-1"></i> À traiter </span>
+            </div>
+            <div class="stat-icon">
+              <i class="fas fa-user-check"></i>
+            </div>
+          </div>
+
+          <div class="stat-card blue-light">
+            <div class="stat-content">
+              <h3>Tontines actives</h3>
+              <p class="stat-value">{{ tontines.length }}</p>
+              <span class="stat-detail"> <i class="fas fa-piggy-bank mr-1"></i> Tontines gérées </span>
+            </div>
+            <div class="stat-icon">
+              <i class="fas fa-coins"></i>
+            </div>
           </div>
         </div>
 
-        <div class="secondary-section">
-          <div class="quick-access-card">
-            <h3 class="card-title">Accès rapide</h3>
-            <div class="quick-access-grid">
-              <button class="quick-access-item" @click="navigateTo('clients')">
-                <i class="fas fa-user-friends"></i>
-                <span>Gestion Clients</span>
-              </button>
-              <button class="quick-access-item" @click="navigateTo('transactions')">
-                <i class="fas fa-exchange-alt"></i>
-                <span>Transactions</span>
-              </button>
-              <button class="quick-access-item" @click="navigateTo('reports')">
-                <i class="fas fa-chart-bar"></i>
-                <span>Rapports</span>
-              </button>
-              <button class="quick-access-item" @click="navigateTo('products')">
-                <i class="fas fa-box-open"></i>
-                <span>Produits</span>
-              </button>
-            </div>
+        <div class="charts-container">
+          <div class="main-chart">
+            <h3 class="chart-title">Demandes à traiter</h3>
+            <b-tabs content-class="mt-3">
+              <b-tab title="Demandes de prêt" active>
+                <div class="table-responsive">
+                  <b-table v-if="demandesPret.length > 0" striped hover :items="demandesPret" :fields="pretFields" class="pret-table">
+                    <template #cell(montant)="data">
+                      <span class="font-weight-bold">{{ formatCurrency(data.value) }}</span>
+                    </template>
+                    <template #cell(actions)="data">
+                      <b-button size="sm" variant="success" @click="traiterPret(data.item, true)" class="mr-1">
+                        <i class="fas fa-check"></i> Approuver
+                      </b-button>
+                      <b-button size="sm" variant="danger" @click="traiterPret(data.item, false)">
+                        <i class="fas fa-times"></i> Rejeter
+                      </b-button>
+                    </template>
+                  </b-table>
+                  <div v-else class="text-center text-muted py-4">Aucune demande de prêt en attente</div>
+                </div>
+              </b-tab>
+
+              <b-tab title="Demandes d'adhésion">
+                <div class="table-responsive">
+                  <b-table v-if="demandesAdhesion.length > 0" striped hover :items="demandesAdhesion" :fields="adhesionFields">
+                    <template #cell(dateDemande)="data">
+                      {{ formatDate(data.value) }}
+                    </template>
+                    <template #cell(actions)="data">
+                      <b-button size="sm" variant="success" @click="approuverAdhesion(data.item)" class="mr-1">
+                        <i class="fas fa-check"></i> Approuver
+                      </b-button>
+                      <b-button size="sm" variant="danger" @click="rejeterAdhesion(data.item)">
+                        <i class="fas fa-times"></i> Rejeter
+                      </b-button>
+                    </template>
+                  </b-table>
+                  <div v-else class="text-center text-muted py-4">Aucune demande d'adhésion en attente</div>
+                </div>
+              </b-tab>
+
+              <b-tab title="Demandes de suppression">
+                <div class="table-responsive">
+                  <b-table v-if="demandesSuppression.length > 0" striped hover :items="demandesSuppression" :fields="suppressionFields">
+                    <template #cell(dateDemande)="data">
+                      {{ formatDate(data.value) }}
+                    </template>
+                  </b-table>
+                  <div v-else class="text-center text-muted py-4">Aucune demande de suppression</div>
+                </div>
+              </b-tab>
+            </b-tabs>
           </div>
 
-          <div class="notifications-card">
-            <div class="notifications-header">
-              <h3 class="card-title">Notifications</h3>
-              <b-badge variant="primary">{{ unreadNotifications }}</b-badge>
-            </div>
-            <div class="notifications-list">
-              <div
-                v-for="(notification, index) in notifications"
-                :key="index"
-                class="notification-item"
-                :class="{ unread: !notification.read }"
-              >
-                <div class="notification-icon">
-                  <i :class="getNotificationIcon(notification.type)"></i>
-                </div>
-                <div class="notification-content">
-                  <p class="notification-text">{{ notification.message }}</p>
-                  <small class="notification-time">{{ notification.time }}</small>
-                </div>
+          <div class="secondary-section">
+            <div class="quick-access-card">
+              <h3 class="card-title">Accès rapide</h3>
+              <div class="quick-access-grid">
+                <button class="quick-access-item" @click="navigateTo('/client')">
+                  <i class="fas fa-user-friends"></i>
+                  <span>Gestion Clients</span>
+                </button>
+                <button class="quick-access-item" @click="navigateTo('/transaction')">
+                  <i class="fas fa-exchange-alt"></i>
+                  <span>Transactions</span>
+                </button>
+                <button class="quick-access-item" @click="navigateTo('/tontine')">
+                  <i class="fas fa-piggy-bank"></i>
+                  <span>Tontines</span>
+                </button>
+                <button class="quick-access-item" @click="navigateTo('/pret')">
+                  <i class="fas fa-hand-holding-usd"></i>
+                  <span>Prêts</span>
+                </button>
               </div>
             </div>
-            <button class="view-all-btn">Voir toutes les notifications</button>
-          </div>
-        </div>
-      </div>
 
-      <div class="recent-clients">
-        <div class="section-header">
-          <h3>Clients récents</h3>
-          <b-button variant="link" @click="navigateTo('clients')">Voir tous</b-button>
-        </div>
-        <div class="clients-grid">
-          <div v-for="client in recentClients" :key="client.id" class="client-card">
-            <div class="client-avatar">
-              <span>{{ getInitials(client.name) }}</span>
-            </div>
-            <div class="client-info">
-              <h5>{{ client.name }}</h5>
-              <p class="client-account">Compte: {{ client.accountNumber }}</p>
-              <p class="client-balance">{{ formatCurrency(client.balance) }}</p>
-            </div>
-            <div class="client-actions">
-              <button class="action-btn" @click="contactClient(client)">
-                <i class="fas fa-phone-alt"></i>
-              </button>
-              <button class="action-btn" @click="viewClient(client)">
-                <i class="fas fa-eye"></i>
-              </button>
+            <div class="tontines-card">
+              <div class="card-header-flex">
+                <h3 class="card-title">Mes Tontines</h3>
+                <b-badge variant="primary">{{ tontines.length }}</b-badge>
+              </div>
+              <div class="tontines-list">
+                <div v-for="tontine in tontines.slice(0, 5)" :key="tontine.id" class="tontine-item">
+                  <div class="tontine-info">
+                    <p class="tontine-name">{{ tontine.nom }}</p>
+                    <small class="tontine-detail">
+                      {{ tontine.montantCotisation ? formatCurrency(tontine.montantCotisation) : '-' }} / période
+                    </small>
+                  </div>
+                  <div class="tontine-actions">
+                    <button class="view-btn" @click="navigateTo(`/tontine/${tontine.id}/view`)" title="Voir détails">
+                      <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="delete-btn" @click="demanderSuppression(tontine)" title="Demander suppression">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </div>
+                </div>
+                <div v-if="tontines.length === 0" class="text-center text-muted py-3">Aucune tontine</div>
+              </div>
+              <button v-if="tontines.length > 5" class="view-all-btn" @click="navigateTo('/tontine')">Voir toutes les tontines</button>
             </div>
           </div>
         </div>
@@ -157,7 +184,7 @@
 
 <script>
 import SidebarAgent from '@/Sidebar/sidebar-agent.vue';
-import { Chart, registerables } from 'chart.js';
+import axios from 'axios';
 
 export default {
   name: 'AgentDashboard',
@@ -166,133 +193,264 @@ export default {
   },
   data() {
     return {
-      agentName: 'Mamadou Diop',
-      // Stats data
-      todayDeposits: 4250000,
-      todayTransactions: 8,
-      todayWithdrawals: 2750000,
-      todayWithdrawalCount: 5,
-      assignedClients: 42,
-      newClientsThisMonth: 7,
-      monthlyGoalProgress: 68,
-      // Notifications
-      unreadNotifications: 3,
-      notifications: [
-        { id: 1, type: 'transaction', message: 'Nouveau dépôt de 1,250,000 FCFA', time: '10 min', read: false },
-        { id: 2, type: 'client', message: 'Fatou Ndiaye a ouvert un compte', time: '2h', read: false },
-        { id: 3, type: 'system', message: 'Mise à jour du système prévue ce soir', time: '5h', read: true },
-        { id: 4, type: 'reminder', message: "Rappel: Réunion d'équipe à 15h", time: 'Hier', read: true },
+      agentName: '',
+      agentId: null,
+      loading: true,
+      dashboardData: {},
+      demandesPret: [],
+      demandesAdhesion: [],
+      demandesSuppression: [],
+      tontines: [],
+      pretFields: [
+        { key: 'id', label: 'ID' },
+        { key: 'montant', label: 'Montant' },
+        { key: 'duree', label: 'Durée (mois)' },
+        { key: 'actions', label: 'Actions' },
       ],
-      // Recent clients
-      recentClients: [
-        { id: 1, name: 'Aissatou Bâ', accountNumber: 'SN789456123', balance: 1250000 },
-        { id: 2, name: 'Ousmane Kane', accountNumber: 'SN321654987', balance: 3500000 },
-        { id: 3, name: 'Rokhaya Diop', accountNumber: 'SN654123789', balance: 750000 },
-        { id: 4, name: 'Ibrahima Sarr', accountNumber: 'SN987321654', balance: 4200000 },
+      adhesionFields: [
+        { key: 'id', label: 'ID' },
+        { key: 'client.nom', label: 'Client' },
+        { key: 'tontine.nom', label: 'Tontine' },
+        { key: 'dateDemande', label: 'Date' },
+        { key: 'actions', label: 'Actions' },
       ],
-      // Chart instance
-      performanceChart: null,
+      suppressionFields: [
+        { key: 'id', label: 'ID' },
+        { key: 'tontine.nom', label: 'Tontine' },
+        { key: 'motif', label: 'Motif' },
+        { key: 'dateDemande', label: 'Date' },
+        { key: 'statut', label: 'Statut' },
+      ],
     };
   },
-  mounted() {
-    this.initChart();
-  },
-  beforeUnmount() {
-    if (this.performanceChart) this.performanceChart.destroy();
+  async mounted() {
+    await this.loadUserInfo();
+    await this.loadDashboardData();
   },
   methods: {
+    async loadUserInfo() {
+      try {
+        // Get current user info from account store
+        const response = await axios.get('/api/account');
+        this.agentName = response.data.firstName + ' ' + response.data.lastName;
+
+        // Get agent ID from the user login
+        const agentResponse = await axios.get(`/api/agents`);
+        const agent = agentResponse.data.find(a => a.user?.login === response.data.login);
+        if (agent) {
+          this.agentId = agent.id;
+        }
+      } catch (error) {
+        console.error('Erreur chargement utilisateur:', error);
+      }
+    },
+    async loadDashboardData() {
+      if (!this.agentId) {
+        this.loading = false;
+        return;
+      }
+
+      try {
+        // Load dashboard
+        const dashboardResponse = await axios.get(`/api/agent/dashboard/${this.agentId}`);
+        this.dashboardData = dashboardResponse.data;
+
+        // Load demandes de prêt
+        const pretResponse = await axios.get(`/api/agent/demandes-pret/${this.agentId}`);
+        this.demandesPret = pretResponse.data;
+
+        // Load demandes d'adhésion
+        const adhesionResponse = await axios.get(`/api/agent/demandes-adhesion/${this.agentId}`);
+        this.demandesAdhesion = adhesionResponse.data;
+
+        // Load demandes de suppression
+        const suppressionResponse = await axios.get(`/api/agent/demandes-suppression/${this.agentId}`);
+        this.demandesSuppression = suppressionResponse.data;
+
+        // Load tontines
+        const tontineResponse = await axios.get(`/api/agent/tontines`, {
+          params: { agentId: this.agentId },
+        });
+        this.tontines = tontineResponse.data;
+      } catch (error) {
+        console.error('Erreur chargement dashboard:', error);
+        this.$bvToast.toast('Erreur lors du chargement des données', {
+          title: 'Erreur',
+          variant: 'danger',
+          solid: true,
+        });
+      } finally {
+        this.loading = false;
+      }
+    },
+    async traiterPret(pret, accepte) {
+      const justification = await this.$bvModal.msgBoxConfirm(
+        `Êtes-vous sûr de vouloir ${accepte ? 'approuver' : 'rejeter'} cette demande de prêt ?`,
+        {
+          title: 'Confirmation',
+          okTitle: 'Confirmer',
+          cancelTitle: 'Annuler',
+        },
+      );
+
+      if (justification) {
+        try {
+          await axios.put(`/api/agent/demandes-pret/${pret.id}/traiter`, null, {
+            params: {
+              agentId: this.agentId,
+              accepte: accepte,
+              justification: accepte ? 'Demande approuvée' : 'Demande rejetée',
+            },
+          });
+
+          this.$bvToast.toast(`Demande ${accepte ? 'approuvée' : 'rejetée'} avec succès`, {
+            title: 'Succès',
+            variant: 'success',
+            solid: true,
+          });
+
+          await this.loadDashboardData();
+        } catch (error) {
+          console.error('Erreur traitement prêt:', error);
+          this.$bvToast.toast('Erreur lors du traitement de la demande', {
+            title: 'Erreur',
+            variant: 'danger',
+            solid: true,
+          });
+        }
+      }
+    },
+    async approuverAdhesion(demande) {
+      const confirmed = await this.$bvModal.msgBoxConfirm(
+        `Voulez-vous approuver la demande d'adhésion de ${demande.client?.nom || 'ce client'} pour la tontine ${demande.tontine?.nom || ''} ?`,
+        {
+          title: 'Confirmation',
+          okTitle: 'Approuver',
+          cancelTitle: 'Annuler',
+          okVariant: 'success',
+        },
+      );
+
+      if (confirmed) {
+        try {
+          await axios.put(`/api/agent/demandes-adhesion/${demande.id}/approuver`, null, {
+            params: { agentId: this.agentId },
+          });
+
+          this.$bvToast.toast("Demande d'adhésion approuvée avec succès", {
+            title: 'Succès',
+            variant: 'success',
+            solid: true,
+          });
+
+          await this.loadDashboardData();
+        } catch (error) {
+          console.error('Erreur approbation adhésion:', error);
+          this.$bvToast.toast("Erreur lors de l'approbation", {
+            title: 'Erreur',
+            variant: 'danger',
+            solid: true,
+          });
+        }
+      }
+    },
+    async rejeterAdhesion(demande) {
+      const confirmed = await this.$bvModal.msgBoxConfirm(
+        `Voulez-vous rejeter la demande d'adhésion de ${demande.client?.nom || 'ce client'} ?`,
+        {
+          title: 'Confirmation',
+          okTitle: 'Rejeter',
+          cancelTitle: 'Annuler',
+          okVariant: 'danger',
+        },
+      );
+
+      if (confirmed) {
+        try {
+          await axios.put(`/api/agent/demandes-adhesion/${demande.id}/rejeter`, null, {
+            params: { agentId: this.agentId },
+          });
+
+          this.$bvToast.toast("Demande d'adhésion rejetée", {
+            title: 'Succès',
+            variant: 'success',
+            solid: true,
+          });
+
+          await this.loadDashboardData();
+        } catch (error) {
+          console.error('Erreur rejet adhésion:', error);
+          this.$bvToast.toast('Erreur lors du rejet', {
+            title: 'Erreur',
+            variant: 'danger',
+            solid: true,
+          });
+        }
+      }
+    },
+    async demanderSuppression(tontine) {
+      const motif = await this.$bvModal.msgBoxPrompt('Motif de la demande de suppression:', {
+        title: `Demander la suppression de ${tontine.nom}`,
+        okTitle: 'Envoyer la demande',
+        cancelTitle: 'Annuler',
+        okVariant: 'warning',
+      });
+
+      if (motif.value) {
+        try {
+          await axios.post(`/api/agent/tontines/${tontine.id}/demander-suppression`, null, {
+            params: {
+              agentId: this.agentId,
+              motif: motif.value,
+            },
+          });
+
+          this.$bvToast.toast('Demande de suppression envoyée au gérant', {
+            title: 'Succès',
+            variant: 'success',
+            solid: true,
+          });
+
+          await this.loadDashboardData();
+        } catch (error) {
+          console.error('Erreur demande suppression:', error);
+          this.$bvToast.toast('Erreur lors de la demande de suppression', {
+            title: 'Erreur',
+            variant: 'danger',
+            solid: true,
+          });
+        }
+      }
+    },
     formatCurrency(value) {
+      if (!value) return '0 FCFA';
       return new Intl.NumberFormat('fr-FR', {
         style: 'currency',
         currency: 'XOF',
         maximumFractionDigits: 0,
       })
         .format(value)
-        .replace('XOF', '');
+        .replace('XOF', 'FCFA');
     },
-    getInitials(name) {
-      return name
-        .split(' ')
-        .map(n => n[0])
-        .join('');
-    },
-    getNotificationIcon(type) {
-      const icons = {
-        transaction: 'fas fa-exchange-alt',
-        client: 'fas fa-user-plus',
-        system: 'fas fa-cog',
-        reminder: 'fas fa-bell',
-      };
-      return icons[type] || 'fas fa-info-circle';
+    formatDate(dateString) {
+      if (!dateString) return '-';
+      const options = { day: 'numeric', month: 'short', year: 'numeric' };
+      return new Date(dateString).toLocaleDateString('fr-FR', options);
     },
     showDepositModal() {
       // Implementation for deposit modal
+      this.$router.push('/transaction/new');
     },
     showWithdrawalModal() {
       // Implementation for withdrawal modal
+      this.$router.push('/transaction/new');
     },
     showClientModal() {
       // Implementation for client modal
+      this.$router.push('/client/new');
     },
     navigateTo(route) {
-      // Navigation implementation
-    },
-    contactClient(client) {
-      // Contact client implementation
-    },
-    viewClient(client) {
-      // View client implementation
-    },
-    initChart() {
-      Chart.register(...registerables);
-
-      const ctx = this.$refs.performanceChart.getContext('2d');
-      this.performanceChart = new Chart(ctx, {
-        type: 'bar',
-        data: {
-          labels: ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'],
-          datasets: [
-            {
-              label: 'Dépôts',
-              data: [1200000, 1900000, 3000000, 2500000, 2000000, 800000, 0],
-              backgroundColor: '#3498db',
-              borderRadius: 4,
-            },
-            {
-              label: 'Retraits',
-              data: [800000, 1100000, 1300000, 1600000, 1200000, 500000, 0],
-              backgroundColor: '#f1c40f',
-              borderRadius: 4,
-            },
-          ],
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: {
-              position: 'top',
-            },
-            tooltip: {
-              callbacks: {
-                label: function (context) {
-                  return context.dataset.label + ': ' + context.raw.toLocaleString() + ' FCFA';
-                },
-              },
-            },
-          },
-          scales: {
-            y: {
-              beginAtZero: true,
-              ticks: {
-                callback: function (value) {
-                  return value / 1000000 + 'M';
-                },
-              },
-            },
-          },
-        },
-      });
+      this.$router.push(route);
     },
   },
 };
@@ -314,36 +472,36 @@ export default {
 
 .dashboard-header {
   margin-bottom: 2rem;
+}
 
-  h2 {
-    color: #4887b1;
-    font-weight: 700;
-    margin-bottom: 0.5rem;
-    font-size: 1.8rem;
+.dashboard-header h2 {
+  color: #4887b1;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  font-size: 1.8rem;
+}
 
-    .highlight {
-      color: #f1c40f;
-    }
-  }
+.dashboard-header .highlight {
+  color: #f1c40f;
+}
 
-  .subtitle {
-    color: #7f8c8d;
-    font-size: 1.1rem;
-    margin-bottom: 1.5rem;
-  }
+.subtitle {
+  color: #7f8c8d;
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+}
 
-  .quick-actions {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
+.quick-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
 
-    .btn {
-      border-radius: 8px;
-      padding: 0.5rem 1.2rem;
-      font-weight: 500;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-    }
-  }
+.quick-actions .btn {
+  border-radius: 8px;
+  padding: 0.5rem 1.2rem;
+  font-weight: 500;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
 }
 
 .stats-summary {
@@ -351,74 +509,76 @@ export default {
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 1.5rem;
   margin-bottom: 2rem;
+}
 
-  .stat-card {
-    border-radius: 12px;
-    padding: 1.5rem;
-    color: white;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    transition: transform 0.3s ease;
+.stat-card {
+  border-radius: 12px;
+  padding: 1.5rem;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease;
+}
 
-    &:hover {
-      transform: translateY(-5px);
-    }
+.stat-card:hover {
+  transform: translateY(-5px);
+}
 
-    .stat-content {
-      h3 {
-        font-size: 1rem;
-        margin-bottom: 0.5rem;
-        font-weight: 500;
-        opacity: 0.9;
-      }
+.stat-content h3 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  opacity: 0.9;
+}
 
-      .stat-value {
-        font-size: 1.8rem;
-        font-weight: 700;
-        margin-bottom: 0.5rem;
-      }
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
 
-      .stat-detail {
-        font-size: 0.85rem;
-        opacity: 0.8;
-        display: flex;
-        align-items: center;
-      }
-    }
+.stat-detail {
+  font-size: 0.85rem;
+  opacity: 0.8;
+  display: flex;
+  align-items: center;
+}
 
-    .stat-icon {
-      font-size: 2.5rem;
-      opacity: 0.2;
-    }
-  }
+.stat-icon {
+  font-size: 2.5rem;
+  opacity: 0.2;
+}
 
-  .blue-gradient {
-    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
-  }
+.blue-gradient {
+  background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+}
 
-  .yellow-gradient {
-    background: linear-gradient(135deg, #f1c40f 0%, #f39c12 100%);
-  }
+.yellow-gradient {
+  background: linear-gradient(135deg, #f1c40f 0%, #f39c12 100%);
+}
 
-  .blue-light {
-    background: #e8f4fc;
-    color: #3498db;
+.green-gradient {
+  background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+}
 
-    .stat-detail {
-      color: #3498db !important;
-    }
-  }
+.blue-light {
+  background: #e8f4fc;
+  color: #3498db;
+}
 
-  .yellow-light {
-    background: #fef9e7;
-    color: #d35400;
+.blue-light .stat-detail {
+  color: #3498db !important;
+}
 
-    .stat-detail {
-      color: #d35400 !important;
-    }
-  }
+.yellow-light {
+  background: #fef9e7;
+  color: #d35400;
+}
+
+.yellow-light .stat-detail {
+  color: #d35400 !important;
 }
 
 .charts-container {
@@ -439,18 +599,13 @@ export default {
   border-radius: 12px;
   padding: 1.5rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
 
-  .chart-title {
-    color: #3498db;
-    margin-bottom: 1rem;
-    font-size: 1.2rem;
-    font-weight: 600;
-  }
-
-  .chart-wrapper {
-    height: 300px;
-    position: relative;
-  }
+.chart-title {
+  color: #3498db;
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  font-weight: 600;
 }
 
 .secondary-section {
@@ -460,7 +615,7 @@ export default {
 }
 
 .quick-access-card,
-.notifications-card {
+.tontines-card {
   background: white;
   border-radius: 12px;
   padding: 1.5rem;
@@ -472,6 +627,13 @@ export default {
   margin-bottom: 1.2rem;
   font-size: 1.1rem;
   font-weight: 600;
+}
+
+.card-header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.2rem;
 }
 
 .quick-access-grid {
@@ -491,86 +653,89 @@ export default {
   border: 1px solid #e2e8f0;
   transition: all 0.3s ease;
   cursor: pointer;
-
-  &:hover {
-    background-color: #e8f4fc;
-    transform: translateY(-3px);
-    box-shadow: 0 4px 8px rgba(52, 152, 219, 0.2);
-  }
-
-  i {
-    font-size: 1.8rem;
-    color: #3498db;
-    margin-bottom: 0.8rem;
-  }
-
-  span {
-    color: #4a5568;
-    font-weight: 500;
-    font-size: 0.9rem;
-  }
 }
 
-.notifications-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1rem;
-
-  .badge {
-    font-size: 0.8rem;
-    padding: 0.35rem 0.6rem;
-  }
+.quick-access-item:hover {
+  background-color: #e8f4fc;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(52, 152, 219, 0.2);
 }
 
-.notifications-list {
-  max-height: 250px;
+.quick-access-item i {
+  font-size: 1.8rem;
+  color: #3498db;
+  margin-bottom: 0.8rem;
+}
+
+.quick-access-item span {
+  color: #4a5568;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.tontines-list {
+  max-height: 300px;
   overflow-y: auto;
 }
 
-.notification-item {
+.tontine-item {
   display: flex;
+  justify-content: space-between;
+  align-items: center;
   padding: 0.8rem 0;
   border-bottom: 1px solid #edf2f7;
+}
 
-  &.unread {
-    background-color: #f8fafc;
-    margin: 0 -1.5rem;
-    padding: 0.8rem 1.5rem;
-    border-left: 3px solid #3498db;
-  }
+.tontine-info {
+  flex-grow: 1;
+}
 
-  .notification-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background-color: #e8f4fc;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-right: 1rem;
-    flex-shrink: 0;
+.tontine-name {
+  margin: 0;
+  font-weight: 500;
+  color: #2d3748;
+}
 
-    i {
-      color: #3498db;
-      font-size: 1rem;
-    }
-  }
+.tontine-detail {
+  color: #718096;
+  font-size: 0.85rem;
+}
 
-  .notification-content {
-    flex-grow: 1;
-  }
+.tontine-actions {
+  display: flex;
+  gap: 0.5rem;
+}
 
-  .notification-text {
-    margin-bottom: 0.2rem;
-    font-size: 0.9rem;
-    color: #4a5568;
-  }
+.view-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #e8f4fc;
+  border: none;
+  color: #3498db;
+  cursor: pointer;
+  transition: all 0.2s;
+}
 
-  .notification-time {
-    color: #a0aec0;
-    font-size: 0.8rem;
-  }
+.view-btn:hover {
+  background-color: #3498db;
+  color: white;
+}
+
+.delete-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #fde8e8;
+  border: none;
+  color: #e74c3c;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.delete-btn:hover {
+  background-color: #e74c3c;
+  color: white;
 }
 
 .view-all-btn {
@@ -583,123 +748,9 @@ export default {
   font-weight: 500;
   cursor: pointer;
   transition: color 0.2s;
-
-  &:hover {
-    color: #2980b9;
-  }
 }
 
-.recent-clients {
-  background: white;
-  border-radius: 12px;
-  padding: 1.5rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-
-  .section-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 1.5rem;
-
-    h3 {
-      color: #3498db;
-      margin: 0;
-      font-size: 1.3rem;
-    }
-
-    .btn-link {
-      color: #3498db;
-      font-weight: 500;
-      text-decoration: none;
-
-      &:hover {
-        color: #2980b9;
-        text-decoration: underline;
-      }
-    }
-  }
-}
-
-.clients-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.5rem;
-}
-
-.client-card {
-  display: flex;
-  padding: 1.2rem;
-  border-radius: 8px;
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
-  transition: all 0.3s ease;
-
-  &:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 4px 8px rgba(52, 152, 219, 0.2);
-  }
-
-  .client-avatar {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    background-color: #3498db;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 600;
-    margin-right: 1rem;
-    flex-shrink: 0;
-  }
-
-  .client-info {
-    flex-grow: 1;
-
-    h5 {
-      margin: 0 0 0.2rem 0;
-      color: #2d3748;
-      font-size: 1rem;
-    }
-
-    .client-account {
-      margin: 0;
-      font-size: 0.8rem;
-      color: #718096;
-    }
-
-    .client-balance {
-      margin: 0.3rem 0 0 0;
-      font-weight: 600;
-      color: #2ecc71;
-      font-size: 0.9rem;
-    }
-  }
-
-  .client-actions {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-
-    .action-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background-color: #e8f4fc;
-      border: none;
-      color: #3498db;
-      cursor: pointer;
-      transition: all 0.2s;
-
-      &:hover {
-        background-color: #3498db;
-        color: white;
-      }
-
-      i {
-        font-size: 0.8rem;
-      }
-    }
-  }
+.view-all-btn:hover {
+  color: #2980b9;
 }
 </style>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <changeSet id="20251115100007-1" author="jhipster">
+        <createTable tableName="rapport">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="date_generation" type="date">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_periode_debut" type="date">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_periode_fin" type="date">
+                <constraints nullable="false"/>
+            </column>
+            <column name="type" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="contenu" type="${clobType}">
+                <constraints nullable="false"/>
+            </column>
+            <column name="genere_automatiquement" type="boolean">
+                <constraints nullable="false"/>
+            </column>
+            <column name="gerant_id" type="bigint">
+                <constraints nullable="true"/>
+            </column>
+            <column name="agent_id" type="bigint">
+                <constraints nullable="true"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="20251115100007-2" author="jhipster">
+        <addForeignKeyConstraint baseTableName="rapport"
+                                 baseColumnNames="gerant_id"
+                                 constraintName="fk_rapport_gerant_id"
+                                 referencedTableName="gerant"
+                                 referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint baseTableName="rapport"
+                                 baseColumnNames="agent_id"
+                                 constraintName="fk_rapport_agent_id"
+                                 referencedTableName="agent"
+                                 referencedColumnNames="id"/>
+    </changeSet>
+</databaseChangeLog>

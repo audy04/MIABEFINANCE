@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <changeSet id="20251115100003-1" author="jhipster">
+        <createTable tableName="statut_paiement_tontine">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="periode" type="date">
+                <constraints nullable="false"/>
+            </column>
+            <column name="montant" type="decimal(21,2)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="statut" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date_paiement" type="date">
+                <constraints nullable="true"/>
+            </column>
+            <column name="client_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="tontine_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="20251115100003-2" author="jhipster">
+        <addForeignKeyConstraint baseTableName="statut_paiement_tontine"
+                                 baseColumnNames="client_id"
+                                 constraintName="fk_statut_paiement_client_id"
+                                 referencedTableName="client"
+                                 referencedColumnNames="id"/>
+
+        <addForeignKeyConstraint baseTableName="statut_paiement_tontine"
+                                 baseColumnNames="tontine_id"
+                                 constraintName="fk_statut_paiement_tontine_id"
+                                 referencedTableName="tontine"
+                                 referencedColumnNames="id"/>
+    </changeSet>
+</databaseChangeLog>

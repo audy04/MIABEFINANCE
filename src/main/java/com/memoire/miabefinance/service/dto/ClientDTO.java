@@ -27,11 +27,14 @@ public class ClientDTO implements Serializable {
     @NotNull
     private String email;
 
-    @NotNull
     private BigDecimal solde;
 
     @NotNull
     private String adresse;
+
+    private String numeroCompte;
+
+    private Boolean actif = true;
 
     private UserDTO user;
 
@@ -119,6 +122,22 @@ public class ClientDTO implements Serializable {
         this.agent = agent;
     }
 
+    public String getNumeroCompte() {
+        return numeroCompte;
+    }
+
+    public void setNumeroCompte(String numeroCompte) {
+        this.numeroCompte = numeroCompte;
+    }
+
+    public Boolean getActif() {
+        return actif;
+    }
+
+    public void setActif(Boolean actif) {
+        this.actif = actif;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -151,6 +170,8 @@ public class ClientDTO implements Serializable {
             ", email='" + getEmail() + "'" +
             ", solde=" + getSolde() +
             ", adresse='" + getAdresse() + "'" +
+            ", numeroCompte='" + getNumeroCompte() + "'" +
+            ", actif=" + getActif() +
             ", user=" + getUser() +
             ", tontines=" + getTontines() +
             ", agent=" + getAgent() +

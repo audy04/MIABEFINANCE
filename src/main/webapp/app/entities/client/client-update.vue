@@ -42,7 +42,7 @@
                   </div>
                 </div>
 
-                <!-- Prénoms Field -->
+                <!-- PrÃƒÆ’Ã‚Â©noms Field -->
                 <div class="form-group animated-input">
                   <div class="floating-label">
                     <input
@@ -63,7 +63,7 @@
                   </div>
                 </div>
 
-                <!-- Téléphone Field -->
+                <!-- TÃƒÆ’Ã‚Â©lÃƒÆ’Ã‚Â©phone Field -->
                 <div class="form-group animated-input">
                   <div class="floating-label">
                     <input
@@ -105,8 +105,8 @@
                   </div>
                 </div>
 
-                <!-- Solde Field -->
-                <div class="form-group animated-input">
+                <!-- Solde Field (read-only, auto-initialized to 0) -->
+                <div class="form-group animated-input" v-if="client.id">
                   <div class="floating-label">
                     <input
                       type="number"
@@ -114,16 +114,13 @@
                       name="solde"
                       id="client-solde"
                       data-cy="solde"
-                      :class="{ 'is-valid': !v$.solde.$invalid, 'is-invalid': v$.solde.$invalid }"
-                      v-model.number="v$.solde.$model"
-                      required
+                      v-model.number="client.solde"
+                      readonly
                       placeholder=" "
                     />
                     <label for="client-solde" v-text="t$('miabefinanceApp.client.solde')"></label>
-                    <div class="invalid-feedback" v-if="v$.solde.$anyDirty && v$.solde.$invalid">
-                      <small v-for="error of v$.solde.$errors" :key="error.$uid">{{ error.$message }}</small>
-                    </div>
                   </div>
+                  <small class="form-text text-muted">Le solde est initialisÃƒÂ© ÃƒÂ  0 lors de la crÃƒÂ©ation</small>
                 </div>
 
                 <!-- Adresse Field -->
@@ -147,12 +144,44 @@
                   </div>
                 </div>
 
+                <!-- Numero Compte Field (read-only, auto-generated) -->
+                <div class="form-group animated-input" v-if="client.id && client.numeroCompte">
+                  <div class="floating-label">
+                    <input
+                      type="text"
+                      class="form-control"
+                      name="numeroCompte"
+                      id="client-numeroCompte"
+                      data-cy="numeroCompte"
+                      v-model="client.numeroCompte"
+                      readonly
+                      disabled
+                      placeholder=" "
+                    />
+                    <label for="client-numeroCompte">NumÃƒÆ’Ã‚Â©ro de Compte</label>
+                  </div>
+                  <small class="form-text text-muted"
+                    >Le numÃƒÆ’Ã‚Â©ro de compte est gÃƒÆ’Ã‚Â©nÃƒÆ’Ã‚Â©rÃƒÆ’Ã‚Â© automatiquement lors de la crÃƒÆ’Ã‚Â©ation</small
+                  >
+                </div>
+
+                <!-- Actif Field -->
+                <div class="form-group animated-input" v-if="client.id">
+                  <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="client-actif" name="actif" v-model="client.actif" />
+                    <label class="form-check-label" for="client-actif"> Client Actif </label>
+                  </div>
+                  <small class="form-text text-muted">
+                    {{ client.actif ? 'Le client peut effectuer des opÃƒÆ’Ã‚Â©rations' : 'Le client est dÃƒÆ’Ã‚Â©sactivÃƒÆ’Ã‚Â©' }}
+                  </small>
+                </div>
+
                 <!-- User Select Field -->
                 <div class="form-group">
                   <div class="select-wrapper">
                     <label class="select-label" v-text="t$('miabefinanceApp.client.user')"></label>
                     <select class="form-select" id="client-user" data-cy="user" name="user" v-model="client.user">
-                      <option :value="null" disabled selected>Sélectionnez un utilisateur</option>
+                      <option :value="null" disabled selected>SÃƒÆ’Ã‚Â©lectionnez un utilisateur</option>
                       <option
                         :value="client.user && userOption.id === client.user.id ? client.user : userOption"
                         v-for="userOption in users"
@@ -165,37 +194,15 @@
                   </div>
                 </div>
 
-                <!-- Tontines Multi-Select Field -->
-                <div class="form-group">
-                  <div class="select-wrapper">
-                    <label class="select-label" v-text="t$('miabefinanceApp.client.tontines')"></label>
-                    <select
-                      class="form-select"
-                      id="client-tontines"
-                      data-cy="tontines"
-                      multiple
-                      name="tontines"
-                      v-if="client.tontines !== undefined"
-                      v-model="client.tontines"
-                    >
-                      <option
-                        :value="getSelected(client.tontines, tontineOption, 'id')"
-                        v-for="tontineOption in tontines"
-                        :key="tontineOption.id"
-                      >
-                        {{ tontineOption.nom }}
-                      </option>
-                    </select>
-                    <i class="fas fa-chevron-down select-arrow"></i>
-                  </div>
-                </div>
+                <!-- Tontines: Les clients feront eux-mÃªmes une demande d'adhÃ©sion -->
+                <!-- Le champ tontines est retirÃ© du formulaire de crÃ©ation -->
 
                 <!-- Agent Select Field -->
                 <div class="form-group">
                   <div class="select-wrapper">
                     <label class="select-label" v-text="t$('miabefinanceApp.client.agent')"></label>
                     <select class="form-select" id="client-agent" data-cy="agent" name="agent" v-model="client.agent">
-                      <option :value="null" disabled selected>Sélectionnez un agent</option>
+                      <option :value="null" disabled selected>SÃƒÆ’Ã‚Â©lectionnez un agent</option>
                       <option
                         :value="client.agent && agentOption.id === client.agent.id ? client.agent : agentOption"
                         v-for="agentOption in agents"
@@ -333,9 +340,7 @@ export default defineComponent({
       email: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
-      solde: {
-        required: validations.required(t$('entity.validation.required').toString()),
-      },
+      solde: {},
       adresse: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
@@ -364,6 +369,10 @@ export default defineComponent({
   },
   created(): void {
     this.client.tontines = [];
+    // Initialiser le solde à 0 par défaut pour les nouveaux clients
+    if (!this.client.id) {
+      this.client.solde = 0;
+    }
   },
   methods: {
     save(): void {

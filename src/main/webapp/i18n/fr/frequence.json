@@ -2,10 +2,11 @@
   "miabefinanceApp": {
     "Frequence": {
       "null": "",
-      "HEBDOMADAIRE": "HEBDOMADAIRE",
-      "MENSUEL": "MENSUEL",
-      "TRIMESTRIEL": "TRIMESTRIEL",
-      "ANNUEL": "ANNUEL"
+      "HEBDOMADAIRE": "Hebdomadaire",
+      "MENSUEL": "Mensuel",
+      "TRIMESTRIEL": "Trimestriel",
+      "SEMESTRIEL": "Semestriel",
+      "ANNUEL": "Annuel"
     }
   }
 }

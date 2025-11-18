@@ -9,6 +9,7 @@ import com.memoire.miabefinance.web.rest.errors.BadRequestAlertException;
 import com.memoire.miabefinance.web.rest.errors.ElasticsearchExceptionMapper;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
+import java.math.BigDecimal;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.List;
@@ -69,10 +70,24 @@ public class ClientResource {
         if (Objects.isNull(clientDTO.getUser())) {
             throw new BadRequestAlertException("Invalid association value provided", ENTITY_NAME, "null");
         }
+        // Auto-generate account number, set default solde and actif status
+        clientDTO.setNumeroCompte(generateNumeroCompte());
+        clientDTO.setSolde(BigDecimal.ZERO);
+        clientDTO.setActif(true);
+
         clientDTO = clientService.save(clientDTO);
         return ResponseEntity.created(new URI("/api/clients/" + clientDTO.getId()))
             .headers(HeaderUtil.createEntityCreationAlert(applicationName, true, ENTITY_NAME, clientDTO.getId().toString()))
             .body(clientDTO);
+    }
+
+    /**
+     * Generates a unique account number for the client.
+     */
+    private String generateNumeroCompte() {
+        Optional<Integer> maxNumero = clientRepository.findMaxNumeroCompte();
+        int nextNumero = maxNumero.orElse(100000) + 1;
+        return String.format("%06d", nextNumero);
     }
 
     /**

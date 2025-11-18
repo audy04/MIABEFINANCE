@@ -38,7 +38,7 @@ spring:
 
   docker:
     compose:
-      enabled: true
+      enabled: false
 
   datasource:
     type: com.zaxxer.hikari.HikariDataSource

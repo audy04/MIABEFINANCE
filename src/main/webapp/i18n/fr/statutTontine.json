@@ -2,10 +2,11 @@
   "miabefinanceApp": {
     "StatutTontine": {
       "null": "",
-      "ACTIVE": "ACTIVE",
-      "TERMINE": "TERMINE",
-      "EN_ATTENTE": "EN_ATTENTE",
-      "SUSPENDUE": "SUSPENDUE"
+      "ACTIVE": "Active",
+      "TERMINE": "Terminée",
+      "TERMINEE": "Terminée",
+      "EN_ATTENTE": "En attente",
+      "SUSPENDUE": "Suspendue"
     }
   }
 }

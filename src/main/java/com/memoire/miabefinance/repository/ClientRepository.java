@@ -41,4 +41,16 @@ public interface ClientRepository
 
     @Query("select client from Client client left join fetch client.user left join fetch client.agent where client.id =:id")
     Optional<Client> findOneWithToOneRelationships(@Param("id") Long id);
+
+    boolean existsByNumeroCompte(String numeroCompte);
+
+    Optional<Client> findByNumeroCompte(String numeroCompte);
+
+    List<Client> findByAgentId(Long agentId);
+
+    @Query("select client from Client client left join fetch client.user where client.user.login = :login")
+    Optional<Client> findOneByUserLogin(@Param("login") String login);
+
+    @Query("select MAX(CAST(c.numeroCompte AS integer)) from Client c where c.numeroCompte is not null")
+    Optional<Integer> findMaxNumeroCompte();
 }

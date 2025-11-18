@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <changeSet id="20251115100000-1" author="jhipster">
+        <!-- Étape 1: Ajouter les colonnes sans contraintes NOT NULL pour numero_compte -->
+        <addColumn tableName="client">
+            <column name="numero_compte" type="varchar(6)">
+                <constraints nullable="true"/>
+            </column>
+            <column name="actif" type="boolean" defaultValueBoolean="true">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="20251115100000-2" author="jhipster">
+        <!-- Étape 2: Générer des numéros de compte uniques pour les clients existants -->
+        <sql>
+            UPDATE client
+            SET numero_compte = LPAD((100000 + id)::text, 6, '0')
+            WHERE numero_compte IS NULL;
+        </sql>
+    </changeSet>
+
+    <changeSet id="20251115100000-3" author="jhipster">
+        <!-- Étape 3: Ajouter les contraintes NOT NULL et UNIQUE -->
+        <addNotNullConstraint tableName="client" columnName="numero_compte" columnDataType="varchar(6)"/>
+        <addUniqueConstraint tableName="client" columnNames="numero_compte" constraintName="ux_client_numero_compte"/>
+    </changeSet>
+</databaseChangeLog>

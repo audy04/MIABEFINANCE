@@ -13,6 +13,7 @@ export interface ITontine {
   dateDebut?: Date;
   dateFin?: Date;
   statut?: keyof typeof StatutTontine;
+  nombreMaxParticipants?: number;
   agence?: IAgence;
   clients?: IClient[] | null;
 }
@@ -28,6 +29,7 @@ export class Tontine implements ITontine {
     public dateDebut?: Date,
     public dateFin?: Date,
     public statut?: keyof typeof StatutTontine,
+    public nombreMaxParticipants?: number,
     public agence?: IAgence,
     public clients?: IClient[] | null,
   ) {}

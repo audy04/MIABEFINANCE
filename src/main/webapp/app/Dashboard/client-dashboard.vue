@@ -1,326 +1,254 @@
 <template>
   <div class="client-dashboard">
-    <!-- Sidebar would go here -->
-
     <div class="main-content">
       <header class="dashboard-header">
         <div class="welcome-section">
           <h2>
-            Bonjour, <span class="highlight">{{ clientName }}</span> !
+            Bonjour, <span class="highlight">{{ dashboardData.prenoms }} {{ dashboardData.nom }}</span> !
           </h2>
           <p class="subtitle">Votre tableau de bord financier</p>
         </div>
-        <div class="account-info">
+        <div v-if="dashboardData.solde !== undefined" class="account-info">
           <div class="account-balance">
             <span>Solde actuel</span>
-            <h3>{{ formatCurrency(currentBalance) }}</h3>
+            <h3>{{ formatCurrency(dashboardData.solde || 0) }}</h3>
           </div>
           <div class="account-number">
-            <span>N° Compte</span>
-            <p>{{ accountNumber }}</p>
+            <span>Email</span>
+            <p>{{ dashboardData.email }}</p>
           </div>
         </div>
       </header>
 
-      <div class="stats-summary">
-        <!-- Carte Solde -->
-        <div class="stat-card balance-card">
-          <div class="stat-content">
-            <h3><i class="fas fa-wallet"></i> Solde disponible</h3>
-            <p class="stat-value">{{ formatCurrency(currentBalance) }}</p>
-            <div class="progress-container">
-              <div class="progress-bar" :style="{ width: balanceProgress + '%' }"></div>
-            </div>
-            <span class="stat-detail">Limite: {{ formatCurrency(accountLimit) }}</span>
-          </div>
-        </div>
-
-        <!-- Carte Dépôts -->
-        <div class="stat-card deposits-card">
-          <div class="stat-content">
-            <h3><i class="fas fa-arrow-down"></i> Dépôts ce mois</h3>
-            <p class="stat-value">{{ formatCurrency(monthlyDeposits) }}</p>
-            <span class="trend-indicator positive"> <i class="fas fa-arrow-up"></i> {{ depositChange }}% vs mois dernier </span>
-          </div>
-          <div class="stat-icon">
-            <i class="fas fa-piggy-bank"></i>
-          </div>
-        </div>
-
-        <!-- Carte Dépenses -->
-        <div class="stat-card expenses-card">
-          <div class="stat-content">
-            <h3><i class="fas fa-arrow-up"></i> Dépenses ce mois</h3>
-            <p class="stat-value">{{ formatCurrency(monthlyExpenses) }}</p>
-            <span class="trend-indicator negative"> <i class="fas fa-arrow-down"></i> {{ expenseChange }}% vs mois dernier </span>
-          </div>
-          <div class="stat-icon">
-            <i class="fas fa-shopping-cart"></i>
-          </div>
-        </div>
-
-        <!-- Carte Prêts -->
-        <div class="stat-card loans-card">
-          <div class="stat-content">
-            <h3><i class="fas fa-hand-holding-usd"></i> Prêt en cours</h3>
-            <p class="stat-value" v-if="activeLoan">{{ formatCurrency(activeLoan.remaining) }}</p>
-            <p class="stat-value" v-else>Aucun prêt</p>
-            <span class="stat-detail" v-if="activeLoan"> Prochaine échéance: {{ activeLoan.nextPaymentDate }} </span>
-            <button class="mini-btn" v-if="activeLoan" @click="showLoanDetails">Détails</button>
-          </div>
-        </div>
+      <div v-if="loading" class="text-center">
+        <b-spinner label="Chargement..."></b-spinner>
       </div>
 
-      <!-- Graphiques -->
-      <div class="charts-container">
-        <!-- Activité récente -->
-        <div class="chart-card main-chart">
-          <div class="chart-header">
-            <h3>Activité financière (30 derniers jours)</h3>
-            <div class="chart-legend">
-              <span><i class="legend-deposit"></i> Dépôts</span>
-              <span><i class="legend-withdrawal"></i> Retraits</span>
-            </div>
-          </div>
-          <div class="chart-wrapper">
-            <canvas ref="activityChart"></canvas>
-          </div>
-        </div>
-
-        <!-- Répartition des dépenses -->
-        <div class="chart-card secondary-chart">
-          <div class="chart-header">
-            <h3>Répartition des dépenses</h3>
-            <select v-model="expensePeriod" class="period-select">
-              <option value="month">Ce mois</option>
-              <option value="quarter">Ce trimestre</option>
-              <option value="year">Cette année</option>
-            </select>
-          </div>
-          <div class="chart-wrapper">
-            <canvas ref="expenseChart"></canvas>
-          </div>
-        </div>
+      <div v-else-if="!dashboardData.clientId" class="alert alert-warning">
+        <h4>Aucune donnée de compte disponible</h4>
+        <p>Veuillez contacter votre agent pour plus d'informations.</p>
       </div>
 
-      <!-- Transactions récentes -->
-      <div class="recent-transactions">
-        <div class="section-header">
-          <h3>Dernières transactions</h3>
-          <router-link to="/transactions" class="view-all">Voir tout</router-link>
-        </div>
-        <div class="transactions-list">
-          <div v-for="transaction in recentTransactions" :key="transaction.id" class="transaction-item" :class="transaction.type">
-            <div class="transaction-icon">
-              <i :class="getTransactionIcon(transaction.type)"></i>
+      <div v-else>
+        <div class="stats-summary">
+          <!-- Carte Tontines inscrites -->
+          <div class="stat-card balance-card">
+            <div class="stat-content">
+              <h3><i class="fas fa-piggy-bank"></i> Mes Tontines</h3>
+              <p class="stat-value">{{ dashboardData.nombreTontinesInscrit || 0 }}</p>
+              <span class="stat-detail">Tontines auxquelles vous participez</span>
             </div>
-            <div class="transaction-details">
-              <p class="transaction-description">{{ transaction.description }}</p>
-              <p class="transaction-date">{{ formatDate(transaction.date) }}</p>
+          </div>
+
+          <!-- Carte Tontines disponibles -->
+          <div class="stat-card deposits-card">
+            <div class="stat-content">
+              <h3><i class="fas fa-search"></i> Tontines disponibles</h3>
+              <p class="stat-value">{{ dashboardData.tontinesDisponibles?.length || 0 }}</p>
+              <span class="stat-detail">Tontines ouvertes aux inscriptions</span>
             </div>
-            <div class="transaction-amount" :class="transaction.type">
-              {{ transaction.type === 'deposit' ? '+' : '-' }}{{ formatCurrency(transaction.amount) }}
+            <div class="stat-icon">
+              <i class="fas fa-plus-circle"></i>
+            </div>
+          </div>
+
+          <!-- Carte Demandes en attente -->
+          <div class="stat-card loans-card">
+            <div class="stat-content">
+              <h3><i class="fas fa-clock"></i> Demandes en attente</h3>
+              <p class="stat-value">{{ dashboardData.nombreDemandesEnAttente || 0 }}</p>
+              <span class="stat-detail">Demandes d'adhésion en cours</span>
+            </div>
+          </div>
+
+          <!-- Carte Statut -->
+          <div class="stat-card blue-light">
+            <div class="stat-content">
+              <h3><i class="fas fa-check-circle"></i> Statut du compte</h3>
+              <p class="stat-value">Actif</p>
+              <span class="stat-detail">Compte en règle</span>
+            </div>
+            <div class="stat-icon">
+              <i class="fas fa-user-check"></i>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- Quick Actions -->
-      <div class="quick-actions">
-        <h3>Actions rapides</h3>
-        <div class="actions-grid">
-          <button class="action-btn" @click="showTransferModal">
-            <i class="fas fa-exchange-alt"></i>
-            <span>Transfert</span>
-          </button>
-          <button class="action-btn" @click="showDepositModal">
-            <i class="fas fa-plus-circle"></i>
-            <span>Dépôt</span>
-          </button>
-          <button class="action-btn" @click="showPaymentModal">
-            <i class="fas fa-money-bill-wave"></i>
-            <span>tontine</span>
-          </button>
-          <button class="action-btn" @click="showLoanRequestModal">
-            <i class="fas fa-hand-holding-usd"></i>
-            <span>Demande de prêt</span>
-          </button>
+        <!-- Tontines disponibles -->
+        <div class="tontines-section">
+          <h3>Tontines disponibles</h3>
+          <div v-if="dashboardData.tontinesDisponibles && dashboardData.tontinesDisponibles.length > 0" class="tontines-grid">
+            <div v-for="tontine in dashboardData.tontinesDisponibles" :key="tontine.id" class="tontine-card">
+              <div class="tontine-header">
+                <h4>{{ tontine.nom }}</h4>
+                <b-badge variant="info"> {{ tontine.placesDisponibles }} places </b-badge>
+              </div>
+              <div class="tontine-body">
+                <p><strong>Code:</strong> {{ tontine.codeTontine }}</p>
+                <p><strong>Cotisation:</strong> {{ formatCurrency(tontine.montantCotisation || 0) }}</p>
+                <p><strong>Fréquence:</strong> {{ formatFrequence(tontine.frequence) }}</p>
+                <p><strong>Agence:</strong> {{ tontine.nomAgence }}</p>
+                <p v-if="tontine.dateDebut"><strong>Début:</strong> {{ formatDate(tontine.dateDebut) }}</p>
+                <p v-if="tontine.description" class="tontine-description">{{ tontine.description }}</p>
+              </div>
+              <button class="join-btn" @click="demanderAdhesion(tontine)" :disabled="demandeEnCours">
+                <i class="fas fa-user-plus mr-1"></i> Demander à rejoindre
+              </button>
+            </div>
+          </div>
+          <div v-else class="empty-state">
+            <i class="fas fa-search empty-icon"></i>
+            <p>Aucune tontine disponible pour le moment</p>
+          </div>
+        </div>
+
+        <!-- Mes Tontines -->
+        <div class="tontines-section">
+          <h3>Mes Tontines</h3>
+          <div v-if="dashboardData.mesTontines && dashboardData.mesTontines.length > 0" class="tontines-grid">
+            <div v-for="tontine in dashboardData.mesTontines" :key="tontine.id" class="tontine-card my-tontine">
+              <div class="tontine-header">
+                <h4>{{ tontine.nom }}</h4>
+                <b-badge :variant="tontine.actif ? 'success' : 'secondary'">
+                  {{ tontine.actif ? 'Actif' : 'Inactif' }}
+                </b-badge>
+              </div>
+              <div class="tontine-body">
+                <p><strong>Code:</strong> {{ tontine.codeTontine }}</p>
+                <p><strong>Cotisation:</strong> {{ formatCurrency(tontine.montantCotisation || 0) }}</p>
+                <p><strong>Fréquence:</strong> {{ formatFrequence(tontine.frequence) }}</p>
+              </div>
+              <button class="view-details-btn" @click="navigateTo(`/tontine/${tontine.id}/view`)">
+                <i class="fas fa-eye mr-1"></i> Détails
+              </button>
+            </div>
+          </div>
+          <div v-else class="empty-state">
+            <i class="fas fa-piggy-bank empty-icon"></i>
+            <p>Vous ne participez à aucune tontine pour le moment</p>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+          <h3>Actions rapides</h3>
+          <div class="actions-grid">
+            <button class="action-btn" @click="navigateTo('/tontine')">
+              <i class="fas fa-piggy-bank"></i>
+              <span>Voir les tontines</span>
+            </button>
+            <button class="action-btn" @click="navigateTo('/pret')">
+              <i class="fas fa-hand-holding-usd"></i>
+              <span>Mes prêts</span>
+            </button>
+            <button class="action-btn" @click="navigateTo('/transaction')">
+              <i class="fas fa-history"></i>
+              <span>Historique</span>
+            </button>
+            <button class="action-btn" @click="navigateTo('/account/settings')">
+              <i class="fas fa-cog"></i>
+              <span>Paramètres</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
-
-    <!-- Modals would go here -->
   </div>
 </template>
 
 <script>
-import { Chart, registerables } from 'chart.js';
+import axios from 'axios';
 
 export default {
   name: 'ClientDashboard',
 
   data() {
     return {
-      clientName: 'Moussa Diop',
-      accountNumber: 'SN789456123',
-      currentBalance: 1250000,
-      accountLimit: 2000000,
-      monthlyDeposits: 450000,
-      monthlyExpenses: 275000,
-      depositChange: 12.5,
-      expenseChange: 8.3,
-      expensePeriod: 'month',
-      activeLoan: {
-        amount: 1000000,
-        remaining: 750000,
-        nextPaymentDate: '15/06/2023',
-        interestRate: 5.5,
-      },
-      recentTransactions: [
-        { id: 1, type: 'deposit', amount: 150000, description: 'Dépôt salaire', date: '2023-05-28' },
-        { id: 2, type: 'withdrawal', amount: 75000, description: 'Retrait ATM', date: '2023-05-27' },
-        { id: 3, type: 'payment', amount: 50000, description: 'Facture SENELEC', date: '2023-05-25' },
-        { id: 4, type: 'deposit', amount: 25000, description: 'Virement ami', date: '2023-05-24' },
-        { id: 5, type: 'withdrawal', amount: 100000, description: 'Achat en ligne', date: '2023-05-22' },
-      ],
-      activityChart: null,
-      expenseChart: null,
+      loading: true,
+      dashboardData: {},
+      demandeEnCours: false,
     };
   },
-  computed: {
-    balanceProgress() {
-      return Math.min((this.currentBalance / this.accountLimit) * 100, 100);
-    },
-  },
-  mounted() {
-    this.initCharts();
+  async mounted() {
+    await this.loadDashboardData();
   },
   methods: {
+    async loadDashboardData() {
+      try {
+        const response = await axios.get('/api/client/dashboard');
+        this.dashboardData = response.data || {};
+      } catch (error) {
+        console.error('Erreur chargement dashboard:', error);
+        this.$bvToast.toast('Erreur lors du chargement des données du dashboard', {
+          title: 'Erreur',
+          variant: 'danger',
+          solid: true,
+        });
+      } finally {
+        this.loading = false;
+      }
+    },
+    async demanderAdhesion(tontine) {
+      const confirmed = await this.$bvModal.msgBoxConfirm(`Voulez-vous envoyer une demande d'adhésion pour la tontine "${tontine.nom}" ?`, {
+        title: 'Confirmer la demande',
+        okTitle: 'Envoyer la demande',
+        cancelTitle: 'Annuler',
+        okVariant: 'primary',
+      });
+
+      if (confirmed) {
+        this.demandeEnCours = true;
+        try {
+          await axios.post(`/api/client/${this.dashboardData.clientId}/tontines/${tontine.id}/demande-adhesion`);
+
+          this.$bvToast.toast("Votre demande d'adhésion a été envoyée avec succès. Elle sera traitée par un agent.", {
+            title: 'Demande envoyée',
+            variant: 'success',
+            solid: true,
+          });
+
+          // Recharger les données
+          await this.loadDashboardData();
+        } catch (error) {
+          console.error('Erreur demande adhésion:', error);
+          const message = error.response?.data?.message || "Erreur lors de l'envoi de la demande";
+          this.$bvToast.toast(message, {
+            title: 'Erreur',
+            variant: 'danger',
+            solid: true,
+          });
+        } finally {
+          this.demandeEnCours = false;
+        }
+      }
+    },
     formatCurrency(value) {
+      if (!value) return '0 FCFA';
       return new Intl.NumberFormat('fr-FR', {
         style: 'currency',
         currency: 'XOF',
         maximumFractionDigits: 0,
       })
         .format(value)
-        .replace('XOF', '');
+        .replace('XOF', 'FCFA');
     },
     formatDate(dateString) {
-      const options = { day: 'numeric', month: 'short' };
+      if (!dateString) return '-';
+      const options = { day: 'numeric', month: 'long', year: 'numeric' };
       return new Date(dateString).toLocaleDateString('fr-FR', options);
     },
-    getTransactionIcon(type) {
-      const icons = {
-        deposit: 'fas fa-arrow-down text-success',
-        withdrawal: 'fas fa-arrow-up text-danger',
-        payment: 'fas fa-money-bill-wave text-warning',
+    formatFrequence(frequence) {
+      const mapping = {
+        QUOTIDIEN: 'Quotidien',
+        HEBDOMADAIRE: 'Hebdomadaire',
+        MENSUEL: 'Mensuel',
+        TRIMESTRIEL: 'Trimestriel',
+        ANNUEL: 'Annuel',
       };
-      return icons[type] || 'fas fa-exchange-alt';
+      return mapping[frequence] || frequence;
     },
-    showLoanDetails() {
-      // Implement loan details modal
-    },
-    showTransferModal() {
-      // Implement transfer modal
-    },
-    showDepositModal() {
-      // Implement deposit modal
-    },
-    showPaymentModal() {
-      // Implement payment modal
-    },
-    showLoanRequestModal() {
-      // Implement loan request modal
-    },
-    initCharts() {
-      Chart.register(...registerables);
-
-      // Activity Chart
-      const activityCtx = this.$refs.activityChart.getContext('2d');
-      this.activityChart = new Chart(activityCtx, {
-        type: 'bar',
-        data: {
-          labels: Array.from({ length: 30 }, (_, i) => `${i + 1} Mai`),
-          datasets: [
-            {
-              label: 'Dépôts',
-              data: Array.from({ length: 30 }, () => Math.floor(Math.random() * 200000) + 50000),
-              backgroundColor: '#2ecc71',
-              borderRadius: 4,
-            },
-            {
-              label: 'Retraits',
-              data: Array.from({ length: 30 }, () => Math.floor(Math.random() * 150000) + 30000),
-              backgroundColor: '#e74c3c',
-              borderRadius: 4,
-            },
-          ],
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: {
-              display: false,
-            },
-            tooltip: {
-              callbacks: {
-                label: function (context) {
-                  return context.dataset.label + ': ' + context.raw.toLocaleString() + ' FCFA';
-                },
-              },
-            },
-          },
-          scales: {
-            x: {
-              grid: {
-                display: false,
-              },
-            },
-            y: {
-              beginAtZero: true,
-              ticks: {
-                callback: function (value) {
-                  return value / 1000 + 'k';
-                },
-              },
-            },
-          },
-        },
-      });
-
-      // Expense Chart
-      const expenseCtx = this.$refs.expenseChart.getContext('2d');
-      this.expenseChart = new Chart(expenseCtx, {
-        type: 'doughnut',
-        data: {
-          labels: ['Alimentation', 'Transport', 'Factures', 'Shopping', 'Loisirs', 'Autres'],
-          datasets: [
-            {
-              data: [35, 25, 15, 10, 8, 7],
-              backgroundColor: ['#3498db', '#2ecc71', '#f1c40f', '#e74c3c', '#9b59b6', '#34495e'],
-              borderWidth: 0,
-            },
-          ],
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: {
-              position: 'right',
-            },
-            tooltip: {
-              callbacks: {
-                label: function (context) {
-                  return context.label + ': ' + context.raw + '%';
-                },
-              },
-            },
-          },
-          cutout: '70%',
-        },
-      });
+    navigateTo(route) {
+      this.$router.push(route);
     },
   },
 };
@@ -441,57 +369,11 @@ export default {
   margin-top: 0.5rem;
 }
 
-.trend-indicator {
-  font-size: 0.85rem;
-  font-weight: 500;
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-}
-
-.trend-indicator.positive {
-  color: #2ecc71;
-}
-
-.trend-indicator.negative {
-  color: #e74c3c;
-}
-
-.progress-container {
-  height: 6px;
-  background-color: rgba(255, 255, 255, 0.2);
-  border-radius: 3px;
-  margin: 0.5rem 0;
-  overflow: hidden;
-}
-
-.progress-bar {
-  height: 100%;
-  border-radius: 3px;
-  background-color: white;
-}
-
 .stat-icon {
   font-size: 2.5rem;
   opacity: 0.2;
   display: flex;
   align-items: center;
-}
-
-.mini-btn {
-  background: rgba(255, 255, 255, 0.2);
-  border: none;
-  color: white;
-  padding: 0.3rem 0.8rem;
-  border-radius: 20px;
-  font-size: 0.8rem;
-  margin-top: 0.5rem;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.mini-btn:hover {
-  background: rgba(255, 255, 255, 0.3);
 }
 
 /* Card Colors */
@@ -503,196 +385,134 @@ export default {
   background: linear-gradient(135deg, #2ecc71, #27ae60);
 }
 
-.expenses-card {
-  background: linear-gradient(135deg, #e74c3c, #c0392b);
-}
-
 .loans-card {
   background: linear-gradient(135deg, #f39c12, #d35400);
 }
 
-.charts-container {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 1.5rem;
-  margin-bottom: 2rem;
+.blue-light {
+  background: #e8f4fc;
+  color: #3498db;
 }
 
-@media (max-width: 992px) {
-  .charts-container {
-    grid-template-columns: 1fr;
-  }
+.blue-light .stat-detail {
+  color: #3498db !important;
 }
 
-.chart-card {
+.tontines-section {
   background: white;
   border-radius: 12px;
   padding: 1.5rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  margin-bottom: 2rem;
 }
 
-.main-chart {
-  grid-column: 1;
+.tontines-section h3 {
+  color: #2c3e50;
+  margin-bottom: 1.5rem;
+  font-size: 1.3rem;
 }
 
-.secondary-chart {
-  grid-column: 2;
+.tontines-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
 }
 
-@media (max-width: 992px) {
-  .main-chart,
-  .secondary-chart {
-    grid-column: 1;
-  }
+.tontine-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 1.2rem;
+  background-color: #f8f9fa;
+  transition: all 0.3s ease;
 }
 
-.chart-header {
+.tontine-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(52, 152, 219, 0.2);
+}
+
+.tontine-card.my-tontine {
+  border-left: 4px solid #3498db;
+}
+
+.tontine-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 1rem;
 }
 
-.chart-header h3 {
+.tontine-header h4 {
+  margin: 0;
   color: #2c3e50;
   font-size: 1.1rem;
-  margin: 0;
 }
 
-.chart-legend {
-  display: flex;
-  gap: 1rem;
-}
-
-.chart-legend span {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.9rem;
-  color: #7f8c8d;
-}
-
-.legend-deposit {
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  background-color: #2ecc71;
-  border-radius: 2px;
-}
-
-.legend-withdrawal {
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  background-color: #e74c3c;
-  border-radius: 2px;
-}
-
-.period-select {
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  padding: 0.3rem 0.5rem;
+.tontine-body p {
+  margin: 0.5rem 0;
+  color: #4a5568;
   font-size: 0.9rem;
 }
 
-.chart-wrapper {
-  height: 250px;
-  position: relative;
+.tontine-description {
+  font-style: italic;
+  color: #718096 !important;
+  margin-top: 0.5rem !important;
 }
 
-.recent-transactions {
-  background: white;
-  border-radius: 12px;
-  padding: 1.5rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  margin-bottom: 2rem;
+.join-btn {
+  width: 100%;
+  padding: 0.5rem;
+  margin-top: 1rem;
+  background-color: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
 }
 
-.section-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.join-btn:hover:not(:disabled) {
+  background-color: #219a52;
+}
+
+.join-btn:disabled {
+  background-color: #95a5a6;
+  cursor: not-allowed;
+}
+
+.view-details-btn {
+  width: 100%;
+  padding: 0.5rem;
+  margin-top: 1rem;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.view-details-btn:hover {
+  background-color: #2980b9;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.empty-icon {
+  font-size: 3rem;
+  color: #cbd5e0;
+  margin-bottom: 1rem;
+}
+
+.empty-state p {
+  color: #718096;
   margin-bottom: 1.5rem;
-}
-
-.section-header h3 {
-  color: #2c3e50;
-  margin: 0;
-  font-size: 1.2rem;
-}
-
-.view-all {
-  color: #3498db;
-  text-decoration: none;
-  font-weight: 500;
-  font-size: 0.9rem;
-}
-
-.view-all:hover {
-  text-decoration: underline;
-}
-
-.transactions-list {
-  max-height: 400px;
-  overflow-y: auto;
-}
-
-.transaction-item {
-  display: flex;
-  align-items: center;
-  padding: 1rem 0;
-  border-bottom: 1px solid #f0f0f0;
-}
-
-.transaction-item:last-child {
-  border-bottom: none;
-}
-
-.transaction-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background-color: #f8f9fa;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-right: 1rem;
-  flex-shrink: 0;
-}
-
-.transaction-icon i {
-  font-size: 1rem;
-}
-
-.transaction-details {
-  flex-grow: 1;
-}
-
-.transaction-description {
-  margin: 0;
-  font-weight: 500;
-  color: #2c3e50;
-}
-
-.transaction-date {
-  margin: 0.2rem 0 0 0;
-  color: #7f8c8d;
-  font-size: 0.8rem;
-}
-
-.transaction-amount {
-  font-weight: 600;
-  margin-left: 1rem;
-  flex-shrink: 0;
-}
-
-.transaction-amount.deposit {
-  color: #2ecc71;
-}
-
-.transaction-amount.withdrawal,
-.transaction-amount.payment {
-  color: #e74c3c;
 }
 
 .quick-actions {

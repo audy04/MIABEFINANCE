@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <!--
+        Added the entity constraints for DemandeSuppression.
+    -->
+    <changeSet id="20251115000001-1" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="tontine_id"
+                                 baseTableName="demande_suppression"
+                                 constraintName="fk_demande_suppression__tontine_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="tontine"/>
+
+        <addForeignKeyConstraint baseColumnNames="agent_demandeur_id"
+                                 baseTableName="demande_suppression"
+                                 constraintName="fk_demande_suppression__agent_demandeur_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="agent"/>
+
+        <addForeignKeyConstraint baseColumnNames="gerant_traitant_id"
+                                 baseTableName="demande_suppression"
+                                 constraintName="fk_demande_suppression__gerant_traitant_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="gerant"/>
+    </changeSet>
+</databaseChangeLog>

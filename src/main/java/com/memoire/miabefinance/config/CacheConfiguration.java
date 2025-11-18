@@ -68,6 +68,14 @@ public class CacheConfiguration {
             createCache(cm, com.memoire.miabefinance.domain.Gerant.class.getName() + ".agences");
             createCache(cm, com.memoire.miabefinance.domain.Pret.class.getName() + ".transactions");
             createCache(cm, com.memoire.miabefinance.domain.Tontine.class.getName() + ".transactions");
+            // Caches pour les nouvelles entités du workflow
+            createCache(cm, com.memoire.miabefinance.domain.DemandeAdhesion.class.getName());
+            createCache(cm, com.memoire.miabefinance.domain.DemandeDesactivationClient.class.getName());
+            createCache(cm, com.memoire.miabefinance.domain.DemandeModificationTontine.class.getName());
+            createCache(cm, com.memoire.miabefinance.domain.StatutPaiementTontine.class.getName());
+            createCache(cm, com.memoire.miabefinance.domain.HistoriqueAgence.class.getName());
+            createCache(cm, com.memoire.miabefinance.domain.DemandeSuppression.class.getName());
+            createCache(cm, com.memoire.miabefinance.domain.Rapport.class.getName());
             // jhipster-needle-ehcache-add-entry
         };
     }

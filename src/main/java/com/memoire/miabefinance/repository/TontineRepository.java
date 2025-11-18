@@ -41,4 +41,13 @@ public interface TontineRepository
 
     @Query("select tontine from Tontine tontine left join fetch tontine.agence where tontine.id =:id")
     Optional<Tontine> findOneWithToOneRelationships(@Param("id") Long id);
+
+    List<Tontine> findByAgenceId(Long agenceId);
+
+    long countByAgenceId(Long agenceId);
+
+    @Query(
+        "select t from Tontine t left join fetch t.clients where t.statut in (com.memoire.miabefinance.domain.enumeration.StatutTontine.EN_ATTENTE, com.memoire.miabefinance.domain.enumeration.StatutTontine.ACTIVE) and SIZE(t.clients) < t.nombreMaxParticipants"
+    )
+    List<Tontine> findTontinesDisponibles();
 }

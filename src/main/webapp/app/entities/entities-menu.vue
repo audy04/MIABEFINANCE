@@ -28,6 +28,10 @@
       <font-awesome-icon icon="asterisk" />
       <span v-text="t$('global.menu.entities.tontine')"></span>
     </b-dropdown-item>
+    <b-dropdown-item to="/demande-adhesion">
+      <font-awesome-icon icon="user-plus" />
+      <span>Demandes d'Adhésion</span>
+    </b-dropdown-item>
     <!-- jhipster-needle-add-entity-to-menu - JHipster will add entities to the menu here -->
   </div>
 </template>
