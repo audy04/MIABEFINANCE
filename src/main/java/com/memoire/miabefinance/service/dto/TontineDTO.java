@@ -44,6 +44,9 @@ public class TontineDTO implements Serializable {
     private StatutTontine statut;
 
     @NotNull
+    private Integer nombreMaxParticipants;
+
+    @NotNull
     private AgenceDTO agence;
 
     private Set<ClientDTO> clients = new HashSet<>();
@@ -120,6 +123,14 @@ public class TontineDTO implements Serializable {
         this.statut = statut;
     }
 
+    public Integer getNombreMaxParticipants() {
+        return nombreMaxParticipants;
+    }
+
+    public void setNombreMaxParticipants(Integer nombreMaxParticipants) {
+        this.nombreMaxParticipants = nombreMaxParticipants;
+    }
+
     public AgenceDTO getAgence() {
         return agence;
     }
@@ -170,6 +181,7 @@ public class TontineDTO implements Serializable {
             ", dateDebut='" + getDateDebut() + "'" +
             ", dateFin='" + getDateFin() + "'" +
             ", statut='" + getStatut() + "'" +
+            ", nombreMaxParticipants=" + getNombreMaxParticipants() +
             ", agence=" + getAgence() +
             ", clients=" + getClients() +
             "}";

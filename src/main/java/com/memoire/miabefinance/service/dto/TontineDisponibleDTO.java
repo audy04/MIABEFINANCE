@@ -38,6 +38,8 @@ public class TontineDisponibleDTO implements Serializable {
 
     private String nomAgence;
 
+    private Boolean demandeEnAttente;
+
     public Long getId() {
         return id;
     }
@@ -146,6 +148,14 @@ public class TontineDisponibleDTO implements Serializable {
         this.nomAgence = nomAgence;
     }
 
+    public Boolean getDemandeEnAttente() {
+        return demandeEnAttente;
+    }
+
+    public void setDemandeEnAttente(Boolean demandeEnAttente) {
+        this.demandeEnAttente = demandeEnAttente;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -184,6 +194,7 @@ public class TontineDisponibleDTO implements Serializable {
             ", nombreParticipantsActuels=" + getNombreParticipantsActuels() +
             ", placesDisponibles=" + getPlacesDisponibles() +
             ", nomAgence='" + getNomAgence() + "'" +
+            ", demandeEnAttente=" + getDemandeEnAttente() +
             "}";
     }
 }

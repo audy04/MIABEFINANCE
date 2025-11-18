@@ -36,6 +36,7 @@
                       placeholder=" "
                     />
                     <label for="tontine-codeTontine" v-text="t$('miabefinanceApp.tontine.codeTontine')"></label>
+                    <small class="form-text text-muted">Format: TONT-2024-AB</small>
                     <div class="invalid-feedback" v-if="isFieldInvalid('codeTontine')">
                       <small v-for="error of v$.codeTontine.$errors" :key="error.$uid">{{ error.$message }}</small>
                     </div>
@@ -220,8 +221,8 @@
                   </div>
                 </div>
 
-                <!-- Statut Field -->
-                <div class="form-group">
+                <!-- Statut Field - Read only for new tontines -->
+                <div class="form-group" v-if="tontine.id">
                   <div class="select-wrapper">
                     <label class="select-label" v-text="t$('miabefinanceApp.tontine.statut')"></label>
                     <select
@@ -269,19 +270,6 @@
                     </div>
                   </div>
                 </div>
-
-                <!-- Clients Multi-Select Field -->
-                <div class="form-group">
-                  <div class="select-wrapper">
-                    <label class="select-label" v-text="t$('miabefinanceApp.tontine.clients')"></label>
-                    <select class="form-select" id="tontine-clients" data-cy="clients" multiple name="clients" v-model="tontine.clients">
-                      <option v-for="clientOption in clients" :key="clientOption.id" :value="clientOption">
-                        {{ clientOption.nom }} {{ clientOption.prenoms }}
-                      </option>
-                    </select>
-                    <i class="fas fa-chevron-down select-arrow"></i>
-                  </div>
-                </div>
               </div>
 
               <!-- Action Buttons -->
@@ -327,8 +315,6 @@ import { useAlertService } from '@/shared/alert/alert.service';
 
 import AgenceService from '@/entities/agence/agence.service';
 import { type IAgence } from '@/shared/model/agence.model';
-import ClientService from '@/entities/client/client.service';
-import { type IClient } from '@/shared/model/client.model';
 import { Tontine, type ITontine } from '@/shared/model/tontine.model';
 import SidebarAgent from '@/Sidebar/sidebar-agent.vue';
 
@@ -353,15 +339,13 @@ export default defineComponent({
       frequence: '',
       dateDebut: '',
       dateFin: '',
-      statut: '',
+      statut: 'ACTIVE', // Statut automatiquement défini sur ACTIVE à la création
       agence: null,
       clients: [],
     });
 
     const agenceService = inject('agenceService', () => new AgenceService());
     const agences: Ref<IAgence[]> = ref([]);
-    const clientService = inject('clientService', () => new ClientService());
-    const clients: Ref<IClient[]> = ref([]);
     const isSaving = ref(false);
     const currentLanguage = inject('currentLanguage', () => computed(() => navigator.language ?? 'fr'), true);
 
@@ -398,15 +382,6 @@ export default defineComponent({
         })
         .catch(error => {
           console.error('Erreur lors du chargement des agences:', error);
-        });
-
-      clientService()
-        .retrieve()
-        .then(res => {
-          clients.value = res.data;
-        })
-        .catch(error => {
-          console.error('Erreur lors du chargement des clients:', error);
         });
     };
 
@@ -449,7 +424,6 @@ export default defineComponent({
       agence: {
         required,
       },
-      clients: {},
     };
 
     const v$ = useVuelidate(validationRules, tontine);
@@ -473,7 +447,6 @@ export default defineComponent({
       isSaving,
       currentLanguage,
       agences,
-      clients,
       v$,
       t$,
       isFieldValid,
@@ -634,6 +607,16 @@ export default defineComponent({
   color: #e74c3c;
   font-size: 0.875rem;
   margin-top: 0.25rem;
+}
+
+.form-text {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.text-muted {
+  color: #6c757d;
 }
 
 .select-wrapper {

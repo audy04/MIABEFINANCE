@@ -15,7 +15,7 @@
 
       <div v-else>
         <div class="stats-summary">
-          <div class="stat-card blue-gradient">
+          <div class="stat-card blue-gradient clickable" @click="navigateTo('/tontine')">
             <div class="stat-content">
               <h3>Total Tontines</h3>
               <p class="stat-value">{{ tontines.length }}</p>
@@ -26,7 +26,7 @@
             </div>
           </div>
 
-          <div class="stat-card yellow-gradient">
+          <div class="stat-card yellow-gradient clickable" @click="navigateTo('/agent')">
             <div class="stat-content">
               <h3>Total Agents</h3>
               <p class="stat-value">{{ agents.length }}</p>
@@ -37,7 +37,7 @@
             </div>
           </div>
 
-          <div class="stat-card blue-light">
+          <div class="stat-card blue-light clickable" @click="navigateTo('/client')">
             <div class="stat-content">
               <h3>Total Clients</h3>
               <p class="stat-value">{{ clients.length }}</p>
@@ -48,7 +48,7 @@
             </div>
           </div>
 
-          <div class="stat-card yellow-light">
+          <div class="stat-card yellow-light clickable" @click="navigateTo('/agence')">
             <div class="stat-content">
               <h3>Total Agences</h3>
               <p class="stat-value">{{ agences.length }}</p>
@@ -456,8 +456,17 @@ export default {
   transition: transform 0.3s ease;
 }
 
+.stat-card.clickable {
+  cursor: pointer;
+}
+
 .stat-card:hover {
   transform: translateY(-5px);
+}
+
+.stat-card.clickable:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
 }
 
 .stat-content h3 {

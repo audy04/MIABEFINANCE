@@ -37,4 +37,7 @@ public interface AgentRepository extends JpaRepository<Agent, Long>, JpaSpecific
 
     @Query("select agent from Agent agent left join fetch agent.user left join fetch agent.agence where agent.id =:id")
     Optional<Agent> findOneWithToOneRelationships(@Param("id") Long id);
+
+    @Query("select agent from Agent agent left join fetch agent.user where agent.user.login = :login")
+    Optional<Agent> findOneByUserLogin(@Param("login") String login);
 }

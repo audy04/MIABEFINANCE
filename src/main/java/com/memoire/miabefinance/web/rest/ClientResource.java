@@ -1,10 +1,15 @@
 package com.memoire.miabefinance.web.rest;
 
+import com.memoire.miabefinance.domain.Agent;
+import com.memoire.miabefinance.repository.AgentRepository;
 import com.memoire.miabefinance.repository.ClientRepository;
+import com.memoire.miabefinance.security.SecurityUtils;
 import com.memoire.miabefinance.service.ClientQueryService;
 import com.memoire.miabefinance.service.ClientService;
 import com.memoire.miabefinance.service.criteria.ClientCriteria;
+import com.memoire.miabefinance.service.dto.AgentDTO;
 import com.memoire.miabefinance.service.dto.ClientDTO;
+import com.memoire.miabefinance.service.mapper.AgentMapper;
 import com.memoire.miabefinance.web.rest.errors.BadRequestAlertException;
 import com.memoire.miabefinance.web.rest.errors.ElasticsearchExceptionMapper;
 import jakarta.validation.Valid;
@@ -48,10 +53,22 @@ public class ClientResource {
 
     private final ClientQueryService clientQueryService;
 
-    public ClientResource(ClientService clientService, ClientRepository clientRepository, ClientQueryService clientQueryService) {
+    private final AgentRepository agentRepository;
+
+    private final AgentMapper agentMapper;
+
+    public ClientResource(
+        ClientService clientService,
+        ClientRepository clientRepository,
+        ClientQueryService clientQueryService,
+        AgentRepository agentRepository,
+        AgentMapper agentMapper
+    ) {
         this.clientService = clientService;
         this.clientRepository = clientRepository;
         this.clientQueryService = clientQueryService;
+        this.agentRepository = agentRepository;
+        this.agentMapper = agentMapper;
     }
 
     /**
@@ -74,6 +91,19 @@ public class ClientResource {
         clientDTO.setNumeroCompte(generateNumeroCompte());
         clientDTO.setSolde(BigDecimal.ZERO);
         clientDTO.setActif(true);
+
+        // Attribuer automatiquement l'agent connecté au client
+        if (clientDTO.getAgent() == null) {
+            Optional<String> currentUserLogin = SecurityUtils.getCurrentUserLogin();
+            if (currentUserLogin.isPresent()) {
+                Optional<Agent> agent = agentRepository.findOneByUserLogin(currentUserLogin.get());
+                if (agent.isPresent()) {
+                    AgentDTO agentDTO = agentMapper.toDto(agent.get());
+                    clientDTO.setAgent(agentDTO);
+                    LOG.debug("Agent {} automatiquement attribué au client", agentDTO.getId());
+                }
+            }
+        }
 
         clientDTO = clientService.save(clientDTO);
         return ResponseEntity.created(new URI("/api/clients/" + clientDTO.getId()))

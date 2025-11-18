@@ -24,7 +24,7 @@
 
       <div v-else>
         <div class="stats-summary">
-          <div class="stat-card blue-gradient">
+          <div class="stat-card blue-gradient clickable" @click="navigateTo('/client')">
             <div class="stat-content">
               <h3>Clients attribués</h3>
               <p class="stat-value">{{ dashboardData.nombreClientsGeres || 0 }}</p>
@@ -35,7 +35,7 @@
             </div>
           </div>
 
-          <div class="stat-card yellow-gradient">
+          <div class="stat-card yellow-gradient clickable" @click="navigateTo('/pret')">
             <div class="stat-content">
               <h3>Prêts en attente</h3>
               <p class="stat-value">{{ demandesPret.length }}</p>
@@ -46,7 +46,7 @@
             </div>
           </div>
 
-          <div class="stat-card green-gradient">
+          <div class="stat-card green-gradient clickable" @click="navigateTo('/demande-adhesion')">
             <div class="stat-content">
               <h3>Demandes d'adhésion</h3>
               <p class="stat-value">{{ demandesAdhesion.length }}</p>
@@ -57,7 +57,7 @@
             </div>
           </div>
 
-          <div class="stat-card blue-light">
+          <div class="stat-card blue-light clickable" @click="navigateTo('/tontine')">
             <div class="stat-content">
               <h3>Tontines actives</h3>
               <p class="stat-value">{{ tontines.length }}</p>
@@ -522,8 +522,17 @@ export default {
   transition: transform 0.3s ease;
 }
 
+.stat-card.clickable {
+  cursor: pointer;
+}
+
 .stat-card:hover {
   transform: translateY(-5px);
+}
+
+.stat-card.clickable:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
 }
 
 .stat-content h3 {

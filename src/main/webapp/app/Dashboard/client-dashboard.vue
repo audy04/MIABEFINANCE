@@ -91,8 +91,15 @@
                 <p v-if="tontine.dateDebut"><strong>Début:</strong> {{ formatDate(tontine.dateDebut) }}</p>
                 <p v-if="tontine.description" class="tontine-description">{{ tontine.description }}</p>
               </div>
-              <button class="join-btn" @click="demanderAdhesion(tontine)" :disabled="demandeEnCours">
-                <i class="fas fa-user-plus mr-1"></i> Demander à rejoindre
+              <button
+                class="join-btn"
+                :class="{ 'btn-pending': tontine.demandeEnAttente }"
+                @click="demanderAdhesion(tontine)"
+                :disabled="demandeEnCours || tontine.demandeEnAttente"
+              >
+                <i v-if="!tontine.demandeEnAttente" class="fas fa-user-plus mr-1"></i>
+                <i v-else class="fas fa-clock mr-1"></i>
+                {{ tontine.demandeEnAttente ? 'Traitement en cours' : 'Demander à rejoindre' }}
               </button>
             </div>
           </div>
@@ -158,6 +165,7 @@
 
 <script>
 import axios from 'axios';
+import Swal from 'sweetalert2';
 
 export default {
   name: 'ClientDashboard',
@@ -179,32 +187,36 @@ export default {
         this.dashboardData = response.data || {};
       } catch (error) {
         console.error('Erreur chargement dashboard:', error);
-        this.$bvToast.toast('Erreur lors du chargement des données du dashboard', {
+        Swal.fire({
+          icon: 'error',
           title: 'Erreur',
-          variant: 'danger',
-          solid: true,
+          text: 'Erreur lors du chargement des données du dashboard',
         });
       } finally {
         this.loading = false;
       }
     },
     async demanderAdhesion(tontine) {
-      const confirmed = await this.$bvModal.msgBoxConfirm(`Voulez-vous envoyer une demande d'adhésion pour la tontine "${tontine.nom}" ?`, {
+      const result = await Swal.fire({
         title: 'Confirmer la demande',
-        okTitle: 'Envoyer la demande',
-        cancelTitle: 'Annuler',
-        okVariant: 'primary',
+        text: `Voulez-vous envoyer une demande d'adhésion pour la tontine "${tontine.nom}" ?`,
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#3498db',
+        cancelButtonColor: '#6c757d',
+        confirmButtonText: 'Envoyer la demande',
+        cancelButtonText: 'Annuler',
       });
 
-      if (confirmed) {
+      if (result.isConfirmed) {
         this.demandeEnCours = true;
         try {
           await axios.post(`/api/client/${this.dashboardData.clientId}/tontines/${tontine.id}/demande-adhesion`);
 
-          this.$bvToast.toast("Votre demande d'adhésion a été envoyée avec succès. Elle sera traitée par un agent.", {
+          await Swal.fire({
+            icon: 'success',
             title: 'Demande envoyée',
-            variant: 'success',
-            solid: true,
+            text: "Votre demande d'adhésion a été envoyée avec succès. Elle sera traitée par un agent.",
           });
 
           // Recharger les données
@@ -212,10 +224,10 @@ export default {
         } catch (error) {
           console.error('Erreur demande adhésion:', error);
           const message = error.response?.data?.message || "Erreur lors de l'envoi de la demande";
-          this.$bvToast.toast(message, {
+          await Swal.fire({
+            icon: 'error',
             title: 'Erreur',
-            variant: 'danger',
-            solid: true,
+            text: message,
           });
         } finally {
           this.demandeEnCours = false;
@@ -480,6 +492,15 @@ export default {
 .join-btn:disabled {
   background-color: #95a5a6;
   cursor: not-allowed;
+}
+
+.btn-pending {
+  background-color: #95a5a6 !important;
+  cursor: not-allowed !important;
+}
+
+.btn-pending:hover {
+  background-color: #95a5a6 !important;
 }
 
 .view-details-btn {

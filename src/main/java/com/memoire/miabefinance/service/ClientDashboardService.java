@@ -99,14 +99,6 @@ public class ClientDashboardService {
 
         // RÃ©cupÃ©rer les tontines disponibles (non complÃ¨tes et actives/en attente)
         List<Tontine> tontinesDisponibles = tontineRepository.findTontinesDisponibles();
-        dashboard.setTontinesDisponibles(
-            tontinesDisponibles.stream().map(this::convertToTontineDisponibleDTO).collect(Collectors.toList())
-        );
-
-        // RÃ©cupÃ©rer les tontines auxquelles le client est inscrit
-        List<TontineDTO> mesTontines = client.getTontines().stream().map(tontineMapper::toDto).collect(Collectors.toList());
-        dashboard.setMesTontines(mesTontines);
-        dashboard.setNombreTontinesInscrit(mesTontines.size());
 
         // Compter les demandes en attente du client
         List<DemandeAdhesion> demandesEnAttente = demandeAdhesionRepository.findByClientIdAndStatut(
@@ -115,6 +107,21 @@ public class ClientDashboardService {
         );
         dashboard.setNombreDemandesEnAttente(demandesEnAttente.size());
 
+        // RÃ©cupÃ©rer les IDs des tontines pour lesquelles le client a une demande en attente
+        List<Long> tontinesAvecDemandeEnAttente = demandesEnAttente.stream().map(d -> d.getTontine().getId()).collect(Collectors.toList());
+
+        dashboard.setTontinesDisponibles(
+            tontinesDisponibles
+                .stream()
+                .map(tontine -> convertToTontineDisponibleDTO(tontine, tontinesAvecDemandeEnAttente))
+                .collect(Collectors.toList())
+        );
+
+        // RÃ©cupÃ©rer les tontines auxquelles le client est inscrit
+        List<TontineDTO> mesTontines = client.getTontines().stream().map(tontineMapper::toDto).collect(Collectors.toList());
+        dashboard.setMesTontines(mesTontines);
+        dashboard.setNombreTontinesInscrit(mesTontines.size());
+
         return dashboard;
     }
 
@@ -122,9 +129,10 @@ public class ClientDashboardService {
      * Convert Tontine entity to TontineDisponibleDTO.
      *
      * @param tontine the tontine entity
+     * @param tontinesAvecDemandeEnAttente list of tontine IDs with pending requests
      * @return the DTO
      */
-    private TontineDisponibleDTO convertToTontineDisponibleDTO(Tontine tontine) {
+    private TontineDisponibleDTO convertToTontineDisponibleDTO(Tontine tontine, List<Long> tontinesAvecDemandeEnAttente) {
         TontineDisponibleDTO dto = new TontineDisponibleDTO();
         dto.setId(tontine.getId());
         dto.setCodeTontine(tontine.getCodeTontine());
@@ -142,6 +150,9 @@ public class ClientDashboardService {
         if (tontine.getAgence() != null) {
             dto.setNomAgence(tontine.getAgence().getNom());
         }
+
+        // VÃ©rifier si le client a une demande en attente pour cette tontine
+        dto.setDemandeEnAttente(tontinesAvecDemandeEnAttente.contains(tontine.getId()));
 
         return dto;
     }
