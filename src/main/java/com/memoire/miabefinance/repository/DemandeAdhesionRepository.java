@@ -44,6 +44,16 @@ public interface DemandeAdhesionRepository extends JpaRepository<DemandeAdhesion
 
     List<DemandeAdhesion> findByClientIdAndStatut(Long clientId, com.memoire.miabefinance.domain.enumeration.StatutDemande statut);
 
+    @Query(
+        "select da from DemandeAdhesion da " +
+        "left join fetch da.client " +
+        "left join fetch da.tontine " +
+        "left join fetch da.agentTraitant " +
+        "where da.client.id = :clientId " +
+        "order by da.dateDemande desc"
+    )
+    List<DemandeAdhesion> findByClientId(@Param("clientId") Long clientId);
+
     List<DemandeAdhesion> findByAgentTraitantIdAndStatut(Long agentId, com.memoire.miabefinance.domain.enumeration.StatutDemande statut);
 
     @Query(
@@ -57,4 +67,25 @@ public interface DemandeAdhesionRepository extends JpaRepository<DemandeAdhesion
         @Param("agenceId") Long agenceId,
         @Param("statut") com.memoire.miabefinance.domain.enumeration.StatutDemande statut
     );
+
+    // Méthodes pour la gestion des demandes de suppression
+    @Query(
+        "select da from DemandeAdhesion da " +
+        "left join fetch da.client " +
+        "left join fetch da.tontine " +
+        "left join fetch da.agentTraitant " +
+        "left join fetch da.agentDemandeurSuppression " +
+        "where da.demandeSuppressionEnvoyee = :demandeEnvoyee and da.suppressionApprouvee is null"
+    )
+    List<DemandeAdhesion> findByDemandeSuppressionEnvoyeeAndSuppressionApprouveeIsNull(@Param("demandeEnvoyee") Boolean demandeEnvoyee);
+
+    @Query(
+        "select da from DemandeAdhesion da " +
+        "left join fetch da.client " +
+        "left join fetch da.tontine " +
+        "left join fetch da.agentTraitant " +
+        "left join fetch da.agentDemandeurSuppression " +
+        "where da.demandeSuppressionEnvoyee = :demandeEnvoyee"
+    )
+    List<DemandeAdhesion> findByDemandeSuppressionEnvoyee(@Param("demandeEnvoyee") Boolean demandeEnvoyee);
 }

@@ -5,10 +5,16 @@
       <div class="card main-card">
         <div class="card-header bg-primary text-white">
           <div class="d-flex justify-content-between align-items-center">
-            <h2 class="mb-0">
-              <font-awesome-icon icon="hand-holding-usd" class="mr-2"></font-awesome-icon>
-              <span v-text="t$('miabefinanceApp.tontine.home.title')"></span>
-            </h2>
+            <div class="d-flex align-items-center">
+              <button class="btn btn-light btn-sm mr-3" @click="$router.go(-1)">
+                <font-awesome-icon icon="arrow-left" class="mr-1"></font-awesome-icon>
+                Retour
+              </button>
+              <h2 class="mb-0">
+                <font-awesome-icon icon="hand-holding-usd" class="mr-2"></font-awesome-icon>
+                <span v-text="t$('miabefinanceApp.tontine.home.title')"></span>
+              </h2>
+            </div>
             <div>
               <button
                 class="btn btn-light btn-sm mr-2"
@@ -115,7 +121,26 @@
                           <font-awesome-icon icon="pencil-alt"></font-awesome-icon>
                         </button>
                       </router-link>
-                      <button @click="prepareRemove(tontine)" class="btn btn-danger" v-tooltip="t$('entity.action.delete')">
+                      <!-- Agent peut demander la suppression -->
+                      <button
+                        v-if="isAgent && !tontine.demandeSuppressionEnvoyee"
+                        @click="prepareDeleteRequest(tontine)"
+                        class="btn btn-warning"
+                        title="Demander suppression"
+                      >
+                        <font-awesome-icon icon="exclamation-circle"></font-awesome-icon>
+                      </button>
+                      <!-- Afficher si demande de suppression envoyée -->
+                      <button
+                        v-if="tontine.demandeSuppressionEnvoyee && !tontine.suppressionApprouvee"
+                        class="btn btn-secondary"
+                        disabled
+                        title="Demande de suppression en attente"
+                      >
+                        <font-awesome-icon icon="hourglass-half"></font-awesome-icon>
+                      </button>
+                      <!-- Seul le gérant peut supprimer -->
+                      <button v-if="isGerant" @click="prepareRemove(tontine)" class="btn btn-danger" v-tooltip="t$('entity.action.delete')">
                         <font-awesome-icon icon="trash"></font-awesome-icon>
                       </button>
                     </div>
@@ -160,17 +185,39 @@
           </div>
         </template>
       </b-modal>
+
+      <b-modal ref="deleteRequestModal" id="deleteRequestModal" centered title="Demande de suppression" title-class="h5 text-warning">
+        <template #default>
+          <div>
+            <p class="mb-3">Veuillez saisir le motif de la demande de suppression :</p>
+            <textarea
+              v-model="deleteRequestMotif"
+              class="form-control"
+              rows="4"
+              placeholder="Ex: Information incorrecte, tontine annulée, etc."
+              required
+            ></textarea>
+          </div>
+        </template>
+        <template #modal-footer>
+          <div>
+            <button type="button" class="btn btn-outline-secondary" @click="closeDeleteRequestDialog()">Annuler</button>
+            <button type="button" class="btn btn-warning ml-2" @click="sendDeleteRequest()">Envoyer la demande</button>
+          </div>
+        </template>
+      </b-modal>
     </div>
   </div>
 </template>
 
 <script lang="ts">
-import { defineComponent, inject, ref, onMounted, watch } from 'vue';
+import { computed, defineComponent, inject, ref, onMounted, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import TontineService from './tontine.service';
 import { type ITontine } from '@/shared/model/tontine.model';
 import { useAlertService } from '@/shared/alert/alert.service';
 import SidebarAgent from '@/Sidebar/sidebar-agent.vue';
+import { useStore } from '@/store';
 
 export default defineComponent({
   components: {
@@ -180,6 +227,17 @@ export default defineComponent({
     const { t: t$ } = useI18n();
     const tontineService = inject('tontineService', () => new TontineService());
     const alertService = inject('alertService', () => useAlertService(), true);
+    const store = useStore();
+
+    // Vérifier si l'utilisateur est un gérant (seuls les gérants peuvent supprimer)
+    const isGerant = computed(() => {
+      return store.account?.authorities?.includes('ROLE_GERANT') || false;
+    });
+
+    // Vérifier si l'utilisateur est un agent (peut demander la suppression)
+    const isAgent = computed(() => {
+      return store.account?.authorities?.includes('ROLE_AGENT') || false;
+    });
 
     const currentSearch = ref('');
     const itemsPerPage = ref(10);
@@ -193,6 +251,11 @@ export default defineComponent({
     const isFetching = ref(false);
     const removeId = ref(null);
     const removeEntity = ref<any>(null);
+
+    // Pour la demande de suppression
+    const deleteRequestId = ref(null);
+    const deleteRequestModal = ref<any>(null);
+    const deleteRequestMotif = ref('');
 
     const retrieveTontines = async () => {
       isFetching.value = true;
@@ -291,6 +354,34 @@ export default defineComponent({
       return new Date(dateString).toLocaleDateString('fr-FR');
     };
 
+    const prepareDeleteRequest = (instance: ITontine) => {
+      deleteRequestId.value = instance.id;
+      deleteRequestMotif.value = '';
+      deleteRequestModal.value.show();
+    };
+
+    const sendDeleteRequest = async () => {
+      if (!deleteRequestMotif.value || deleteRequestMotif.value.trim() === '') {
+        alertService.showError('Veuillez saisir un motif pour la demande de suppression.');
+        return;
+      }
+
+      try {
+        await tontineService().requestDeletion(deleteRequestId.value, deleteRequestMotif.value);
+        alertService.showSuccess('Demande de suppression envoyée au gérant.');
+        deleteRequestId.value = null;
+        deleteRequestMotif.value = '';
+        await retrieveTontines();
+        closeDeleteRequestDialog();
+      } catch (error) {
+        alertService.showHttpError(error.response);
+      }
+    };
+
+    const closeDeleteRequestDialog = () => {
+      deleteRequestModal.value.hide();
+    };
+
     watch([propOrder, reverse], async () => {
       if (page.value === 1) {
         await retrieveTontines();
@@ -324,6 +415,15 @@ export default defineComponent({
       changeOrder,
       formatCurrency,
       formatDate,
+      isGerant,
+      isAgent,
+      deleteRequestId,
+      deleteRequestModal,
+      deleteRequestMotif,
+      prepareDeleteRequest,
+      sendDeleteRequest,
+      closeDeleteRequestDialog,
+      search,
       t$,
     };
   },

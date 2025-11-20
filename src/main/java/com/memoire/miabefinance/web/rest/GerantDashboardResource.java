@@ -1,7 +1,6 @@
 package com.memoire.miabefinance.web.rest;
 
 import com.memoire.miabefinance.service.GerantDashboardService;
-import com.memoire.miabefinance.service.dto.DemandeSuppressionDTO;
 import com.memoire.miabefinance.service.dto.TontineDTO;
 import java.util.List;
 import org.slf4j.Logger;
@@ -41,17 +40,14 @@ public class GerantDashboardResource {
         return ResponseEntity.ok().body(tontines);
     }
 
-    /**
-     * {@code GET  /gerant/demandes-suppression/all} : Get all demandes de suppression (all statuses).
-     *
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of all demandes de suppression in body.
+    /*
+     * NOTE: L'endpoint getAllDemandesSuppression a été supprimé.
+     * Utiliser les nouveaux endpoints:
+     * - GET /api/tontines/demandes-suppression-en-attente
+     * - GET /api/tontines/historique-suppression
+     * - GET /api/demande-adhesions/demandes-suppression-en-attente
+     * - GET /api/demande-adhesions/historique-suppression
      */
-    @GetMapping("/demandes-suppression/all")
-    public ResponseEntity<List<DemandeSuppressionDTO>> getAllDemandesSuppression() {
-        LOG.debug("REST request to get all demandes de suppression");
-        List<DemandeSuppressionDTO> demandes = gerantDashboardService.getAllDemandesSuppression();
-        return ResponseEntity.ok().body(demandes);
-    }
 
     /**
      * {@code GET  /gerant/tontines/with-pending-deletion} : Get IDs of tontines with pending deletion requests.

@@ -1,4 +1,4 @@
-import { type Ref, defineComponent, inject, onMounted, ref, watch } from 'vue';
+import { type Ref, computed, defineComponent, inject, onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
 import DemandeAdhesionService from './demande-adhesion.service';
@@ -6,14 +6,30 @@ import { useDateFormat } from '@/shared/composables';
 import { type IDemandeAdhesion } from '@/shared/model/demande-adhesion.model';
 import useDataUtils from '@/shared/data/data-utils.service';
 import { useAlertService } from '@/shared/alert/alert.service';
+import SidebarAgent from '@/Sidebar/sidebar-agent.vue';
+import { useStore } from '@/store';
 
 export default defineComponent({
   name: 'DemandeAdhesion',
+  components: {
+    SidebarAgent,
+  },
   setup() {
     const dateFormat = useDateFormat();
     const dataUtils = useDataUtils();
     const demandeAdhesionService = inject('demandeAdhesionService', () => new DemandeAdhesionService());
     const alertService = inject('alertService', () => useAlertService(), true);
+    const store = useStore();
+
+    // Vérifier si l'utilisateur est un gérant (seuls les gérants peuvent supprimer)
+    const isGerant = computed(() => {
+      return store.account?.authorities?.includes('ROLE_GERANT') || false;
+    });
+
+    // Vérifier si l'utilisateur est un agent (peut demander la suppression)
+    const isAgent = computed(() => {
+      return store.account?.authorities?.includes('ROLE_AGENT') || false;
+    });
 
     const itemsPerPage = ref(20);
     const queryCount: Ref<number> = ref(null);
@@ -27,6 +43,11 @@ export default defineComponent({
     const removeId: Ref<number> = ref(null);
     const removeEntity = ref<any>(null);
     const selectedStatut = ref('');
+
+    // Pour la demande de suppression
+    const deleteRequestId: Ref<number> = ref(null);
+    const deleteRequestModal = ref<any>(null);
+    const deleteRequestMotif = ref('');
 
     const loadAll = async () => {
       isFetching.value = true;
@@ -136,6 +157,34 @@ export default defineComponent({
       loadAll();
     };
 
+    const prepareDeleteRequest = (instance: IDemandeAdhesion) => {
+      deleteRequestId.value = instance.id;
+      deleteRequestMotif.value = '';
+      deleteRequestModal.value.show();
+    };
+
+    const sendDeleteRequest = async () => {
+      if (!deleteRequestMotif.value || deleteRequestMotif.value.trim() === '') {
+        alertService.showError('Veuillez saisir un motif pour la demande de suppression.');
+        return;
+      }
+
+      try {
+        await demandeAdhesionService().requestDeletion(deleteRequestId.value, deleteRequestMotif.value);
+        alertService.showSuccess('Demande de suppression envoyée au gérant.');
+        deleteRequestId.value = null;
+        deleteRequestMotif.value = '';
+        await loadAll();
+        closeDeleteRequestDialog();
+      } catch (error) {
+        alertService.showHttpError(error.response);
+      }
+    };
+
+    const closeDeleteRequestDialog = () => {
+      deleteRequestModal.value.hide();
+    };
+
     return {
       demandes,
       handleSyncList,
@@ -158,6 +207,14 @@ export default defineComponent({
       getStatutVariant,
       selectedStatut,
       filterByStatut,
+      isGerant,
+      isAgent,
+      deleteRequestId,
+      deleteRequestModal,
+      deleteRequestMotif,
+      prepareDeleteRequest,
+      sendDeleteRequest,
+      closeDeleteRequestDialog,
       ...dateFormat,
       ...dataUtils,
     };

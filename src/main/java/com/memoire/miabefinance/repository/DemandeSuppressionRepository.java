@@ -29,18 +29,18 @@ public interface DemandeSuppressionRepository
     }
 
     @Query(
-        value = "select demandeSuppression from DemandeSuppression demandeSuppression left join fetch demandeSuppression.tontine left join fetch demandeSuppression.agentDemandeur left join fetch demandeSuppression.gerantTraitant",
+        value = "select demandeSuppression from DemandeSuppression demandeSuppression left join fetch demandeSuppression.agentDemandeur left join fetch demandeSuppression.gerant",
         countQuery = "select count(demandeSuppression) from DemandeSuppression demandeSuppression"
     )
     Page<DemandeSuppression> findAllWithToOneRelationships(Pageable pageable);
 
     @Query(
-        "select demandeSuppression from DemandeSuppression demandeSuppression left join fetch demandeSuppression.tontine left join fetch demandeSuppression.agentDemandeur left join fetch demandeSuppression.gerantTraitant"
+        "select demandeSuppression from DemandeSuppression demandeSuppression left join fetch demandeSuppression.agentDemandeur left join fetch demandeSuppression.gerant"
     )
     List<DemandeSuppression> findAllWithToOneRelationships();
 
     @Query(
-        "select demandeSuppression from DemandeSuppression demandeSuppression left join fetch demandeSuppression.tontine left join fetch demandeSuppression.agentDemandeur left join fetch demandeSuppression.gerantTraitant where demandeSuppression.id =:id"
+        "select demandeSuppression from DemandeSuppression demandeSuppression left join fetch demandeSuppression.agentDemandeur left join fetch demandeSuppression.gerant where demandeSuppression.id =:id"
     )
     Optional<DemandeSuppression> findOneWithToOneRelationships(@Param("id") Long id);
 
@@ -48,7 +48,7 @@ public interface DemandeSuppressionRepository
 
     List<DemandeSuppression> findByAgentDemandeurId(Long agentId);
 
-    List<DemandeSuppression> findByGerantTraitantId(Long gerantId);
+    List<DemandeSuppression> findByGerantId(Long gerantId);
 
-    List<DemandeSuppression> findByTontineId(Long tontineId);
+    List<DemandeSuppression> findByEntiteId(Long entiteId);
 }

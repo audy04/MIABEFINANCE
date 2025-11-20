@@ -40,6 +40,15 @@ public interface PretRepository extends JpaRepository<Pret, Long>, JpaSpecificat
 
     List<Pret> findByAgentIdAndStatut(Long agentId, com.memoire.miabefinance.domain.enumeration.StatutPret statut);
 
+    @Query(
+        "select p from Pret p " +
+        "left join fetch p.client " +
+        "left join fetch p.agent " +
+        "where p.client.id = :clientId " +
+        "order by p.datedemande desc"
+    )
+    List<Pret> findByClientId(@Param("clientId") Long clientId);
+
     long countByAgentIdAndDateApprovalBetween(Long agentId, java.time.LocalDate dateDebut, java.time.LocalDate dateFin);
 
     long countByStatut(com.memoire.miabefinance.domain.enumeration.StatutPret statut);

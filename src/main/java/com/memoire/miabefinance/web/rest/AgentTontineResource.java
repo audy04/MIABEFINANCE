@@ -2,12 +2,7 @@ package com.memoire.miabefinance.web.rest;
 
 import com.memoire.miabefinance.service.AgentTontineService;
 import com.memoire.miabefinance.service.dto.DemandeAdhesionDTO;
-import com.memoire.miabefinance.service.dto.DemandeSuppressionDTO;
 import com.memoire.miabefinance.web.rest.errors.BadRequestAlertException;
-import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotNull;
-import java.net.URI;
-import java.net.URISyntaxException;
 import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -70,49 +65,30 @@ public class AgentTontineResource {
      *
      * @param demandeId the ID of the demande
      * @param agentId the ID of the agent
+     * @param justificatif the reason for rejection
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated demande d'adhésion.
      */
     @PutMapping("/demandes-adhesion/{demandeId}/rejeter")
-    public ResponseEntity<DemandeAdhesionDTO> rejeterDemandeAdhesion(@PathVariable Long demandeId, @RequestParam Long agentId) {
-        LOG.debug("REST request to reject DemandeAdhesion : {} by Agent : {}", demandeId, agentId);
-        DemandeAdhesionDTO result = agentTontineService.rejeterDemandeAdhesion(demandeId, agentId);
+    public ResponseEntity<DemandeAdhesionDTO> rejeterDemandeAdhesion(
+        @PathVariable Long demandeId,
+        @RequestParam Long agentId,
+        @RequestParam String justificatif
+    ) {
+        LOG.debug("REST request to reject DemandeAdhesion : {} by Agent : {} with justificatif: {}", demandeId, agentId, justificatif);
+        DemandeAdhesionDTO result = agentTontineService.rejeterDemandeAdhesion(demandeId, agentId, justificatif);
         return ResponseEntity.ok()
             .headers(HeaderUtil.createEntityUpdateAlert(applicationName, true, "demandeAdhesion", demandeId.toString()))
             .body(result);
     }
-
-    /**
-     * {@code POST  /agent/tontines/:tontineId/demander-suppression} : Request deletion of a tontine.
+    /*
+     * NOTE: Les endpoints de gestion des demandes de suppression ont été déplacés vers
+     * TontineResource et DemandeAdhesionResource. On utilise maintenant l'approche simplifiée
+     * avec les champs de suppression directement dans les entités Tontine et DemandeAdhesion.
      *
-     * @param tontineId the ID of the tontine
-     * @param agentId the ID of the agent
-     * @param motif the reason for deletion
-     * @return the {@link ResponseEntity} with status {@code 201 (Created)} and with body the new demande de suppression.
-     * @throws URISyntaxException if the Location URI syntax is incorrect.
+     * Voir:
+     * - POST /api/tontines/{id}/demander-suppression
+     * - POST /api/demande-adhesions/{id}/demander-suppression
+     * - GET /api/tontines/demandes-suppression-en-attente
+     * - GET /api/demande-adhesions/demandes-suppression-en-attente
      */
-    @PostMapping("/tontines/{tontineId}/demander-suppression")
-    public ResponseEntity<DemandeSuppressionDTO> demanderSuppressionTontine(
-        @PathVariable Long tontineId,
-        @RequestParam Long agentId,
-        @RequestParam String motif
-    ) throws URISyntaxException {
-        LOG.debug("REST request to delete Tontine : {} by Agent : {}", tontineId, agentId);
-        DemandeSuppressionDTO result = agentTontineService.demanderSuppressionTontine(tontineId, agentId, motif);
-        return ResponseEntity.created(new URI("/api/agent/demandes-suppression/" + result.getId()))
-            .headers(HeaderUtil.createEntityCreationAlert(applicationName, true, "demandeSuppression", result.getId().toString()))
-            .body(result);
-    }
-
-    /**
-     * {@code GET  /agent/demandes-suppression/:agentId} : Get all demandes de suppression for an agent.
-     *
-     * @param agentId the ID of the agent
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of demandes de suppression in body.
-     */
-    @GetMapping("/demandes-suppression/{agentId}")
-    public ResponseEntity<List<DemandeSuppressionDTO>> getDemandesSuppression(@PathVariable Long agentId) {
-        LOG.debug("REST request to get demandes de suppression for Agent : {}", agentId);
-        List<DemandeSuppressionDTO> demandes = agentTontineService.getDemandesSuppression(agentId);
-        return ResponseEntity.ok().body(demandes);
-    }
 }

@@ -21,11 +21,13 @@ public interface PretMapper extends EntityMapper<PretDTO, Pret> {
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "id", source = "id")
     @Mapping(target = "nom", source = "nom")
+    @Mapping(target = "prenoms", source = "prenoms")
     ClientDTO toDtoClientNom(Client client);
 
     @Named("agentNom")
     @BeanMapping(ignoreByDefault = true)
     @Mapping(target = "id", source = "id")
     @Mapping(target = "nom", source = "nom")
+    @Mapping(target = "prenoms", source = "prenoms")
     AgentDTO toDtoAgentNom(Agent agent);
 }

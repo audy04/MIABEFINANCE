@@ -2,18 +2,23 @@ package com.memoire.miabefinance.service;
 
 import com.memoire.miabefinance.domain.Client;
 import com.memoire.miabefinance.domain.DemandeAdhesion;
+import com.memoire.miabefinance.domain.Pret;
 import com.memoire.miabefinance.domain.Tontine;
 import com.memoire.miabefinance.domain.enumeration.StatutDemande;
+import com.memoire.miabefinance.domain.enumeration.StatutPret;
 import com.memoire.miabefinance.domain.enumeration.StatutTontine;
 import com.memoire.miabefinance.repository.ClientRepository;
 import com.memoire.miabefinance.repository.DemandeAdhesionRepository;
+import com.memoire.miabefinance.repository.PretRepository;
 import com.memoire.miabefinance.repository.TontineRepository;
 import com.memoire.miabefinance.security.SecurityUtils;
 import com.memoire.miabefinance.service.dto.ClientDashboardDTO;
 import com.memoire.miabefinance.service.dto.DemandeAdhesionDTO;
+import com.memoire.miabefinance.service.dto.PretDTO;
 import com.memoire.miabefinance.service.dto.TontineDTO;
 import com.memoire.miabefinance.service.dto.TontineDisponibleDTO;
 import com.memoire.miabefinance.service.mapper.DemandeAdhesionMapper;
+import com.memoire.miabefinance.service.mapper.PretMapper;
 import com.memoire.miabefinance.service.mapper.TontineMapper;
 import java.time.LocalDate;
 import java.util.List;
@@ -39,22 +44,30 @@ public class ClientDashboardService {
 
     private final DemandeAdhesionRepository demandeAdhesionRepository;
 
+    private final PretRepository pretRepository;
+
     private final TontineMapper tontineMapper;
 
     private final DemandeAdhesionMapper demandeAdhesionMapper;
+
+    private final PretMapper pretMapper;
 
     public ClientDashboardService(
         ClientRepository clientRepository,
         TontineRepository tontineRepository,
         DemandeAdhesionRepository demandeAdhesionRepository,
+        PretRepository pretRepository,
         TontineMapper tontineMapper,
-        DemandeAdhesionMapper demandeAdhesionMapper
+        DemandeAdhesionMapper demandeAdhesionMapper,
+        PretMapper pretMapper
     ) {
         this.clientRepository = clientRepository;
         this.tontineRepository = tontineRepository;
         this.demandeAdhesionRepository = demandeAdhesionRepository;
+        this.pretRepository = pretRepository;
         this.tontineMapper = tontineMapper;
         this.demandeAdhesionMapper = demandeAdhesionMapper;
+        this.pretMapper = pretMapper;
     }
 
     /**
@@ -100,19 +113,28 @@ public class ClientDashboardService {
         // RÃ©cupÃ©rer les tontines disponibles (non complÃ¨tes et actives/en attente)
         List<Tontine> tontinesDisponibles = tontineRepository.findTontinesDisponibles();
 
+        // Récupérer toutes les demandes du client (tous statuts)
+        List<DemandeAdhesion> toutesDemandesClient = demandeAdhesionRepository.findByClientId(client.getId());
+
         // Compter les demandes en attente du client
-        List<DemandeAdhesion> demandesEnAttente = demandeAdhesionRepository.findByClientIdAndStatut(
-            client.getId(),
-            StatutDemande.EN_ATTENTE
-        );
-        dashboard.setNombreDemandesEnAttente(demandesEnAttente.size());
+        long nombreDemandesEnAttente = toutesDemandesClient.stream().filter(d -> d.getStatut() == StatutDemande.EN_ATTENTE).count();
+        dashboard.setNombreDemandesEnAttente((int) nombreDemandesEnAttente);
 
         // RÃ©cupÃ©rer les IDs des tontines pour lesquelles le client a une demande en attente
-        List<Long> tontinesAvecDemandeEnAttente = demandesEnAttente.stream().map(d -> d.getTontine().getId()).collect(Collectors.toList());
+        List<Long> tontinesAvecDemandeEnAttente = toutesDemandesClient
+            .stream()
+            .filter(d -> d.getStatut() == StatutDemande.EN_ATTENTE)
+            .map(d -> d.getTontine().getId())
+            .collect(Collectors.toList());
 
+        // RÃ©cupÃ©rer les IDs des tontines pour lesquelles le client a déjà une demande (tous statuts)
+        List<Long> tontinesAvecDemande = toutesDemandesClient.stream().map(d -> d.getTontine().getId()).collect(Collectors.toList());
+
+        // Filtrer les tontines disponibles pour exclure celles qui ont déjà une demande
         dashboard.setTontinesDisponibles(
             tontinesDisponibles
                 .stream()
+                .filter(tontine -> !tontinesAvecDemande.contains(tontine.getId()))
                 .map(tontine -> convertToTontineDisponibleDTO(tontine, tontinesAvecDemandeEnAttente))
                 .collect(Collectors.toList())
         );
@@ -121,6 +143,23 @@ public class ClientDashboardService {
         List<TontineDTO> mesTontines = client.getTontines().stream().map(tontineMapper::toDto).collect(Collectors.toList());
         dashboard.setMesTontines(mesTontines);
         dashboard.setNombreTontinesInscrit(mesTontines.size());
+
+        // Récupérer toutes les demandes d'adhésion du client (tous statuts confondus)
+        List<DemandeAdhesion> toutesLesDemandesAdhesion = demandeAdhesionRepository.findByClientId(client.getId());
+        List<DemandeAdhesionDTO> demandesAdhesionDTOs = toutesLesDemandesAdhesion
+            .stream()
+            .map(demandeAdhesionMapper::toDto)
+            .collect(Collectors.toList());
+        dashboard.setMesDemandesAdhesion(demandesAdhesionDTOs);
+
+        // Récupérer tous les prêts du client
+        List<Pret> tousPrets = pretRepository.findByClientId(client.getId());
+        List<PretDTO> pretDTOs = tousPrets.stream().map(pretMapper::toDto).collect(Collectors.toList());
+        dashboard.setMesPrets(pretDTOs);
+
+        // Compter les prêts en attente
+        long nombrePretsEnAttente = tousPrets.stream().filter(p -> p.getStatut() == StatutPret.EN_ATTENTE).count();
+        dashboard.setNombrePretsEnAttente((int) nombrePretsEnAttente);
 
         return dashboard;
     }

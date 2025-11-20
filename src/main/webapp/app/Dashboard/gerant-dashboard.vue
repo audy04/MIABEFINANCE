@@ -244,12 +244,11 @@ export default {
     async loadDashboardData() {
       try {
         // Load all data in parallel
-        const [tontinesRes, agentsRes, clientsRes, agencesRes, demandesSupRes, demandesModRes, demandesDesRes] = await Promise.all([
+        const [tontinesRes, agentsRes, clientsRes, agencesRes, demandesModRes, demandesDesRes] = await Promise.all([
           axios.get('/api/gerant/tontines'),
           axios.get('/api/gerant/agents'),
           axios.get('/api/gerant/clients'),
           axios.get('/api/gerant/agences'),
-          axios.get('/api/gerant/demandes-suppression'),
           axios.get('/api/gerant/demandes-modification'),
           axios.get('/api/gerant/demandes-desactivation'),
         ]);
@@ -258,7 +257,9 @@ export default {
         this.agents = agentsRes.data || [];
         this.clients = clientsRes.data || [];
         this.agences = agencesRes.data || [];
-        this.demandesSuppression = demandesSupRes.data || [];
+        // NOTE: Les demandes de suppression sont maintenant gérées dans une page dédiée
+        // Accessible via le menu : /demandes-suppression
+        this.demandesSuppression = [];
         this.demandesModification = demandesModRes.data || [];
         this.demandesDesactivation = demandesDesRes.data || [];
       } catch (error) {
@@ -272,71 +273,26 @@ export default {
         this.loading = false;
       }
     },
+    // NOTE: Les méthodes suivantes ne sont plus utilisées car la gestion des demandes
+    // de suppression se fait maintenant dans la page dédiée /demandes-suppression
+    /*
     async approuverSuppression(demande) {
-      const confirmed = await this.$bvModal.msgBoxConfirm(
-        `Êtes-vous sûr de vouloir approuver la suppression de la tontine "${demande.tontine?.nom}" ?`,
-        {
-          title: 'Confirmation',
-          okTitle: 'Approuver',
-          cancelTitle: 'Annuler',
-          okVariant: 'success',
-        },
-      );
-
-      if (confirmed) {
-        try {
-          await axios.put(`/api/gerant/demandes-suppression/${demande.id}/approuver`, null, {
-            params: { gerantId: this.gerantId },
-          });
-
-          this.$bvToast.toast('Demande de suppression approuvée', {
-            title: 'Succès',
-            variant: 'success',
-            solid: true,
-          });
-
-          await this.loadDashboardData();
-        } catch (error) {
-          console.error('Erreur approbation suppression:', error);
-          this.$bvToast.toast("Erreur lors de l'approbation", {
-            title: 'Erreur',
-            variant: 'danger',
-            solid: true,
-          });
-        }
-      }
+      // Cette fonctionnalité est maintenant disponible dans /demandes-suppression
+      this.$bvToast.toast('Veuillez utiliser la page "Demandes de suppression" dans le menu', {
+        title: 'Information',
+        variant: 'info',
+        solid: true,
+      });
     },
     async rejeterSuppression(demande) {
-      const confirmed = await this.$bvModal.msgBoxConfirm(`Êtes-vous sûr de vouloir rejeter la demande de suppression ?`, {
-        title: 'Confirmation',
-        okTitle: 'Rejeter',
-        cancelTitle: 'Annuler',
-        okVariant: 'danger',
+      // Cette fonctionnalité est maintenant disponible dans /demandes-suppression
+      this.$bvToast.toast('Veuillez utiliser la page "Demandes de suppression" dans le menu', {
+        title: 'Information',
+        variant: 'info',
+        solid: true,
       });
-
-      if (confirmed) {
-        try {
-          await axios.put(`/api/gerant/demandes-suppression/${demande.id}/rejeter`, null, {
-            params: { gerantId: this.gerantId },
-          });
-
-          this.$bvToast.toast('Demande de suppression rejetée', {
-            title: 'Succès',
-            variant: 'success',
-            solid: true,
-          });
-
-          await this.loadDashboardData();
-        } catch (error) {
-          console.error('Erreur rejet suppression:', error);
-          this.$bvToast.toast('Erreur lors du rejet', {
-            title: 'Erreur',
-            variant: 'danger',
-            solid: true,
-          });
-        }
-      }
     },
+    */
     async traiterModification(demande, approuve) {
       try {
         await axios.put(`/api/gerant/demandes-modification/${demande.id}/traiter`, null, {

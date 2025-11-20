@@ -130,12 +130,25 @@ const app = createApp({
         const url = error.response?.config?.url;
         const status = error.status || error.response.status;
         if (status === 401) {
-          // Store logged out state.
-          store.logout();
+          // Ne déconnecter que si c'est une vraie erreur d'authentification
+          // et pas une simple erreur de validation ou autre
           if (!url.endsWith('api/account') && !url.endsWith('api/authenticate')) {
-            // Ask for a new authentication
+            // Vérifier si on a un token valide
+            const token = localStorage.getItem('jhi-authenticationToken') || sessionStorage.getItem('jhi-authenticationToken');
+            if (!token) {
+              // Pas de token, déconnecter et demander authentification
+              store.logout();
+              showLogin();
+              return Promise.reject(error);
+            }
+            // Si on a un token, c'est peut-être une erreur temporaire
+            // Ne pas déconnecter l'utilisateur
+            console.warn('Erreur 401 mais token présent:', url);
+          } else if (url.endsWith('api/account')) {
+            // Erreur sur /api/account - token probablement invalide
+            store.logout();
             showLogin();
-            return;
+            return Promise.reject(error);
           }
         }
         return Promise.reject(error);

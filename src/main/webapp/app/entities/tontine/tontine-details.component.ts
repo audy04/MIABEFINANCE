@@ -1,23 +1,33 @@
-import { type Ref, defineComponent, inject, ref } from 'vue';
+import { type Ref, defineComponent, inject, ref, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 
 import TontineService from './tontine.service';
 import { type ITontine } from '@/shared/model/tontine.model';
 import { useAlertService } from '@/shared/alert/alert.service';
+import SidebarAgent from '@/Sidebar/sidebar-agent.vue';
+import { useStore } from '@/store';
 
 export default defineComponent({
   compatConfig: { MODE: 3 },
   name: 'TontineDetails',
+  components: {
+    SidebarAgent,
+  },
   setup() {
     const tontineService = inject('tontineService', () => new TontineService());
     const alertService = inject('alertService', () => useAlertService(), true);
+    const store = useStore();
 
     const route = useRoute();
     const router = useRouter();
 
     const previousState = () => router.go(-1);
     const tontine: Ref<ITontine> = ref({});
+
+    const isClient = computed(() => {
+      return store.account?.authorities?.includes('ROLE_CLIENT') || false;
+    });
 
     const retrieveTontine = async tontineId => {
       try {
@@ -28,6 +38,11 @@ export default defineComponent({
       }
     };
 
+    const effectuerDepot = () => {
+      // TODO: Implémenter la logique de dépôt
+      router.push({ name: 'TransactionNew', params: { tontineId: tontine.value.id } });
+    };
+
     if (route.params?.tontineId) {
       retrieveTontine(route.params.tontineId);
     }
@@ -35,8 +50,9 @@ export default defineComponent({
     return {
       alertService,
       tontine,
-
+      isClient,
       previousState,
+      effectuerDepot,
       t$: useI18n().t,
     };
   },

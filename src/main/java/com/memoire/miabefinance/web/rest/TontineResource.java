@@ -1,16 +1,19 @@
 package com.memoire.miabefinance.web.rest;
 
+import com.memoire.miabefinance.repository.AgentRepository;
 import com.memoire.miabefinance.repository.TontineRepository;
 import com.memoire.miabefinance.service.TontineQueryService;
 import com.memoire.miabefinance.service.TontineService;
 import com.memoire.miabefinance.service.criteria.TontineCriteria;
 import com.memoire.miabefinance.service.dto.TontineDTO;
+import com.memoire.miabefinance.service.mapper.TontineMapper;
 import com.memoire.miabefinance.web.rest.errors.BadRequestAlertException;
 import com.memoire.miabefinance.web.rest.errors.ElasticsearchExceptionMapper;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -21,6 +24,9 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
@@ -47,10 +53,22 @@ public class TontineResource {
 
     private final TontineQueryService tontineQueryService;
 
-    public TontineResource(TontineService tontineService, TontineRepository tontineRepository, TontineQueryService tontineQueryService) {
+    private final AgentRepository agentRepository;
+
+    private final TontineMapper tontineMapper;
+
+    public TontineResource(
+        TontineService tontineService,
+        TontineRepository tontineRepository,
+        TontineQueryService tontineQueryService,
+        AgentRepository agentRepository,
+        TontineMapper tontineMapper
+    ) {
         this.tontineService = tontineService;
         this.tontineRepository = tontineRepository;
         this.tontineQueryService = tontineQueryService;
+        this.agentRepository = agentRepository;
+        this.tontineMapper = tontineMapper;
     }
 
     /**
@@ -192,6 +210,7 @@ public class TontineResource {
      * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
      */
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAuthority('ROLE_GERANT')")
     public ResponseEntity<Void> deleteTontine(@PathVariable("id") Long id) {
         LOG.debug("REST request to delete Tontine : {}", id);
         tontineService.delete(id);
@@ -221,5 +240,129 @@ public class TontineResource {
         } catch (RuntimeException e) {
             throw ElasticsearchExceptionMapper.mapException(e);
         }
+    }
+
+    /**
+     * {@code POST  /tontines/:id/demander-suppression} : Demande la suppression d'une tontine.
+     *
+     * @param id the id of the tontineDTO to request deletion.
+     * @param motif the reason for deletion request.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated tontineDTO.
+     */
+    @PostMapping("/{id}/demander-suppression")
+    @PreAuthorize("hasAuthority('ROLE_AGENT')")
+    public ResponseEntity<TontineDTO> demanderSuppression(@PathVariable("id") Long id, @RequestParam("motif") String motif) {
+        LOG.debug("REST request to request deletion of Tontine : {}", id);
+
+        Optional<TontineDTO> tontineDTO = tontineService.findOne(id);
+        if (tontineDTO.isEmpty()) {
+            throw new BadRequestAlertException("Entity not found", ENTITY_NAME, "idnotfound");
+        }
+
+        TontineDTO tontine = tontineDTO.get();
+        tontine.setDemandeSuppressionEnvoyee(true);
+        tontine.setDateDemandeSuppression(LocalDate.now());
+        tontine.setMotifDemandeSuppression(motif);
+
+        // Récupérer l'agent connecté
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String username = authentication.getName();
+        agentRepository
+            .findOneByUserLogin(username)
+            .ifPresent(agent -> {
+                com.memoire.miabefinance.service.dto.AgentDTO agentDTO = new com.memoire.miabefinance.service.dto.AgentDTO();
+                agentDTO.setId(agent.getId());
+                tontine.setAgentDemandeurSuppression(agentDTO);
+            });
+
+        tontine = tontineService.update(tontine);
+        return ResponseEntity.ok()
+            .headers(HeaderUtil.createAlert(applicationName, "Demande de suppression envoyée", id.toString()))
+            .body(tontine);
+    }
+
+    /**
+     * {@code GET  /tontines/demandes-suppression-en-attente} : Récupère toutes les demandes de suppression en attente.
+     *
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of tontines with pending deletion requests.
+     */
+    @GetMapping("/demandes-suppression-en-attente")
+    @PreAuthorize("hasAuthority('ROLE_GERANT')")
+    public ResponseEntity<List<TontineDTO>> getDemandesSuppressionEnAttente() {
+        LOG.debug("REST request to get all Tontines with pending deletion requests");
+        List<TontineDTO> tontines = tontineRepository
+            .findByDemandeSuppressionEnvoyeeAndSuppressionApprouveeIsNull(true)
+            .stream()
+            .map(tontineMapper::toDto)
+            .toList();
+        return ResponseEntity.ok().body(tontines);
+    }
+
+    /**
+     * {@code POST  /tontines/:id/approuver-suppression} : Approuve la suppression d'une tontine.
+     *
+     * @param id the id of the tontineDTO to approve deletion.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated tontineDTO.
+     */
+    @PostMapping("/{id}/approuver-suppression")
+    @PreAuthorize("hasAuthority('ROLE_GERANT')")
+    public ResponseEntity<Void> approuverSuppression(@PathVariable("id") Long id) {
+        LOG.debug("REST request to approve deletion of Tontine : {}", id);
+
+        Optional<TontineDTO> tontineDTO = tontineService.findOne(id);
+        if (tontineDTO.isEmpty()) {
+            throw new BadRequestAlertException("Entity not found", ENTITY_NAME, "idnotfound");
+        }
+
+        TontineDTO tontine = tontineDTO.get();
+        tontine.setSuppressionApprouvee(true);
+        tontine.setDateTraitementSuppression(LocalDate.now());
+        tontineService.update(tontine);
+
+        // Supprimer l'entité après approbation
+        tontineService.delete(id);
+
+        return ResponseEntity.noContent()
+            .headers(HeaderUtil.createAlert(applicationName, "Suppression approuvée et effectuée", id.toString()))
+            .build();
+    }
+
+    /**
+     * {@code POST  /tontines/:id/refuser-suppression} : Refuse la suppression d'une tontine.
+     *
+     * @param id the id of the tontineDTO to refuse deletion.
+     * @param motifRefus the reason for refusal.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated tontineDTO.
+     */
+    @PostMapping("/{id}/refuser-suppression")
+    @PreAuthorize("hasAuthority('ROLE_GERANT')")
+    public ResponseEntity<TontineDTO> refuserSuppression(@PathVariable("id") Long id, @RequestParam("motifRefus") String motifRefus) {
+        LOG.debug("REST request to refuse deletion of Tontine : {}", id);
+
+        Optional<TontineDTO> tontineDTO = tontineService.findOne(id);
+        if (tontineDTO.isEmpty()) {
+            throw new BadRequestAlertException("Entity not found", ENTITY_NAME, "idnotfound");
+        }
+
+        TontineDTO tontine = tontineDTO.get();
+        tontine.setSuppressionApprouvee(false);
+        tontine.setDateTraitementSuppression(LocalDate.now());
+        tontine.setMotifRefusSuppression(motifRefus);
+
+        tontine = tontineService.update(tontine);
+        return ResponseEntity.ok().headers(HeaderUtil.createAlert(applicationName, "Suppression refusée", id.toString())).body(tontine);
+    }
+
+    /**
+     * {@code GET  /tontines/historique-suppression} : Récupère l'historique de toutes les demandes de suppression.
+     *
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of all deletion requests.
+     */
+    @GetMapping("/historique-suppression")
+    @PreAuthorize("hasAuthority('ROLE_GERANT')")
+    public ResponseEntity<List<TontineDTO>> getHistoriqueSuppression() {
+        LOG.debug("REST request to get all deletion requests history");
+        List<TontineDTO> tontines = tontineRepository.findByDemandeSuppressionEnvoyee(true).stream().map(tontineMapper::toDto).toList();
+        return ResponseEntity.ok().body(tontines);
     }
 }

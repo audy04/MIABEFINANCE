@@ -5,10 +5,16 @@
       <div class="card main-card">
         <div class="card-header bg-primary text-white">
           <div class="d-flex justify-content-between align-items-center">
-            <h2 class="mb-0">
-              <font-awesome-icon icon="users" class="mr-2"></font-awesome-icon>
-              <span v-text="t$('miabefinanceApp.client.home.title')"></span>
-            </h2>
+            <div class="d-flex align-items-center">
+              <button class="btn btn-light btn-sm mr-3" @click="$router.go(-1)">
+                <font-awesome-icon icon="arrow-left" class="mr-1"></font-awesome-icon>
+                Retour
+              </button>
+              <h2 class="mb-0">
+                <font-awesome-icon icon="users" class="mr-2"></font-awesome-icon>
+                <span v-text="t$('miabefinanceApp.client.home.title')"></span>
+              </h2>
+            </div>
             <div>
               <button
                 class="btn btn-light btn-sm mr-2"

@@ -31,6 +31,12 @@ public class ClientDashboardDTO implements Serializable {
 
     private Integer nombreDemandesEnAttente;
 
+    private List<DemandeAdhesionDTO> mesDemandesAdhesion = new ArrayList<>();
+
+    private List<PretDTO> mesPrets = new ArrayList<>();
+
+    private Integer nombrePretsEnAttente;
+
     public Long getClientId() {
         return clientId;
     }
@@ -109,6 +115,30 @@ public class ClientDashboardDTO implements Serializable {
 
     public void setNombreDemandesEnAttente(Integer nombreDemandesEnAttente) {
         this.nombreDemandesEnAttente = nombreDemandesEnAttente;
+    }
+
+    public List<DemandeAdhesionDTO> getMesDemandesAdhesion() {
+        return mesDemandesAdhesion;
+    }
+
+    public void setMesDemandesAdhesion(List<DemandeAdhesionDTO> mesDemandesAdhesion) {
+        this.mesDemandesAdhesion = mesDemandesAdhesion;
+    }
+
+    public List<PretDTO> getMesPrets() {
+        return mesPrets;
+    }
+
+    public void setMesPrets(List<PretDTO> mesPrets) {
+        this.mesPrets = mesPrets;
+    }
+
+    public Integer getNombrePretsEnAttente() {
+        return nombrePretsEnAttente;
+    }
+
+    public void setNombrePretsEnAttente(Integer nombrePretsEnAttente) {
+        this.nombrePretsEnAttente = nombrePretsEnAttente;
     }
 
     @Override

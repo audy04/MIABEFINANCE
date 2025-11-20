@@ -21,11 +21,22 @@ public class DemandeAdhesionDTO implements Serializable {
 
     private StatutDemande statut;
 
+    private String justificatif;
+
     private ClientDTO client;
 
     private TontineDTO tontine;
 
     private AgentDTO agentTraitant;
+
+    // Champs pour la gestion des demandes de suppression
+    private Boolean demandeSuppressionEnvoyee;
+    private LocalDate dateDemandeSuppression;
+    private String motifDemandeSuppression;
+    private Boolean suppressionApprouvee;
+    private LocalDate dateTraitementSuppression;
+    private String motifRefusSuppression;
+    private AgentDTO agentDemandeurSuppression;
 
     public Long getId() {
         return id;
@@ -59,6 +70,14 @@ public class DemandeAdhesionDTO implements Serializable {
         this.statut = statut;
     }
 
+    public String getJustificatif() {
+        return justificatif;
+    }
+
+    public void setJustificatif(String justificatif) {
+        this.justificatif = justificatif;
+    }
+
     public ClientDTO getClient() {
         return client;
     }
@@ -81,6 +100,62 @@ public class DemandeAdhesionDTO implements Serializable {
 
     public void setAgentTraitant(AgentDTO agentTraitant) {
         this.agentTraitant = agentTraitant;
+    }
+
+    public Boolean getDemandeSuppressionEnvoyee() {
+        return demandeSuppressionEnvoyee;
+    }
+
+    public void setDemandeSuppressionEnvoyee(Boolean demandeSuppressionEnvoyee) {
+        this.demandeSuppressionEnvoyee = demandeSuppressionEnvoyee;
+    }
+
+    public LocalDate getDateDemandeSuppression() {
+        return dateDemandeSuppression;
+    }
+
+    public void setDateDemandeSuppression(LocalDate dateDemandeSuppression) {
+        this.dateDemandeSuppression = dateDemandeSuppression;
+    }
+
+    public String getMotifDemandeSuppression() {
+        return motifDemandeSuppression;
+    }
+
+    public void setMotifDemandeSuppression(String motifDemandeSuppression) {
+        this.motifDemandeSuppression = motifDemandeSuppression;
+    }
+
+    public Boolean getSuppressionApprouvee() {
+        return suppressionApprouvee;
+    }
+
+    public void setSuppressionApprouvee(Boolean suppressionApprouvee) {
+        this.suppressionApprouvee = suppressionApprouvee;
+    }
+
+    public LocalDate getDateTraitementSuppression() {
+        return dateTraitementSuppression;
+    }
+
+    public void setDateTraitementSuppression(LocalDate dateTraitementSuppression) {
+        this.dateTraitementSuppression = dateTraitementSuppression;
+    }
+
+    public String getMotifRefusSuppression() {
+        return motifRefusSuppression;
+    }
+
+    public void setMotifRefusSuppression(String motifRefusSuppression) {
+        this.motifRefusSuppression = motifRefusSuppression;
+    }
+
+    public AgentDTO getAgentDemandeurSuppression() {
+        return agentDemandeurSuppression;
+    }
+
+    public void setAgentDemandeurSuppression(AgentDTO agentDemandeurSuppression) {
+        this.agentDemandeurSuppression = agentDemandeurSuppression;
     }
 
     @Override
@@ -112,6 +187,7 @@ public class DemandeAdhesionDTO implements Serializable {
             ", dateDemande='" + getDateDemande() + "'" +
             ", dateTraitement='" + getDateTraitement() + "'" +
             ", statut='" + getStatut() + "'" +
+            ", justificatif='" + getJustificatif() + "'" +
             ", client=" + getClient() +
             ", tontine=" + getTontine() +
             ", agentTraitant=" + getAgentTraitant() +

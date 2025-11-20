@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia';
+import axios from 'axios';
 
 export interface Account {
   login?: string;
@@ -43,14 +44,19 @@ export const useAccountStore = defineStore('account', {
       this.loading = true;
       this.error = null;
       try {
-        const response = await fetch('/api/account');
-        if (!response.ok) throw new Error('Unauthorized');
-
-        const data = await response.json();
-        this.setAuthentication(data);
+        // Utiliser axios au lieu de fetch pour bénéficier de l'intercepteur qui ajoute le token
+        const response = await axios.get('/api/account');
+        if (response.data) {
+          this.setAuthentication(response.data);
+        }
       } catch (err) {
+        // Ne pas déconnecter automatiquement sur erreur - peut être une erreur réseau temporaire
+        console.warn('Erreur lors de la récupération du compte:', err);
         this.error = err.message;
-        this.logout();
+        // Seulement logout si c'est une vraie erreur 401 (token invalide)
+        if (err.response?.status === 401) {
+          this.logout();
+        }
       } finally {
         this.loading = false;
       }

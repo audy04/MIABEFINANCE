@@ -50,4 +50,23 @@ public interface TontineRepository
         "select t from Tontine t left join fetch t.clients where t.statut in (com.memoire.miabefinance.domain.enumeration.StatutTontine.EN_ATTENTE, com.memoire.miabefinance.domain.enumeration.StatutTontine.ACTIVE) and SIZE(t.clients) < t.nombreMaxParticipants"
     )
     List<Tontine> findTontinesDisponibles();
+
+    // Méthodes pour la gestion des demandes de suppression
+    @Query(
+        "select t from Tontine t " +
+        "left join fetch t.agence " +
+        "left join fetch t.clients " +
+        "left join fetch t.agentDemandeurSuppression " +
+        "where t.demandeSuppressionEnvoyee = :demandeEnvoyee and t.suppressionApprouvee is null"
+    )
+    List<Tontine> findByDemandeSuppressionEnvoyeeAndSuppressionApprouveeIsNull(@Param("demandeEnvoyee") Boolean demandeEnvoyee);
+
+    @Query(
+        "select t from Tontine t " +
+        "left join fetch t.agence " +
+        "left join fetch t.clients " +
+        "left join fetch t.agentDemandeurSuppression " +
+        "where t.demandeSuppressionEnvoyee = :demandeEnvoyee"
+    )
+    List<Tontine> findByDemandeSuppressionEnvoyee(@Param("demandeEnvoyee") Boolean demandeEnvoyee);
 }

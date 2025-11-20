@@ -5,6 +5,7 @@
       <li><router-link to="/dashboard-gerant">Accueil</router-link></li>
       <li><router-link to="/agence">Gérer les agences</router-link></li>
       <li><router-link to="/agent">Voir les agents</router-link></li>
+      <li><router-link to="/demandes-suppression">Demandes de suppression</router-link></li>
       <li><router-link to="/rapport">Rapports financiers</router-link></li>
       <!-- Ajoute d'autres liens selon les responsabilités du gérant -->
     </ul>

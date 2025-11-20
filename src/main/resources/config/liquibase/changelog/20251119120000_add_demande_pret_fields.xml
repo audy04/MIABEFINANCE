@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="20251119120000-1" author="jhipster">
+        <addColumn tableName="pret">
+            <!-- Documents d'identité -->
+            <column name="piece_identite" type="varchar(500)">
+                <constraints nullable="true" />
+            </column>
+            <column name="photo_identite" type="varchar(500)">
+                <constraints nullable="true" />
+            </column>
+
+            <!-- Plan de remboursement -->
+            <column name="plan_remboursement" type="text">
+                <constraints nullable="true" />
+            </column>
+
+            <!-- Informations professionnelles -->
+            <column name="profession" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="employeur" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="document_professionnel" type="varchar(500)">
+                <constraints nullable="true" />
+            </column>
+            <column name="revenus_mensuels" type="decimal(21,2)">
+                <constraints nullable="true" />
+            </column>
+            <column name="documents_revenus" type="varchar(500)">
+                <constraints nullable="true" />
+            </column>
+            <column name="autres_revenus" type="text">
+                <constraints nullable="true" />
+            </column>
+
+            <!-- Garanties et garants -->
+            <column name="nom_garant1" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="photo_garant1" type="varchar(500)">
+                <constraints nullable="true" />
+            </column>
+            <column name="nom_garant2" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="photo_garant2" type="varchar(500)">
+                <constraints nullable="true" />
+            </column>
+            <column name="engagement_garants" type="text">
+                <constraints nullable="true" />
+            </column>
+            <column name="collateral" type="text">
+                <constraints nullable="true" />
+            </column>
+        </addColumn>
+    </changeSet>
+
+</databaseChangeLog>

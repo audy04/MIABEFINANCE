@@ -1,16 +1,19 @@
 package com.memoire.miabefinance.web.rest;
 
+import com.memoire.miabefinance.repository.AgentRepository;
 import com.memoire.miabefinance.repository.DemandeAdhesionRepository;
 import com.memoire.miabefinance.service.DemandeAdhesionQueryService;
 import com.memoire.miabefinance.service.DemandeAdhesionService;
 import com.memoire.miabefinance.service.criteria.DemandeAdhesionCriteria;
 import com.memoire.miabefinance.service.dto.DemandeAdhesionDTO;
+import com.memoire.miabefinance.service.mapper.DemandeAdhesionMapper;
 import com.memoire.miabefinance.web.rest.errors.BadRequestAlertException;
 import com.memoire.miabefinance.web.rest.errors.ElasticsearchExceptionMapper;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -21,6 +24,9 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
@@ -47,14 +53,22 @@ public class DemandeAdhesionResource {
 
     private final DemandeAdhesionQueryService demandeAdhesionQueryService;
 
+    private final AgentRepository agentRepository;
+
+    private final DemandeAdhesionMapper demandeAdhesionMapper;
+
     public DemandeAdhesionResource(
         DemandeAdhesionService demandeAdhesionService,
         DemandeAdhesionRepository demandeAdhesionRepository,
-        DemandeAdhesionQueryService demandeAdhesionQueryService
+        DemandeAdhesionQueryService demandeAdhesionQueryService,
+        AgentRepository agentRepository,
+        DemandeAdhesionMapper demandeAdhesionMapper
     ) {
         this.demandeAdhesionService = demandeAdhesionService;
         this.demandeAdhesionRepository = demandeAdhesionRepository;
         this.demandeAdhesionQueryService = demandeAdhesionQueryService;
+        this.agentRepository = agentRepository;
+        this.demandeAdhesionMapper = demandeAdhesionMapper;
     }
 
     /**
@@ -197,6 +211,7 @@ public class DemandeAdhesionResource {
      * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
      */
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAuthority('ROLE_GERANT')")
     public ResponseEntity<Void> deleteDemandeAdhesion(@PathVariable("id") Long id) {
         LOG.debug("REST request to delete DemandeAdhesion : {}", id);
         demandeAdhesionService.delete(id);
@@ -226,5 +241,136 @@ public class DemandeAdhesionResource {
         } catch (RuntimeException e) {
             throw ElasticsearchExceptionMapper.mapException(e);
         }
+    }
+
+    /**
+     * {@code POST  /demande-adhesions/:id/demander-suppression} : Demande la suppression d'une demande d'adhésion.
+     *
+     * @param id the id of the demandeAdhesionDTO to request deletion.
+     * @param motif the reason for deletion request.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated demandeAdhesionDTO.
+     */
+    @PostMapping("/{id}/demander-suppression")
+    @PreAuthorize("hasAuthority('ROLE_AGENT')")
+    public ResponseEntity<DemandeAdhesionDTO> demanderSuppression(@PathVariable("id") Long id, @RequestParam("motif") String motif) {
+        LOG.debug("REST request to request deletion of DemandeAdhesion : {}", id);
+
+        Optional<DemandeAdhesionDTO> demandeAdhesionDTO = demandeAdhesionService.findOne(id);
+        if (demandeAdhesionDTO.isEmpty()) {
+            throw new BadRequestAlertException("Entity not found", ENTITY_NAME, "idnotfound");
+        }
+
+        DemandeAdhesionDTO demande = demandeAdhesionDTO.get();
+        demande.setDemandeSuppressionEnvoyee(true);
+        demande.setDateDemandeSuppression(LocalDate.now());
+        demande.setMotifDemandeSuppression(motif);
+
+        // Récupérer l'agent connecté
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String username = authentication.getName();
+        agentRepository
+            .findOneByUserLogin(username)
+            .ifPresent(agent -> {
+                com.memoire.miabefinance.service.dto.AgentDTO agentDTO = new com.memoire.miabefinance.service.dto.AgentDTO();
+                agentDTO.setId(agent.getId());
+                demande.setAgentDemandeurSuppression(agentDTO);
+            });
+
+        demande = demandeAdhesionService.update(demande);
+        return ResponseEntity.ok()
+            .headers(HeaderUtil.createAlert(applicationName, "Demande de suppression envoyée", id.toString()))
+            .body(demande);
+    }
+
+    /**
+     * {@code GET  /demande-adhesions/demandes-suppression-en-attente} : Récupère toutes les demandes de suppression en attente.
+     *
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of demandeAdhesions with pending deletion requests.
+     */
+    @GetMapping("/demandes-suppression-en-attente")
+    @PreAuthorize("hasAuthority('ROLE_GERANT')")
+    public ResponseEntity<List<DemandeAdhesionDTO>> getDemandesSuppressionEnAttente() {
+        LOG.debug("REST request to get all DemandeAdhesions with pending deletion requests");
+        List<DemandeAdhesionDTO> demandes = demandeAdhesionRepository
+            .findByDemandeSuppressionEnvoyeeAndSuppressionApprouveeIsNull(true)
+            .stream()
+            .map(demandeAdhesionMapper::toDto)
+            .toList();
+        return ResponseEntity.ok().body(demandes);
+    }
+
+    /**
+     * {@code POST  /demande-adhesions/:id/approuver-suppression} : Approuve la suppression d'une demande d'adhésion.
+     *
+     * @param id the id of the demandeAdhesionDTO to approve deletion.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated demandeAdhesionDTO.
+     */
+    @PostMapping("/{id}/approuver-suppression")
+    @PreAuthorize("hasAuthority('ROLE_GERANT')")
+    public ResponseEntity<Void> approuverSuppression(@PathVariable("id") Long id) {
+        LOG.debug("REST request to approve deletion of DemandeAdhesion : {}", id);
+
+        Optional<DemandeAdhesionDTO> demandeAdhesionDTO = demandeAdhesionService.findOne(id);
+        if (demandeAdhesionDTO.isEmpty()) {
+            throw new BadRequestAlertException("Entity not found", ENTITY_NAME, "idnotfound");
+        }
+
+        DemandeAdhesionDTO demande = demandeAdhesionDTO.get();
+        demande.setSuppressionApprouvee(true);
+        demande.setDateTraitementSuppression(LocalDate.now());
+        demandeAdhesionService.update(demande);
+
+        // Supprimer l'entité après approbation
+        demandeAdhesionService.delete(id);
+
+        return ResponseEntity.noContent()
+            .headers(HeaderUtil.createAlert(applicationName, "Suppression approuvée et effectuée", id.toString()))
+            .build();
+    }
+
+    /**
+     * {@code POST  /demande-adhesions/:id/refuser-suppression} : Refuse la suppression d'une demande d'adhésion.
+     *
+     * @param id the id of the demandeAdhesionDTO to refuse deletion.
+     * @param motifRefus the reason for refusal.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated demandeAdhesionDTO.
+     */
+    @PostMapping("/{id}/refuser-suppression")
+    @PreAuthorize("hasAuthority('ROLE_GERANT')")
+    public ResponseEntity<DemandeAdhesionDTO> refuserSuppression(
+        @PathVariable("id") Long id,
+        @RequestParam("motifRefus") String motifRefus
+    ) {
+        LOG.debug("REST request to refuse deletion of DemandeAdhesion : {}", id);
+
+        Optional<DemandeAdhesionDTO> demandeAdhesionDTO = demandeAdhesionService.findOne(id);
+        if (demandeAdhesionDTO.isEmpty()) {
+            throw new BadRequestAlertException("Entity not found", ENTITY_NAME, "idnotfound");
+        }
+
+        DemandeAdhesionDTO demande = demandeAdhesionDTO.get();
+        demande.setSuppressionApprouvee(false);
+        demande.setDateTraitementSuppression(LocalDate.now());
+        demande.setMotifRefusSuppression(motifRefus);
+
+        demande = demandeAdhesionService.update(demande);
+        return ResponseEntity.ok().headers(HeaderUtil.createAlert(applicationName, "Suppression refusée", id.toString())).body(demande);
+    }
+
+    /**
+     * {@code GET  /demande-adhesions/historique-suppression} : Récupère l'historique de toutes les demandes de suppression.
+     *
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of all deletion requests.
+     */
+    @GetMapping("/historique-suppression")
+    @PreAuthorize("hasAuthority('ROLE_GERANT')")
+    public ResponseEntity<List<DemandeAdhesionDTO>> getHistoriqueSuppression() {
+        LOG.debug("REST request to get all deletion requests history");
+        List<DemandeAdhesionDTO> demandes = demandeAdhesionRepository
+            .findByDemandeSuppressionEnvoyee(true)
+            .stream()
+            .map(demandeAdhesionMapper::toDto)
+            .toList();
+        return ResponseEntity.ok().body(demandes);
     }
 }

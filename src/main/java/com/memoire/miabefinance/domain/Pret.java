@@ -78,6 +78,93 @@ public class Pret implements Serializable {
     @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Text)
     private String justification;
 
+    // Documents d'identité (stockés en base64, nécessitent LONGTEXT)
+    @Column(name = "piece_identite", columnDefinition = "LONGTEXT")
+    @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Text)
+    private String pieceIdentite;
+
+    @Column(name = "photo_identite", columnDefinition = "LONGTEXT")
+    @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Text)
+    private String photoIdentite;
+
+    // Plan de remboursement
+    @Column(name = "plan_remboursement", columnDefinition = "TEXT")
+    @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Text)
+    private String planRemboursement;
+
+    // Informations professionnelles
+    @Column(name = "profession")
+    @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Text)
+    private String profession;
+
+    @Column(name = "employeur")
+    @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Text)
+    private String employeur;
+
+    @Column(name = "document_professionnel", columnDefinition = "LONGTEXT")
+    @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Text)
+    private String documentProfessionnel;
+
+    @Column(name = "revenus_mensuels", precision = 21, scale = 2)
+    private BigDecimal revenusMensuels;
+
+    @Column(name = "documents_revenus", columnDefinition = "LONGTEXT")
+    @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Text)
+    private String documentsRevenus;
+
+    @Column(name = "autres_revenus", columnDefinition = "TEXT")
+    @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Text)
+    private String autresRevenus;
+
+    // Garanties et garants
+    @Column(name = "nom_garant1")
+    @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Text)
+    private String nomGarant1;
+
+    @Column(name = "photo_garant1", columnDefinition = "LONGTEXT")
+    @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Text)
+    private String photoGarant1;
+
+    @Column(name = "nom_garant2")
+    @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Text)
+    private String nomGarant2;
+
+    @Column(name = "photo_garant2", columnDefinition = "LONGTEXT")
+    @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Text)
+    private String photoGarant2;
+
+    @Column(name = "cni_garant1", columnDefinition = "LONGTEXT")
+    @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Text)
+    private String cniGarant1;
+
+    @Column(name = "telephone_garant1")
+    @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Text)
+    private String telephoneGarant1;
+
+    @Column(name = "email_garant1")
+    @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Text)
+    private String emailGarant1;
+
+    @Column(name = "cni_garant2", columnDefinition = "LONGTEXT")
+    @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Text)
+    private String cniGarant2;
+
+    @Column(name = "telephone_garant2")
+    @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Text)
+    private String telephoneGarant2;
+
+    @Column(name = "email_garant2")
+    @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Text)
+    private String emailGarant2;
+
+    @Column(name = "engagement_garants", columnDefinition = "TEXT")
+    @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Text)
+    private String engagementGarants;
+
+    @Column(name = "collateral", columnDefinition = "TEXT")
+    @org.springframework.data.elasticsearch.annotations.Field(type = org.springframework.data.elasticsearch.annotations.FieldType.Text)
+    private String collateral;
+
     @ManyToOne(optional = false)
     @NotNull
     @JsonIgnoreProperties(value = { "user", "tontines", "prets", "transactions", "agent" }, allowSetters = true)
@@ -296,6 +383,279 @@ public class Pret implements Serializable {
         this.justification = justification;
     }
 
+    public String getPieceIdentite() {
+        return this.pieceIdentite;
+    }
+
+    public Pret pieceIdentite(String pieceIdentite) {
+        this.setPieceIdentite(pieceIdentite);
+        return this;
+    }
+
+    public void setPieceIdentite(String pieceIdentite) {
+        this.pieceIdentite = pieceIdentite;
+    }
+
+    public String getPhotoIdentite() {
+        return this.photoIdentite;
+    }
+
+    public Pret photoIdentite(String photoIdentite) {
+        this.setPhotoIdentite(photoIdentite);
+        return this;
+    }
+
+    public void setPhotoIdentite(String photoIdentite) {
+        this.photoIdentite = photoIdentite;
+    }
+
+    public String getPlanRemboursement() {
+        return this.planRemboursement;
+    }
+
+    public Pret planRemboursement(String planRemboursement) {
+        this.setPlanRemboursement(planRemboursement);
+        return this;
+    }
+
+    public void setPlanRemboursement(String planRemboursement) {
+        this.planRemboursement = planRemboursement;
+    }
+
+    public String getProfession() {
+        return this.profession;
+    }
+
+    public Pret profession(String profession) {
+        this.setProfession(profession);
+        return this;
+    }
+
+    public void setProfession(String profession) {
+        this.profession = profession;
+    }
+
+    public String getEmployeur() {
+        return this.employeur;
+    }
+
+    public Pret employeur(String employeur) {
+        this.setEmployeur(employeur);
+        return this;
+    }
+
+    public void setEmployeur(String employeur) {
+        this.employeur = employeur;
+    }
+
+    public String getDocumentProfessionnel() {
+        return this.documentProfessionnel;
+    }
+
+    public Pret documentProfessionnel(String documentProfessionnel) {
+        this.setDocumentProfessionnel(documentProfessionnel);
+        return this;
+    }
+
+    public void setDocumentProfessionnel(String documentProfessionnel) {
+        this.documentProfessionnel = documentProfessionnel;
+    }
+
+    public BigDecimal getRevenusMensuels() {
+        return this.revenusMensuels;
+    }
+
+    public Pret revenusMensuels(BigDecimal revenusMensuels) {
+        this.setRevenusMensuels(revenusMensuels);
+        return this;
+    }
+
+    public void setRevenusMensuels(BigDecimal revenusMensuels) {
+        this.revenusMensuels = revenusMensuels;
+    }
+
+    public String getDocumentsRevenus() {
+        return this.documentsRevenus;
+    }
+
+    public Pret documentsRevenus(String documentsRevenus) {
+        this.setDocumentsRevenus(documentsRevenus);
+        return this;
+    }
+
+    public void setDocumentsRevenus(String documentsRevenus) {
+        this.documentsRevenus = documentsRevenus;
+    }
+
+    public String getAutresRevenus() {
+        return this.autresRevenus;
+    }
+
+    public Pret autresRevenus(String autresRevenus) {
+        this.setAutresRevenus(autresRevenus);
+        return this;
+    }
+
+    public void setAutresRevenus(String autresRevenus) {
+        this.autresRevenus = autresRevenus;
+    }
+
+    public String getNomGarant1() {
+        return this.nomGarant1;
+    }
+
+    public Pret nomGarant1(String nomGarant1) {
+        this.setNomGarant1(nomGarant1);
+        return this;
+    }
+
+    public void setNomGarant1(String nomGarant1) {
+        this.nomGarant1 = nomGarant1;
+    }
+
+    public String getPhotoGarant1() {
+        return this.photoGarant1;
+    }
+
+    public Pret photoGarant1(String photoGarant1) {
+        this.setPhotoGarant1(photoGarant1);
+        return this;
+    }
+
+    public void setPhotoGarant1(String photoGarant1) {
+        this.photoGarant1 = photoGarant1;
+    }
+
+    public String getNomGarant2() {
+        return this.nomGarant2;
+    }
+
+    public Pret nomGarant2(String nomGarant2) {
+        this.setNomGarant2(nomGarant2);
+        return this;
+    }
+
+    public void setNomGarant2(String nomGarant2) {
+        this.nomGarant2 = nomGarant2;
+    }
+
+    public String getPhotoGarant2() {
+        return this.photoGarant2;
+    }
+
+    public Pret photoGarant2(String photoGarant2) {
+        this.setPhotoGarant2(photoGarant2);
+        return this;
+    }
+
+    public void setPhotoGarant2(String photoGarant2) {
+        this.photoGarant2 = photoGarant2;
+    }
+
+    public String getCniGarant1() {
+        return this.cniGarant1;
+    }
+
+    public Pret cniGarant1(String cniGarant1) {
+        this.setCniGarant1(cniGarant1);
+        return this;
+    }
+
+    public void setCniGarant1(String cniGarant1) {
+        this.cniGarant1 = cniGarant1;
+    }
+
+    public String getTelephoneGarant1() {
+        return this.telephoneGarant1;
+    }
+
+    public Pret telephoneGarant1(String telephoneGarant1) {
+        this.setTelephoneGarant1(telephoneGarant1);
+        return this;
+    }
+
+    public void setTelephoneGarant1(String telephoneGarant1) {
+        this.telephoneGarant1 = telephoneGarant1;
+    }
+
+    public String getEmailGarant1() {
+        return this.emailGarant1;
+    }
+
+    public Pret emailGarant1(String emailGarant1) {
+        this.setEmailGarant1(emailGarant1);
+        return this;
+    }
+
+    public void setEmailGarant1(String emailGarant1) {
+        this.emailGarant1 = emailGarant1;
+    }
+
+    public String getCniGarant2() {
+        return this.cniGarant2;
+    }
+
+    public Pret cniGarant2(String cniGarant2) {
+        this.setCniGarant2(cniGarant2);
+        return this;
+    }
+
+    public void setCniGarant2(String cniGarant2) {
+        this.cniGarant2 = cniGarant2;
+    }
+
+    public String getTelephoneGarant2() {
+        return this.telephoneGarant2;
+    }
+
+    public Pret telephoneGarant2(String telephoneGarant2) {
+        this.setTelephoneGarant2(telephoneGarant2);
+        return this;
+    }
+
+    public void setTelephoneGarant2(String telephoneGarant2) {
+        this.telephoneGarant2 = telephoneGarant2;
+    }
+
+    public String getEmailGarant2() {
+        return this.emailGarant2;
+    }
+
+    public Pret emailGarant2(String emailGarant2) {
+        this.setEmailGarant2(emailGarant2);
+        return this;
+    }
+
+    public void setEmailGarant2(String emailGarant2) {
+        this.emailGarant2 = emailGarant2;
+    }
+
+    public String getEngagementGarants() {
+        return this.engagementGarants;
+    }
+
+    public Pret engagementGarants(String engagementGarants) {
+        this.setEngagementGarants(engagementGarants);
+        return this;
+    }
+
+    public void setEngagementGarants(String engagementGarants) {
+        this.engagementGarants = engagementGarants;
+    }
+
+    public String getCollateral() {
+        return this.collateral;
+    }
+
+    public Pret collateral(String collateral) {
+        this.setCollateral(collateral);
+        return this;
+    }
+
+    public void setCollateral(String collateral) {
+        this.collateral = collateral;
+    }
+
     // jhipster-needle-entity-add-getters-setters - JHipster will add getters and setters here
 
     @Override
@@ -330,6 +690,27 @@ public class Pret implements Serializable {
             ", statut='" + getStatut() + "'" +
             ", reference='" + getReference() + "'" +
             ", justification='" + getJustification() + "'" +
+            ", pieceIdentite='" + getPieceIdentite() + "'" +
+            ", photoIdentite='" + getPhotoIdentite() + "'" +
+            ", planRemboursement='" + getPlanRemboursement() + "'" +
+            ", profession='" + getProfession() + "'" +
+            ", employeur='" + getEmployeur() + "'" +
+            ", documentProfessionnel='" + getDocumentProfessionnel() + "'" +
+            ", revenusMensuels=" + getRevenusMensuels() +
+            ", documentsRevenus='" + getDocumentsRevenus() + "'" +
+            ", autresRevenus='" + getAutresRevenus() + "'" +
+            ", nomGarant1='" + getNomGarant1() + "'" +
+            ", photoGarant1='" + getPhotoGarant1() + "'" +
+            ", cniGarant1='" + getCniGarant1() + "'" +
+            ", telephoneGarant1='" + getTelephoneGarant1() + "'" +
+            ", emailGarant1='" + getEmailGarant1() + "'" +
+            ", nomGarant2='" + getNomGarant2() + "'" +
+            ", photoGarant2='" + getPhotoGarant2() + "'" +
+            ", cniGarant2='" + getCniGarant2() + "'" +
+            ", telephoneGarant2='" + getTelephoneGarant2() + "'" +
+            ", emailGarant2='" + getEmailGarant2() + "'" +
+            ", engagementGarants='" + getEngagementGarants() + "'" +
+            ", collateral='" + getCollateral() + "'" +
             "}";
     }
 }

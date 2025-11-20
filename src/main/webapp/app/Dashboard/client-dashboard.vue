@@ -32,7 +32,7 @@
       <div v-else>
         <div class="stats-summary">
           <!-- Carte Tontines inscrites -->
-          <div class="stat-card balance-card">
+          <div class="stat-card balance-card clickable" @click="scrollToMesTontines">
             <div class="stat-content">
               <h3><i class="fas fa-piggy-bank"></i> Mes Tontines</h3>
               <p class="stat-value">{{ dashboardData.nombreTontinesInscrit || 0 }}</p>
@@ -41,7 +41,7 @@
           </div>
 
           <!-- Carte Tontines disponibles -->
-          <div class="stat-card deposits-card">
+          <div class="stat-card deposits-card clickable" @click="scrollToTontinesDisponibles">
             <div class="stat-content">
               <h3><i class="fas fa-search"></i> Tontines disponibles</h3>
               <p class="stat-value">{{ dashboardData.tontinesDisponibles?.length || 0 }}</p>
@@ -53,11 +53,23 @@
           </div>
 
           <!-- Carte Demandes en attente -->
-          <div class="stat-card loans-card">
+          <div class="stat-card loans-card clickable" @click="scrollToTontinesDisponibles">
             <div class="stat-content">
               <h3><i class="fas fa-clock"></i> Demandes en attente</h3>
               <p class="stat-value">{{ dashboardData.nombreDemandesEnAttente || 0 }}</p>
               <span class="stat-detail">Demandes d'adhésion en cours</span>
+            </div>
+          </div>
+
+          <!-- Carte Prêts -->
+          <div class="stat-card pret-card clickable" @click="scrollToMesPrets">
+            <div class="stat-content">
+              <h3><i class="fas fa-hand-holding-usd"></i> Mes Prêts</h3>
+              <p class="stat-value">{{ dashboardData.mesPrets?.length || 0 }}</p>
+              <span class="stat-detail">{{ dashboardData.nombrePretsEnAttente || 0 }} en attente</span>
+            </div>
+            <div class="stat-icon">
+              <i class="fas fa-file-invoice-dollar"></i>
             </div>
           </div>
 
@@ -74,8 +86,39 @@
           </div>
         </div>
 
+        <!-- Mes demandes d'adhésion -->
+        <div v-if="dashboardData.mesDemandesAdhesion && dashboardData.mesDemandesAdhesion.length > 0" class="tontines-section">
+          <h3>Mes demandes d'adhésion</h3>
+          <div class="demandes-grid">
+            <div v-for="demande in dashboardData.mesDemandesAdhesion" :key="demande.id" class="demande-card">
+              <div class="demande-header">
+                <h4>{{ demande.tontine?.nom || 'Tontine inconnue' }}</h4>
+                <b-badge :variant="getStatutVariant(demande.statut)">
+                  {{ formatStatut(demande.statut) }}
+                </b-badge>
+              </div>
+              <div class="demande-body">
+                <p><strong>Date de demande:</strong> {{ formatDate(demande.dateDemande) }}</p>
+                <p v-if="demande.dateTraitement"><strong>Date de traitement:</strong> {{ formatDate(demande.dateTraitement) }}</p>
+                <p v-if="demande.agentTraitant">
+                  <strong>Agent:</strong> {{ demande.agentTraitant.nom }} {{ demande.agentTraitant.prenoms }}
+                </p>
+                <div v-if="demande.statut === 'REJETEE' && demande.justificatif" class="justificatif-box">
+                  <p class="justificatif-label">
+                    <strong><i class="fas fa-info-circle"></i> Motif du rejet:</strong>
+                  </p>
+                  <p class="justificatif-text">{{ demande.justificatif }}</p>
+                </div>
+                <div v-if="demande.statut === 'APPROUVEE'" class="approval-message">
+                  <i class="fas fa-check-circle"></i> Votre demande a été approuvée ! Vous êtes maintenant membre de cette tontine.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- Tontines disponibles -->
-        <div class="tontines-section">
+        <div class="tontines-section" ref="tontinesDisponiblesSection">
           <h3>Tontines disponibles</h3>
           <div v-if="dashboardData.tontinesDisponibles && dashboardData.tontinesDisponibles.length > 0" class="tontines-grid">
             <div v-for="tontine in dashboardData.tontinesDisponibles" :key="tontine.id" class="tontine-card">
@@ -84,7 +127,6 @@
                 <b-badge variant="info"> {{ tontine.placesDisponibles }} places </b-badge>
               </div>
               <div class="tontine-body">
-                <p><strong>Code:</strong> {{ tontine.codeTontine }}</p>
                 <p><strong>Cotisation:</strong> {{ formatCurrency(tontine.montantCotisation || 0) }}</p>
                 <p><strong>Fréquence:</strong> {{ formatFrequence(tontine.frequence) }}</p>
                 <p><strong>Agence:</strong> {{ tontine.nomAgence }}</p>
@@ -110,7 +152,7 @@
         </div>
 
         <!-- Mes Tontines -->
-        <div class="tontines-section">
+        <div class="tontines-section" ref="mesTontinesSection">
           <h3>Mes Tontines</h3>
           <div v-if="dashboardData.mesTontines && dashboardData.mesTontines.length > 0" class="tontines-grid">
             <div v-for="tontine in dashboardData.mesTontines" :key="tontine.id" class="tontine-card my-tontine">
@@ -121,7 +163,6 @@
                 </b-badge>
               </div>
               <div class="tontine-body">
-                <p><strong>Code:</strong> {{ tontine.codeTontine }}</p>
                 <p><strong>Cotisation:</strong> {{ formatCurrency(tontine.montantCotisation || 0) }}</p>
                 <p><strong>Fréquence:</strong> {{ formatFrequence(tontine.frequence) }}</p>
               </div>
@@ -133,6 +174,56 @@
           <div v-else class="empty-state">
             <i class="fas fa-piggy-bank empty-icon"></i>
             <p>Vous ne participez à aucune tontine pour le moment</p>
+          </div>
+        </div>
+
+        <!-- Mes Prêts -->
+        <div class="tontines-section" ref="mesPretSection">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="mb-0">Mes Prêts</h3>
+            <button class="btn btn-success btn-sm" @click="navigateTo('/pret/new')">
+              <i class="fas fa-plus mr-1"></i>
+              Effectuer une demande
+            </button>
+          </div>
+          <div v-if="dashboardData.mesPrets && dashboardData.mesPrets.length > 0" class="demandes-grid">
+            <div v-for="pret in dashboardData.mesPrets" :key="pret.id" class="demande-card pret-item">
+              <div class="demande-header">
+                <h4>Prêt de {{ formatCurrency(pret.montant || 0) }}</h4>
+                <b-badge :variant="getPretStatutVariant(pret.statut)">
+                  {{ formatPretStatut(pret.statut) }}
+                </b-badge>
+              </div>
+              <div class="demande-body">
+                <p><strong>Date de demande:</strong> {{ formatDate(pret.datedemande) }}</p>
+                <p><strong>Durée:</strong> {{ pret.duree }} mois</p>
+                <p><strong>Taux d'intérêt:</strong> {{ pret.tauxInteret }}%</p>
+                <p><strong>Raison:</strong> {{ pret.raison }}</p>
+                <div v-if="pret.statut === 'REJETE' && pret.justification" class="justificatif-box">
+                  <p class="justificatif-label">
+                    <strong><i class="fas fa-info-circle"></i> Motif du rejet:</strong>
+                  </p>
+                  <p class="justificatif-text">{{ pret.justification }}</p>
+                </div>
+                <div v-if="pret.statut === 'APPROUVE' && pret.justification" class="approval-message">
+                  <i class="fas fa-check-circle"></i> Votre demande de prêt a été approuvée !
+                  <div class="mt-2 p-2 bg-white rounded" style="border-left: 3px solid #28a745">
+                    <small style="white-space: pre-line">{{ pret.justification }}</small>
+                  </div>
+                </div>
+              </div>
+              <button class="view-details-btn" @click="navigateTo(`/pret/${pret.id}/view-client`)">
+                <i class="fas fa-eye mr-1"></i> Voir les détails
+              </button>
+            </div>
+          </div>
+          <div v-else class="empty-state">
+            <i class="fas fa-hand-holding-usd empty-icon"></i>
+            <p>Vous n'avez aucune demande de prêt pour le moment</p>
+            <button class="btn btn-success" @click="navigateTo('/pret/new')">
+              <i class="fas fa-plus mr-1"></i>
+              Effectuer ma première demande
+            </button>
           </div>
         </div>
 
@@ -259,6 +350,58 @@ export default {
       };
       return mapping[frequence] || frequence;
     },
+    formatStatut(statut) {
+      const mapping = {
+        EN_ATTENTE: 'En attente',
+        APPROUVEE: 'Approuvée',
+        REJETEE: 'Rejetée',
+      };
+      return mapping[statut] || statut;
+    },
+    getStatutVariant(statut) {
+      const variants = {
+        EN_ATTENTE: 'warning',
+        APPROUVEE: 'success',
+        REJETEE: 'danger',
+      };
+      return variants[statut] || 'secondary';
+    },
+    formatPretStatut(statut) {
+      const mapping = {
+        EN_ATTENTE: 'En attente',
+        APPROUVE: 'Approuvé',
+        REJETE: 'Rejeté',
+        REMBOURSE: 'Remboursé',
+      };
+      return mapping[statut] || statut;
+    },
+    getPretStatutVariant(statut) {
+      const variants = {
+        EN_ATTENTE: 'warning',
+        APPROUVE: 'success',
+        REJETE: 'danger',
+        REMBOURSE: 'info',
+      };
+      return variants[statut] || 'secondary';
+    },
+    scrollToMesPrets() {
+      const element = this.$refs.mesPretSection;
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    },
+    scrollToTontinesDisponibles() {
+      const element = this.$refs.tontinesDisponiblesSection;
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    },
+    scrollToMesTontines() {
+      const element = this.$refs.mesTontinesSection;
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    },
     navigateTo(route) {
       this.$router.push(route);
     },
@@ -355,6 +498,15 @@ export default {
   transform: translateY(-5px);
 }
 
+.stat-card.clickable {
+  cursor: pointer;
+}
+
+.stat-card.clickable:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
 .stat-content {
   flex: 1;
 }
@@ -401,6 +553,10 @@ export default {
   background: linear-gradient(135deg, #f39c12, #d35400);
 }
 
+.pret-card {
+  background: linear-gradient(135deg, #9b59b6, #8e44ad);
+}
+
 .blue-light {
   background: #e8f4fc;
   color: #3498db;
@@ -428,6 +584,84 @@ export default {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 1.5rem;
+}
+
+.demandes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 1.5rem;
+}
+
+.demande-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 1.2rem;
+  background-color: #f8f9fa;
+  transition: all 0.3s ease;
+}
+
+.demande-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(52, 152, 219, 0.2);
+}
+
+.demande-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.demande-header h4 {
+  margin: 0;
+  color: #2c3e50;
+  font-size: 1.1rem;
+}
+
+.demande-body p {
+  margin: 0.5rem 0;
+  color: #4a5568;
+  font-size: 0.9rem;
+}
+
+.justificatif-box {
+  background-color: #fff3cd;
+  border-left: 4px solid #ffc107;
+  padding: 1rem;
+  margin-top: 1rem;
+  border-radius: 4px;
+}
+
+.justificatif-label {
+  color: #856404;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.justificatif-label i {
+  margin-right: 0.3rem;
+}
+
+.justificatif-text {
+  color: #856404;
+  font-style: italic;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.approval-message {
+  background-color: #d4edda;
+  border-left: 4px solid #28a745;
+  padding: 1rem;
+  margin-top: 1rem;
+  border-radius: 4px;
+  color: #155724;
+  font-size: 0.9rem;
+}
+
+.approval-message i {
+  margin-right: 0.5rem;
+  color: #28a745;
 }
 
 .tontine-card {

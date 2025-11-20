@@ -2,7 +2,6 @@ package com.memoire.miabefinance.service;
 
 import com.memoire.miabefinance.domain.*;
 import com.memoire.miabefinance.domain.enumeration.StatutDemande;
-import com.memoire.miabefinance.domain.enumeration.StatutDemandeSuppression;
 import com.memoire.miabefinance.repository.*;
 import com.memoire.miabefinance.service.dto.*;
 import com.memoire.miabefinance.service.mapper.*;
@@ -25,30 +24,24 @@ public class AgentTontineService {
 
     private final TontineRepository tontineRepository;
     private final DemandeAdhesionRepository demandeAdhesionRepository;
-    private final DemandeSuppressionRepository demandeSuppressionRepository;
     private final ClientRepository clientRepository;
     private final AgentRepository agentRepository;
     private final DemandeAdhesionMapper demandeAdhesionMapper;
-    private final DemandeSuppressionMapper demandeSuppressionMapper;
     private final TontineMapper tontineMapper;
 
     public AgentTontineService(
         TontineRepository tontineRepository,
         DemandeAdhesionRepository demandeAdhesionRepository,
-        DemandeSuppressionRepository demandeSuppressionRepository,
         ClientRepository clientRepository,
         AgentRepository agentRepository,
         DemandeAdhesionMapper demandeAdhesionMapper,
-        DemandeSuppressionMapper demandeSuppressionMapper,
         TontineMapper tontineMapper
     ) {
         this.tontineRepository = tontineRepository;
         this.demandeAdhesionRepository = demandeAdhesionRepository;
-        this.demandeSuppressionRepository = demandeSuppressionRepository;
         this.clientRepository = clientRepository;
         this.agentRepository = agentRepository;
         this.demandeAdhesionMapper = demandeAdhesionMapper;
-        this.demandeSuppressionMapper = demandeSuppressionMapper;
         this.tontineMapper = tontineMapper;
     }
 
@@ -123,10 +116,11 @@ public class AgentTontineService {
      *
      * @param demandeId l'ID de la demande
      * @param agentId l'ID de l'agent qui traite
+     * @param justificatif le motif du rejet
      * @return la demande mise à jour
      */
-    public DemandeAdhesionDTO rejeterDemandeAdhesion(Long demandeId, Long agentId) {
-        LOG.debug("Request to reject DemandeAdhesion : {} by Agent : {}", demandeId, agentId);
+    public DemandeAdhesionDTO rejeterDemandeAdhesion(Long demandeId, Long agentId, String justificatif) {
+        LOG.debug("Request to reject DemandeAdhesion : {} by Agent : {} with justificatif: {}", demandeId, agentId, justificatif);
 
         Optional<DemandeAdhesion> demandeOpt = demandeAdhesionRepository.findById(demandeId);
         if (demandeOpt.isEmpty()) {
@@ -142,53 +136,18 @@ public class AgentTontineService {
         demande.setStatut(StatutDemande.REJETEE);
         demande.setDateTraitement(LocalDate.now());
         demande.setAgentTraitant(agentOpt.get());
+        demande.setJustificatif(justificatif);
 
         DemandeAdhesion savedDemande = demandeAdhesionRepository.save(demande);
         return demandeAdhesionMapper.toDto(savedDemande);
     }
-
-    /**
-     * Demander la suppression d'une tontine au gérant.
+    /*
+     * NOTE: Les méthodes de gestion des demandes de suppression ont été déplacées vers
+     * TontineResource et DemandeAdhesionResource. On utilise maintenant l'approche simplifiée
+     * avec les champs de suppression directement dans les entités Tontine et DemandeAdhesion.
      *
-     * @param tontineId l'ID de la tontine
-     * @param agentId l'ID de l'agent demandeur
-     * @param motif le motif de la suppression
-     * @return la demande de suppression créée
+     * Voir:
+     * - TontineResource.demanderSuppression()
+     * - DemandeAdhesionResource.demanderSuppression()
      */
-    public DemandeSuppressionDTO demanderSuppressionTontine(Long tontineId, Long agentId, String motif) {
-        LOG.debug("Request to delete Tontine : {} by Agent : {}", tontineId, agentId);
-
-        Optional<Tontine> tontineOpt = tontineRepository.findById(tontineId);
-        Optional<Agent> agentOpt = agentRepository.findById(agentId);
-
-        if (tontineOpt.isEmpty()) {
-            throw new RuntimeException("Tontine non trouvée");
-        }
-        if (agentOpt.isEmpty()) {
-            throw new RuntimeException("Agent non trouvé");
-        }
-
-        DemandeSuppression demandeSuppression = new DemandeSuppression();
-        demandeSuppression.setTontine(tontineOpt.get());
-        demandeSuppression.setAgentDemandeur(agentOpt.get());
-        demandeSuppression.setMotif(motif);
-        demandeSuppression.setDateDemande(LocalDate.now());
-        demandeSuppression.setStatut(StatutDemandeSuppression.EN_ATTENTE);
-
-        DemandeSuppression savedDemande = demandeSuppressionRepository.save(demandeSuppression);
-        return demandeSuppressionMapper.toDto(savedDemande);
-    }
-
-    /**
-     * Get all demandes de suppression pour un agent.
-     *
-     * @param agentId l'ID de l'agent
-     * @return la liste des demandes de suppression
-     */
-    @Transactional(readOnly = true)
-    public List<DemandeSuppressionDTO> getDemandesSuppression(Long agentId) {
-        LOG.debug("Request to get all demandes de suppression for Agent : {}", agentId);
-        List<DemandeSuppression> demandes = demandeSuppressionRepository.findByAgentDemandeurId(agentId);
-        return demandeSuppressionMapper.toDto(demandes);
-    }
 }

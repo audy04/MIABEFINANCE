@@ -51,6 +51,15 @@ public class TontineDTO implements Serializable {
 
     private Set<ClientDTO> clients = new HashSet<>();
 
+    // Champs pour la gestion des demandes de suppression
+    private Boolean demandeSuppressionEnvoyee;
+    private LocalDate dateDemandeSuppression;
+    private String motifDemandeSuppression;
+    private Boolean suppressionApprouvee;
+    private LocalDate dateTraitementSuppression;
+    private String motifRefusSuppression;
+    private AgentDTO agentDemandeurSuppression;
+
     public Long getId() {
         return id;
     }
@@ -145,6 +154,62 @@ public class TontineDTO implements Serializable {
 
     public void setClients(Set<ClientDTO> clients) {
         this.clients = clients;
+    }
+
+    public Boolean getDemandeSuppressionEnvoyee() {
+        return demandeSuppressionEnvoyee;
+    }
+
+    public void setDemandeSuppressionEnvoyee(Boolean demandeSuppressionEnvoyee) {
+        this.demandeSuppressionEnvoyee = demandeSuppressionEnvoyee;
+    }
+
+    public LocalDate getDateDemandeSuppression() {
+        return dateDemandeSuppression;
+    }
+
+    public void setDateDemandeSuppression(LocalDate dateDemandeSuppression) {
+        this.dateDemandeSuppression = dateDemandeSuppression;
+    }
+
+    public String getMotifDemandeSuppression() {
+        return motifDemandeSuppression;
+    }
+
+    public void setMotifDemandeSuppression(String motifDemandeSuppression) {
+        this.motifDemandeSuppression = motifDemandeSuppression;
+    }
+
+    public Boolean getSuppressionApprouvee() {
+        return suppressionApprouvee;
+    }
+
+    public void setSuppressionApprouvee(Boolean suppressionApprouvee) {
+        this.suppressionApprouvee = suppressionApprouvee;
+    }
+
+    public LocalDate getDateTraitementSuppression() {
+        return dateTraitementSuppression;
+    }
+
+    public void setDateTraitementSuppression(LocalDate dateTraitementSuppression) {
+        this.dateTraitementSuppression = dateTraitementSuppression;
+    }
+
+    public String getMotifRefusSuppression() {
+        return motifRefusSuppression;
+    }
+
+    public void setMotifRefusSuppression(String motifRefusSuppression) {
+        this.motifRefusSuppression = motifRefusSuppression;
+    }
+
+    public AgentDTO getAgentDemandeurSuppression() {
+        return agentDemandeurSuppression;
+    }
+
+    public void setAgentDemandeurSuppression(AgentDTO agentDemandeurSuppression) {
+        this.agentDemandeurSuppression = agentDemandeurSuppression;
     }
 
     @Override

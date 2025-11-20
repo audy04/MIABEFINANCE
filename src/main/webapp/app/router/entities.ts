@@ -24,6 +24,7 @@ const TransactionDetails = () => import('@/entities/transaction/transaction-deta
 const Pret = () => import('@/entities/pret/pret.vue');
 const PretUpdate = () => import('@/entities/pret/pret-update.vue');
 const PretDetails = () => import('@/entities/pret/pret-details.vue');
+const PretDetailsClient = () => import('@/entities/pret/pret-details-client.vue');
 
 const Tontine = () => import('@/entities/tontine/tontine.vue');
 const TontineUpdate = () => import('@/entities/tontine/tontine-update.vue');
@@ -31,6 +32,8 @@ const TontineDetails = () => import('@/entities/tontine/tontine-details.vue');
 
 const DemandeAdhesion = () => import('@/entities/demande-adhesion/demande-adhesion.vue');
 const DemandeAdhesionDetails = () => import('@/entities/demande-adhesion/demande-adhesion-details.vue');
+
+const DemandesSuppressionGerant = () => import('@/entities/demandes-suppression/demandes-suppression-gerant.vue');
 
 // jhipster-needle-add-entity-to-router-import - JHipster will import entities to the router here
 
@@ -168,18 +171,24 @@ export default {
       path: 'pret/new',
       name: 'PretCreate',
       component: PretUpdate,
-      meta: { authorities: [Authority.AGENT] },
+      meta: { authorities: [Authority.AGENT, Authority.CLIENT] },
     },
     {
       path: 'pret/:pretId/edit',
       name: 'PretEdit',
       component: PretUpdate,
-      meta: { authorities: [Authority.ADMIN] },
+      meta: { authorities: [Authority.ADMIN] }, // Seul l'admin peut modifier (pas l'agent)
     },
     {
       path: 'pret/:pretId/view',
       name: 'PretView',
       component: PretDetails,
+      meta: { authorities: [Authority.AGENT] },
+    },
+    {
+      path: 'pret/:pretId/view-client',
+      name: 'PretViewClient',
+      component: PretDetailsClient,
       meta: { authorities: [Authority.CLIENT] },
     },
     {
@@ -217,6 +226,12 @@ export default {
       name: 'DemandeAdhesionView',
       component: DemandeAdhesionDetails,
       meta: { authorities: [Authority.AGENT, Authority.GERANT] },
+    },
+    {
+      path: 'demandes-suppression',
+      name: 'DemandesSuppressionGerant',
+      component: DemandesSuppressionGerant,
+      meta: { authorities: [Authority.GERANT] },
     },
     // jhipster-needle-add-entity-to-router - JHipster will add entities to the router here
   ],

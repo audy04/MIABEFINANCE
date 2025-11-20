@@ -1,9 +1,10 @@
-import { type Ref, defineComponent, inject, onMounted, ref, watch } from 'vue';
+import { type Ref, computed, defineComponent, inject, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import PretService from './pret.service';
 import { type IPret } from '@/shared/model/pret.model';
 import { useAlertService } from '@/shared/alert/alert.service';
+import { useStore } from '@/store';
 
 export default defineComponent({
   compatConfig: { MODE: 3 },
@@ -12,6 +13,12 @@ export default defineComponent({
     const { t: t$ } = useI18n();
     const pretService = inject('pretService', () => new PretService());
     const alertService = inject('alertService', () => useAlertService(), true);
+    const store = useStore();
+
+    // Vérifier si l'utilisateur est un agent (les agents ne peuvent pas modifier/supprimer)
+    const isAgent = computed(() => {
+      return store.account?.authorities?.includes('ROLE_AGENT') || false;
+    });
 
     const currentSearch = ref('');
     const itemsPerPage = ref(20);
@@ -141,6 +148,7 @@ export default defineComponent({
       reverse,
       totalItems,
       changeOrder,
+      isAgent,
       t$,
     };
   },

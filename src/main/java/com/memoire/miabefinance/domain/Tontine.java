@@ -97,6 +97,29 @@ public class Tontine implements Serializable {
     @JsonIgnoreProperties(value = { "client", "tontine", "pret" }, allowSetters = true)
     private Set<Transaction> transactions = new HashSet<>();
 
+    // Champs pour la gestion des demandes de suppression
+    @Column(name = "demande_suppression_envoyee")
+    private Boolean demandeSuppressionEnvoyee;
+
+    @Column(name = "date_demande_suppression")
+    private LocalDate dateDemandeSuppression;
+
+    @Column(name = "motif_demande_suppression", length = 500)
+    private String motifDemandeSuppression;
+
+    @Column(name = "suppression_approuvee")
+    private Boolean suppressionApprouvee;
+
+    @Column(name = "date_traitement_suppression")
+    private LocalDate dateTraitementSuppression;
+
+    @Column(name = "motif_refus_suppression", length = 500)
+    private String motifRefusSuppression;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JsonIgnoreProperties(value = { "user", "agence", "prets", "clients" }, allowSetters = true)
+    private Agent agentDemandeurSuppression;
+
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
     public Long getId() {
@@ -244,11 +267,13 @@ public class Tontine implements Serializable {
 
     public Tontine addClients(Client client) {
         this.clients.add(client);
+        client.getTontines().add(this);
         return this;
     }
 
     public Tontine removeClients(Client client) {
         this.clients.remove(client);
+        client.getTontines().remove(this);
         return this;
     }
 
@@ -312,6 +337,63 @@ public class Tontine implements Serializable {
      */
     public boolean estComplete() {
         return getNombrePlacesRestantes() == 0;
+    }
+
+    // Getters and Setters pour les champs de demande de suppression
+    public Boolean getDemandeSuppressionEnvoyee() {
+        return demandeSuppressionEnvoyee;
+    }
+
+    public void setDemandeSuppressionEnvoyee(Boolean demandeSuppressionEnvoyee) {
+        this.demandeSuppressionEnvoyee = demandeSuppressionEnvoyee;
+    }
+
+    public LocalDate getDateDemandeSuppression() {
+        return dateDemandeSuppression;
+    }
+
+    public void setDateDemandeSuppression(LocalDate dateDemandeSuppression) {
+        this.dateDemandeSuppression = dateDemandeSuppression;
+    }
+
+    public String getMotifDemandeSuppression() {
+        return motifDemandeSuppression;
+    }
+
+    public void setMotifDemandeSuppression(String motifDemandeSuppression) {
+        this.motifDemandeSuppression = motifDemandeSuppression;
+    }
+
+    public Boolean getSuppressionApprouvee() {
+        return suppressionApprouvee;
+    }
+
+    public void setSuppressionApprouvee(Boolean suppressionApprouvee) {
+        this.suppressionApprouvee = suppressionApprouvee;
+    }
+
+    public LocalDate getDateTraitementSuppression() {
+        return dateTraitementSuppression;
+    }
+
+    public void setDateTraitementSuppression(LocalDate dateTraitementSuppression) {
+        this.dateTraitementSuppression = dateTraitementSuppression;
+    }
+
+    public String getMotifRefusSuppression() {
+        return motifRefusSuppression;
+    }
+
+    public void setMotifRefusSuppression(String motifRefusSuppression) {
+        this.motifRefusSuppression = motifRefusSuppression;
+    }
+
+    public Agent getAgentDemandeurSuppression() {
+        return agentDemandeurSuppression;
+    }
+
+    public void setAgentDemandeurSuppression(Agent agentDemandeurSuppression) {
+        this.agentDemandeurSuppression = agentDemandeurSuppression;
     }
 
     // jhipster-needle-entity-add-getters-setters - JHipster will add getters and setters here

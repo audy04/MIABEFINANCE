@@ -66,12 +66,7 @@ public class Client implements Serializable {
     @JoinColumn(name = "id")
     private User user;
 
-    @ManyToMany(fetch = FetchType.LAZY)
-    @JoinTable(
-        name = "rel_client__tontines",
-        joinColumns = @JoinColumn(name = "client_id"),
-        inverseJoinColumns = @JoinColumn(name = "tontines_id")
-    )
+    @ManyToMany(fetch = FetchType.LAZY, mappedBy = "clients")
     @Cache(usage = CacheConcurrencyStrategy.READ_WRITE)
     @JsonIgnoreProperties(value = { "agence", "clients", "transactions" }, allowSetters = true)
     private Set<Tontine> tontines = new HashSet<>();

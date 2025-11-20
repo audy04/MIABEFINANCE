@@ -32,6 +32,12 @@
     <include file="config/liquibase/changelog/20251115100006_added_entity_HistoriqueAgence.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20251115100007_added_entity_Rapport.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20251117000000_alter_client_numero_compte_nullable.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251119000000_add_justificatif_to_demande_adhesion.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251119100000_merge_client_tontine_relations.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251119120000_add_demande_pret_fields.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251119130000_add_garant_contact_fields.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251120000000_modify_pret_columns_for_base64.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251120130000_add_demande_suppression_fields.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
     <include file="config/liquibase/changelog/20250713185907_added_entity_constraints_Client.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250713220128_added_entity_constraints_Transaction.xml" relativeToChangelogFile="false"/>

@@ -5,10 +5,16 @@
       <div class="card main-card">
         <div class="card-header bg-primary text-white">
           <div class="d-flex justify-content-between align-items-center">
-            <h2 class="mb-0">
-              <font-awesome-icon icon="hand-holding-usd" class="mr-2"></font-awesome-icon>
-              <span v-text="t$('miabefinanceApp.pret.home.title')"></span>
-            </h2>
+            <div class="d-flex align-items-center">
+              <button class="btn btn-light btn-sm mr-3" @click="$router.go(-1)">
+                <font-awesome-icon icon="arrow-left" class="mr-1"></font-awesome-icon>
+                Retour
+              </button>
+              <h2 class="mb-0">
+                <font-awesome-icon icon="hand-holding-usd" class="mr-2"></font-awesome-icon>
+                <span v-text="t$('miabefinanceApp.pret.home.title')"></span>
+              </h2>
+            </div>
             <div>
               <button
                 class="btn btn-light btn-sm mr-2"
@@ -119,12 +125,13 @@
                           <font-awesome-icon icon="eye"></font-awesome-icon>
                         </button>
                       </router-link>
-                      <router-link :to="{ name: 'PretEdit', params: { pretId: pret.id } }" custom v-slot="{ navigate }">
+                      <!-- Les agents ne peuvent pas modifier ou supprimer, seulement approuver/rejeter -->
+                      <router-link v-if="!isAgent" :to="{ name: 'PretEdit', params: { pretId: pret.id } }" custom v-slot="{ navigate }">
                         <button @click="navigate" class="btn btn-primary" v-tooltip="t$('entity.action.edit')">
                           <font-awesome-icon icon="pencil-alt"></font-awesome-icon>
                         </button>
                       </router-link>
-                      <button @click="prepareRemove(pret)" class="btn btn-danger" v-tooltip="t$('entity.action.delete')">
+                      <button v-if="!isAgent" @click="prepareRemove(pret)" class="btn btn-danger" v-tooltip="t$('entity.action.delete')">
                         <font-awesome-icon icon="trash"></font-awesome-icon>
                       </button>
                     </div>
@@ -174,12 +181,13 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, inject, ref, onMounted, watch } from 'vue';
+import { computed, defineComponent, inject, ref, onMounted, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import PretService from './pret.service';
 import { type IPret } from '@/shared/model/pret.model';
 import { useAlertService } from '@/shared/alert/alert.service';
 import SidebarAgent from '@/Sidebar/sidebar-agent.vue';
+import { useStore } from '@/store';
 
 export default defineComponent({
   components: {
@@ -189,6 +197,12 @@ export default defineComponent({
     const { t: t$ } = useI18n();
     const pretService = inject('pretService', () => new PretService());
     const alertService = inject('alertService', () => useAlertService(), true);
+    const store = useStore();
+
+    // Vérifier si l'utilisateur est un agent (les agents ne peuvent pas modifier/supprimer)
+    const isAgent = computed(() => {
+      return store.account?.authorities?.includes('ROLE_AGENT') || false;
+    });
 
     const currentSearch = ref('');
     const itemsPerPage = ref(10);
@@ -333,6 +347,7 @@ export default defineComponent({
       changeOrder,
       formatCurrency,
       formatDate,
+      isAgent,
       t$,
     };
   },

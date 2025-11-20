@@ -70,10 +70,10 @@
         </div>
 
         <div class="charts-container">
-          <div class="main-chart">
+          <div class="main-chart" ref="demandesSection">
             <h3 class="chart-title">Demandes à traiter</h3>
-            <b-tabs content-class="mt-3">
-              <b-tab title="Demandes de prêt" active>
+            <b-tabs content-class="mt-3" ref="demandeTabs" v-model="activeTabIndex">
+              <b-tab title="Demandes de prêt">
                 <div class="table-responsive">
                   <b-table v-if="demandesPret.length > 0" striped hover :items="demandesPret" :fields="pretFields" class="pret-table">
                     <template #cell(montant)="data">
@@ -201,21 +201,21 @@ export default {
       demandesAdhesion: [],
       demandesSuppression: [],
       tontines: [],
+      activeTabIndex: 0,
       pretFields: [
-        { key: 'id', label: 'ID' },
         { key: 'montant', label: 'Montant' },
         { key: 'duree', label: 'Durée (mois)' },
+        { key: 'client.nom', label: 'Client' },
         { key: 'actions', label: 'Actions' },
       ],
       adhesionFields: [
-        { key: 'id', label: 'ID' },
         { key: 'client.nom', label: 'Client' },
+        { key: 'client.prenoms', label: 'Prénoms' },
         { key: 'tontine.nom', label: 'Tontine' },
         { key: 'dateDemande', label: 'Date' },
         { key: 'actions', label: 'Actions' },
       ],
       suppressionFields: [
-        { key: 'id', label: 'ID' },
         { key: 'tontine.nom', label: 'Tontine' },
         { key: 'motif', label: 'Motif' },
         { key: 'dateDemande', label: 'Date' },
@@ -263,9 +263,9 @@ export default {
         const adhesionResponse = await axios.get(`/api/agent/demandes-adhesion/${this.agentId}`);
         this.demandesAdhesion = adhesionResponse.data;
 
-        // Load demandes de suppression
-        const suppressionResponse = await axios.get(`/api/agent/demandes-suppression/${this.agentId}`);
-        this.demandesSuppression = suppressionResponse.data;
+        // NOTE: Les demandes de suppression ne sont plus chargées ici
+        // Elles sont maintenant intégrées dans les entités Tontine et DemandeAdhesion
+        this.demandesSuppression = [];
 
         // Load tontines
         const tontineResponse = await axios.get(`/api/agent/tontines`, {
@@ -355,23 +355,30 @@ export default {
       }
     },
     async rejeterAdhesion(demande) {
-      const confirmed = await this.$bvModal.msgBoxConfirm(
-        `Voulez-vous rejeter la demande d'adhésion de ${demande.client?.nom || 'ce client'} ?`,
+      const justificatif = await this.$bvModal.msgBoxPrompt(
+        `Veuillez indiquer le motif du rejet de la demande d'adhésion de ${demande.client?.nom || 'ce client'} :`,
         {
-          title: 'Confirmation',
+          title: 'Rejeter la demande',
           okTitle: 'Rejeter',
           cancelTitle: 'Annuler',
           okVariant: 'danger',
+          inputAttrs: {
+            placeholder: 'Motif du rejet...',
+            required: true,
+          },
         },
       );
 
-      if (confirmed) {
+      if (justificatif && justificatif.trim()) {
         try {
           await axios.put(`/api/agent/demandes-adhesion/${demande.id}/rejeter`, null, {
-            params: { agentId: this.agentId },
+            params: {
+              agentId: this.agentId,
+              justificatif: justificatif.trim(),
+            },
           });
 
-          this.$bvToast.toast("Demande d'adhésion rejetée", {
+          this.$bvToast.toast("Demande d'adhésion rejetée. Le justificatif a été envoyé au client.", {
             title: 'Succès',
             variant: 'success',
             solid: true,
@@ -386,6 +393,12 @@ export default {
             solid: true,
           });
         }
+      } else if (justificatif !== null) {
+        this.$bvToast.toast('Le justificatif est obligatoire pour rejeter une demande', {
+          title: 'Erreur',
+          variant: 'warning',
+          solid: true,
+        });
       }
     },
     async demanderSuppression(tontine) {
