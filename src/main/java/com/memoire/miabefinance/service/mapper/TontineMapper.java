@@ -13,10 +13,12 @@ import org.mapstruct.*;
 /**
  * Mapper for the entity {@link Tontine} and its DTO {@link TontineDTO}.
  */
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", uses = { AgentMapper.class, GerantMapper.class })
 public interface TontineMapper extends EntityMapper<TontineDTO, Tontine> {
     @Mapping(target = "agence", source = "agence", qualifiedByName = "agenceCodeAgence")
     @Mapping(target = "clients", source = "clients", qualifiedByName = "clientNomSet")
+    @Mapping(target = "agentDemandeurSuppression", source = "agentDemandeurSuppression")
+    @Mapping(target = "gerantValidateur", source = "gerantValidateur")
     TontineDTO toDto(Tontine s);
 
     @Mapping(target = "removeClients", ignore = true)

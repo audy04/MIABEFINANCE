@@ -34,4 +34,7 @@ public interface GerantRepository extends JpaRepository<Gerant, Long>, JpaSpecif
 
     @Query("select gerant from Gerant gerant left join fetch gerant.user where gerant.id =:id")
     Optional<Gerant> findOneWithToOneRelationships(@Param("id") Long id);
+
+    @Query("select gerant from Gerant gerant left join fetch gerant.user where gerant.user.login = :login")
+    Optional<Gerant> findOneByUserLogin(@Param("login") String login);
 }

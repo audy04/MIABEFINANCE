@@ -111,14 +111,28 @@
                 </div>
               </b-tab>
 
-              <b-tab title="Demandes de suppression">
+              <b-tab title="Suppressions approuvées">
                 <div class="table-responsive">
-                  <b-table v-if="demandesSuppression.length > 0" striped hover :items="demandesSuppression" :fields="suppressionFields">
-                    <template #cell(dateDemande)="data">
+                  <b-table
+                    v-if="suppressionsApprouvees.length > 0"
+                    striped
+                    hover
+                    :items="suppressionsApprouvees"
+                    :fields="suppressionFields"
+                  >
+                    <template #cell(dateDemandeSuppression)="data">
                       {{ formatDate(data.value) }}
                     </template>
+                    <template #cell(dateTraitementSuppression)="data">
+                      {{ formatDate(data.value) }}
+                    </template>
+                    <template #cell(actions)="data">
+                      <b-button size="sm" variant="danger" @click="validerSuppressionDefinitive(data.item)">
+                        <i class="fas fa-check-double"></i> Valider suppression
+                      </b-button>
+                    </template>
                   </b-table>
-                  <div v-else class="text-center text-muted py-4">Aucune demande de suppression</div>
+                  <div v-else class="text-center text-muted py-4">Aucune suppression approuvée en attente</div>
                 </div>
               </b-tab>
             </b-tabs>
@@ -199,7 +213,7 @@ export default {
       dashboardData: {},
       demandesPret: [],
       demandesAdhesion: [],
-      demandesSuppression: [],
+      suppressionsApprouvees: [],
       tontines: [],
       activeTabIndex: 0,
       pretFields: [
@@ -216,10 +230,11 @@ export default {
         { key: 'actions', label: 'Actions' },
       ],
       suppressionFields: [
-        { key: 'tontine.nom', label: 'Tontine' },
-        { key: 'motif', label: 'Motif' },
-        { key: 'dateDemande', label: 'Date' },
-        { key: 'statut', label: 'Statut' },
+        { key: 'nom', label: 'Tontine' },
+        { key: 'motifDemandeSuppression', label: 'Motif demande' },
+        { key: 'dateDemandeSuppression', label: 'Date demande' },
+        { key: 'dateTraitementSuppression', label: 'Date approbation' },
+        { key: 'actions', label: 'Actions' },
       ],
     };
   },
@@ -263,9 +278,9 @@ export default {
         const adhesionResponse = await axios.get(`/api/agent/demandes-adhesion/${this.agentId}`);
         this.demandesAdhesion = adhesionResponse.data;
 
-        // NOTE: Les demandes de suppression ne sont plus chargées ici
-        // Elles sont maintenant intégrées dans les entités Tontine et DemandeAdhesion
-        this.demandesSuppression = [];
+        // Load suppressions approuvées en attente de validation agent
+        const suppressionsResponse = await axios.get('/api/tontines/suppressions-approuvees-en-attente');
+        this.suppressionsApprouvees = suppressionsResponse.data;
 
         // Load tontines
         const tontineResponse = await axios.get(`/api/agent/tontines`, {
@@ -409,12 +424,11 @@ export default {
         okVariant: 'warning',
       });
 
-      if (motif.value) {
+      if (motif) {
         try {
-          await axios.post(`/api/agent/tontines/${tontine.id}/demander-suppression`, null, {
+          await axios.post(`/api/tontines/${tontine.id}/demander-suppression`, null, {
             params: {
-              agentId: this.agentId,
-              motif: motif.value,
+              motif: motif,
             },
           });
 
@@ -428,6 +442,41 @@ export default {
         } catch (error) {
           console.error('Erreur demande suppression:', error);
           this.$bvToast.toast('Erreur lors de la demande de suppression', {
+            title: 'Erreur',
+            variant: 'danger',
+            solid: true,
+          });
+        }
+      }
+    },
+    async validerSuppressionDefinitive(tontine) {
+      const confirmed = await this.$bvModal.msgBoxConfirm(
+        `Êtes-vous sûr de vouloir confirmer la suppression définitive de "${tontine.nom}" ?\n\nATTENTION : Cette action est irréversible et supprimera toutes les données associées (transactions, adhésions, etc.).`,
+        {
+          title: 'Confirmation de suppression définitive',
+          okTitle: 'Confirmer la suppression',
+          cancelTitle: 'Annuler',
+          okVariant: 'danger',
+          footerClass: 'p-2',
+          hideHeaderClose: false,
+          centered: true,
+        },
+      );
+
+      if (confirmed) {
+        try {
+          await axios.post(`/api/tontines/${tontine.id}/valider-suppression-agent`);
+
+          this.$bvToast.toast('La tontine a été supprimée définitivement', {
+            title: 'Suppression effectuée',
+            variant: 'success',
+            solid: true,
+          });
+
+          await this.loadDashboardData();
+        } catch (error) {
+          console.error('Erreur validation suppression:', error);
+          this.$bvToast.toast('Erreur lors de la validation de la suppression', {
             title: 'Erreur',
             variant: 'danger',
             solid: true,
@@ -479,12 +528,14 @@ export default {
 
 .main-content {
   flex-grow: 1;
+  margin-left: 300px;
   padding: 2rem;
   background-color: #f5f7fa;
 }
 
 .dashboard-header {
   margin-bottom: 2rem;
+  margin-top: 0;
 }
 
 .dashboard-header h2 {

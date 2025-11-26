@@ -45,6 +45,50 @@ public class ClientDashboardResource {
     }
 
     /**
+     * {@code GET  /client/mes-tontines} : get all tontines for the current client.
+     *
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of tontines in body.
+     */
+    @GetMapping("/mes-tontines")
+    public ResponseEntity<?> getMesTontines() {
+        LOG.debug("REST request to get mes tontines for current client");
+        return ResponseEntity.ok(clientDashboardService.getMesTontines());
+    }
+
+    /**
+     * {@code GET  /client/tontines-disponibles} : get all available tontines for the current client.
+     *
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of available tontines in body.
+     */
+    @GetMapping("/tontines-disponibles")
+    public ResponseEntity<?> getTontinesDisponibles() {
+        LOG.debug("REST request to get tontines disponibles for current client");
+        return ResponseEntity.ok(clientDashboardService.getTontinesDisponibles());
+    }
+
+    /**
+     * {@code GET  /client/mes-demandes-adhesion} : get all demandes d'adhesion for the current client.
+     *
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of demandes in body.
+     */
+    @GetMapping("/mes-demandes-adhesion")
+    public ResponseEntity<?> getMesDemandesAdhesion() {
+        LOG.debug("REST request to get mes demandes adhesion for current client");
+        return ResponseEntity.ok(clientDashboardService.getMesDemandesAdhesion());
+    }
+
+    /**
+     * {@code GET  /client/mes-prets} : get all prets for the current client.
+     *
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of prets in body.
+     */
+    @GetMapping("/mes-prets")
+    public ResponseEntity<?> getMesPrets() {
+        LOG.debug("REST request to get mes prets for current client");
+        return ResponseEntity.ok(clientDashboardService.getMesPrets());
+    }
+
+    /**
      * {@code POST  /client/:clientId/tontines/:tontineId/demande-adhesion} : Create a demande d'adhésion for a tontine.
      *
      * @param clientId the ID of the client

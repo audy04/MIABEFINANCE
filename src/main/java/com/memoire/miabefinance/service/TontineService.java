@@ -1,6 +1,7 @@
 package com.memoire.miabefinance.service;
 
 import com.memoire.miabefinance.service.dto.TontineDTO;
+import java.util.List;
 import java.util.Optional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -65,4 +66,25 @@ public interface TontineService {
      * @return the list of entities.
      */
     Page<TontineDTO> search(String query, Pageable pageable);
+
+    /**
+     * Get all tontines with pending deletion requests.
+     *
+     * @return the list of tontines with pending deletion requests.
+     */
+    List<TontineDTO> findDemandesSuppressionEnAttente();
+
+    /**
+     * Get the history of all deletion requests.
+     *
+     * @return the list of all tontines with deletion requests.
+     */
+    List<TontineDTO> findHistoriqueSuppressionDemandes();
+
+    /**
+     * Get all tontines with approved deletion requests pending agent validation.
+     *
+     * @return the list of tontines with approved deletions.
+     */
+    List<TontineDTO> findSuppressionsApprouveesEnAttente();
 }

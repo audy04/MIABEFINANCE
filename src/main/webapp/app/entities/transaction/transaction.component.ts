@@ -4,10 +4,14 @@ import { useI18n } from 'vue-i18n';
 import TransactionService from './transaction.service';
 import { type ITransaction } from '@/shared/model/transaction.model';
 import { useAlertService } from '@/shared/alert/alert.service';
+import SidebarClient from '@/Sidebar/sidebar-client.vue';
 
 export default defineComponent({
   compatConfig: { MODE: 3 },
   name: 'Transaction',
+  components: {
+    SidebarClient,
+  },
   setup() {
     const { t: t$ } = useI18n();
     const transactionService = inject('transactionService', () => new TransactionService());

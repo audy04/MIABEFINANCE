@@ -69,4 +69,17 @@ public interface TontineRepository
         "where t.demandeSuppressionEnvoyee = :demandeEnvoyee"
     )
     List<Tontine> findByDemandeSuppressionEnvoyee(@Param("demandeEnvoyee") Boolean demandeEnvoyee);
+
+    @Query(
+        "select t from Tontine t " +
+        "left join fetch t.agence " +
+        "left join fetch t.clients " +
+        "left join fetch t.agentDemandeurSuppression " +
+        "left join fetch t.gerantValidateur " +
+        "where t.demandeSuppressionEnvoyee = :demandeEnvoyee and t.suppressionApprouvee = :suppressionApprouvee"
+    )
+    List<Tontine> findByDemandeSuppressionEnvoyeeAndSuppressionApprouvee(
+        @Param("demandeEnvoyee") Boolean demandeEnvoyee,
+        @Param("suppressionApprouvee") Boolean suppressionApprouvee
+    );
 }

@@ -38,6 +38,8 @@
     <include file="config/liquibase/changelog/20251119130000_add_garant_contact_fields.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20251120000000_modify_pret_columns_for_base64.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20251120130000_add_demande_suppression_fields.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251123000000_added_entity_HistoriqueSupression.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251123100000_add_montant_periodique_tontine.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
     <include file="config/liquibase/changelog/20250713185907_added_entity_constraints_Client.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250713220128_added_entity_constraints_Transaction.xml" relativeToChangelogFile="false"/>

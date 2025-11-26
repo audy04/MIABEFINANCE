@@ -3,149 +3,159 @@
     <SidebarAgent />
     <div class="content-container">
       <div v-if="pret" class="pret-details-container">
-        <!-- Header -->
-        <div class="card main-card mb-4">
-          <div class="card-header bg-primary text-white">
-            <div class="d-flex justify-content-between align-items-center">
-              <div class="d-flex align-items-center">
-                <button class="btn btn-light btn-sm mr-3" @click="previousState()">
-                  <font-awesome-icon icon="arrow-left" class="mr-1"></font-awesome-icon>
-                  Retour
-                </button>
-                <h2 class="mb-0">
-                  <font-awesome-icon icon="hand-holding-usd" class="mr-2"></font-awesome-icon>
-                  Détails de la demande de prêt
-                </h2>
+        <!-- Header Principal -->
+        <div class="page-header">
+          <div class="header-content">
+            <div class="header-left">
+              <button class="btn-back" @click="previousState()">
+                <font-awesome-icon icon="arrow-left" class="mr-2"></font-awesome-icon>
+                <span>Retour</span>
+              </button>
+              <div class="header-title">
+                <div class="title-icon">
+                  <font-awesome-icon icon="hand-holding-usd"></font-awesome-icon>
+                </div>
+                <h1>Détails de la demande de prêt</h1>
               </div>
-              <div>
-                <span
-                  class="badge badge-lg"
-                  :class="{
-                    'badge-warning': pret.statut === 'EN_ATTENTE',
-                    'badge-success': pret.statut === 'APPROUVE',
-                    'badge-danger': pret.statut === 'REJETE',
-                    'badge-info': pret.statut === 'EN_COURS',
-                    'badge-secondary': pret.statut === 'REMBOURSE',
-                  }"
-                >
-                  {{ t$('miabefinanceApp.StatutPret.' + pret.statut) }}
-                </span>
-              </div>
+            </div>
+            <div class="header-right">
+              <span
+                class="status-badge"
+                :class="{
+                  'status-warning': pret.statut === 'EN_ATTENTE',
+                  'status-success': pret.statut === 'APPROUVE',
+                  'status-danger': pret.statut === 'REJETE',
+                  'status-info': pret.statut === 'EN_COURS',
+                  'status-secondary': pret.statut === 'REMBOURSE',
+                }"
+              >
+                {{ t$('miabefinanceApp.StatutPret.' + pret.statut) }}
+              </span>
             </div>
           </div>
         </div>
 
         <!-- Message/Justification de l'agent -->
-        <div v-if="pret.justification" class="card main-card mb-4">
-          <div class="card-header bg-info text-white">
-            <h4 class="mb-0">
-              <font-awesome-icon icon="comment" class="mr-2"></font-awesome-icon>
-              {{ pret.statut === 'APPROUVE' ? 'Message de rendez-vous' : 'Justification du rejet' }}
-            </h4>
+        <div v-if="pret.justification" class="info-card mb-4">
+          <div class="section-header">
+            <div class="section-title">
+              <font-awesome-icon icon="comment" class="section-icon"></font-awesome-icon>
+              <h3>{{ pret.statut === 'APPROUVE' ? 'Message de rendez-vous' : 'Justification du rejet' }}</h3>
+            </div>
           </div>
-          <div class="card-body">
+          <div class="card-content">
             <p class="mb-0" style="white-space: pre-line">{{ pret.justification }}</p>
           </div>
         </div>
 
         <!-- Informations générales -->
-        <div class="card main-card mb-4">
-          <div class="card-header bg-light">
-            <h4 class="mb-0">
-              <font-awesome-icon icon="info-circle" class="mr-2"></font-awesome-icon>
-              Informations générales
-            </h4>
+        <div class="info-card mb-4">
+          <div class="section-header">
+            <div class="section-title">
+              <font-awesome-icon icon="info-circle" class="section-icon"></font-awesome-icon>
+              <h3>Informations générales</h3>
+            </div>
           </div>
-          <div class="card-body">
+          <div class="card-content">
             <div class="row">
               <div class="col-md-6">
-                <dl class="row">
-                  <dt class="col-sm-5">Référence :</dt>
-                  <dd class="col-sm-7">
-                    <strong>{{ pret.reference }}</strong>
-                  </dd>
-
-                  <dt class="col-sm-5">Montant demandé :</dt>
-                  <dd class="col-sm-7">
-                    <strong class="text-primary">{{ formatCurrency(pret.montant) }}</strong>
-                  </dd>
-
-                  <dt class="col-sm-5">Durée :</dt>
-                  <dd class="col-sm-7">{{ pret.duree }} mois</dd>
-
-                  <dt class="col-sm-5">Taux d'intérêt :</dt>
-                  <dd class="col-sm-7">{{ pret.tauxInteret }}%</dd>
-                </dl>
+                <div class="info-row">
+                  <span class="info-label">Référence :</span>
+                  <span class="info-value"
+                    ><strong>{{ pret.reference }}</strong></span
+                  >
+                </div>
+                <div class="info-row">
+                  <span class="info-label">Montant demandé :</span>
+                  <span class="info-value text-primary"
+                    ><strong>{{ formatCurrency(pret.montant) }}</strong></span
+                  >
+                </div>
+                <div class="info-row">
+                  <span class="info-label">Durée :</span>
+                  <span class="info-value">{{ pret.duree }} mois</span>
+                </div>
+                <div class="info-row">
+                  <span class="info-label">Taux d'intérêt :</span>
+                  <span class="info-value">{{ pret.tauxInteret }}%</span>
+                </div>
               </div>
               <div class="col-md-6">
-                <dl class="row">
-                  <dt class="col-sm-5">Date de demande :</dt>
-                  <dd class="col-sm-7">{{ formatDate(pret.datedemande) }}</dd>
-
-                  <dt class="col-sm-5">Date d'approbation :</dt>
-                  <dd class="col-sm-7">{{ formatDate(pret.dateApproval) }}</dd>
-
-                  <dt class="col-sm-5">Client :</dt>
-                  <dd class="col-sm-7">
-                    <router-link v-if="pret.client" :to="{ name: 'ClientView', params: { clientId: pret.client.id } }">
+                <div class="info-row">
+                  <span class="info-label">Date de demande :</span>
+                  <span class="info-value">{{ formatDate(pret.datedemande) }}</span>
+                </div>
+                <div class="info-row">
+                  <span class="info-label">Date d'approbation :</span>
+                  <span class="info-value">{{ formatDate(pret.dateApproval) }}</span>
+                </div>
+                <div class="info-row">
+                  <span class="info-label">Client :</span>
+                  <span class="info-value">
+                    <router-link v-if="pret.client" :to="{ name: 'ClientView', params: { clientId: pret.client.id } }" class="link-primary">
                       {{ pret.client.nom }} {{ pret.client.prenoms }}
                     </router-link>
-                  </dd>
-
-                  <dt class="col-sm-5">Agent :</dt>
-                  <dd class="col-sm-7">
-                    <router-link v-if="pret.agent" :to="{ name: 'AgentView', params: { agentId: pret.agent.id } }">
+                  </span>
+                </div>
+                <div class="info-row">
+                  <span class="info-label">Agent :</span>
+                  <span class="info-value">
+                    <router-link v-if="pret.agent" :to="{ name: 'AgentView', params: { agentId: pret.agent.id } }" class="link-primary">
                       {{ pret.agent.nom }} {{ pret.agent.prenoms }}
                     </router-link>
-                  </dd>
-                </dl>
+                  </span>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
         <!-- Raison et Garanties -->
-        <div class="card main-card mb-4">
-          <div class="card-header bg-light">
-            <h4 class="mb-0">
-              <font-awesome-icon icon="file-alt" class="mr-2"></font-awesome-icon>
-              Raison du prêt et garanties
-            </h4>
+        <div class="info-card mb-4">
+          <div class="section-header">
+            <div class="section-title">
+              <font-awesome-icon icon="file-alt" class="section-icon"></font-awesome-icon>
+              <h3>Raison du prêt et garanties</h3>
+            </div>
           </div>
-          <div class="card-body">
+          <div class="card-content">
             <div class="row">
               <div class="col-md-6">
-                <h5 class="text-muted mb-2">Raison du prêt :</h5>
-                <p class="border p-3 bg-light rounded">{{ pret.raison || 'Non spécifié' }}</p>
+                <div class="info-subsection">
+                  <h5 class="subsection-title">Raison du prêt :</h5>
+                  <p class="subsection-content">{{ pret.raison || 'Non spécifié' }}</p>
+                </div>
               </div>
               <div class="col-md-6">
-                <h5 class="text-muted mb-2">Garanties proposées :</h5>
-                <p class="border p-3 bg-light rounded">{{ pret.garanties || 'Non spécifié' }}</p>
+                <div class="info-subsection">
+                  <h5 class="subsection-title">Garanties proposées :</h5>
+                  <p class="subsection-content">{{ pret.garanties || 'Non spécifié' }}</p>
+                </div>
               </div>
             </div>
-            <div v-if="pret.planRemboursement" class="mt-3">
-              <h5 class="text-muted mb-2">Plan de remboursement :</h5>
-              <p class="border p-3 bg-light rounded">{{ pret.planRemboursement }}</p>
+            <div v-if="pret.planRemboursement" class="info-subsection mt-3">
+              <h5 class="subsection-title">Plan de remboursement :</h5>
+              <p class="subsection-content">{{ pret.planRemboursement }}</p>
             </div>
-            <div v-if="pret.collateral" class="mt-3">
-              <h5 class="text-muted mb-2">Collatéral :</h5>
-              <p class="border p-3 bg-light rounded">{{ pret.collateral }}</p>
+            <div v-if="pret.collateral" class="info-subsection mt-3">
+              <h5 class="subsection-title">Collatéral :</h5>
+              <p class="subsection-content">{{ pret.collateral }}</p>
             </div>
           </div>
         </div>
 
         <!-- Documents d'identité -->
-        <div class="card main-card mb-4">
-          <div class="card-header bg-light">
-            <h4 class="mb-0">
-              <font-awesome-icon icon="id-card" class="mr-2"></font-awesome-icon>
-              Documents d'identité
-            </h4>
+        <div class="info-card mb-4">
+          <div class="section-header">
+            <div class="section-title">
+              <font-awesome-icon icon="id-card" class="section-icon"></font-awesome-icon>
+              <h3>Documents d'identité</h3>
+            </div>
           </div>
-          <div class="card-body">
+          <div class="card-content">
             <div class="row">
               <div class="col-md-6" v-if="pret.pieceIdentite">
-                <h5 class="text-muted mb-3">Pièce d'identité</h5>
+                <h5 class="subsection-title mb-3">Pièce d'identité</h5>
                 <div class="document-preview">
                   <img
                     :src="pret.pieceIdentite"
@@ -157,7 +167,7 @@
                   />
                 </div>
                 <button
-                  class="btn btn-sm btn-outline-primary mt-2 w-100"
+                  class="btn-download mt-2 w-100"
                   @click="downloadDocument(pret.pieceIdentite, 'piece_identite_' + pret.reference + '.jpg')"
                 >
                   <font-awesome-icon icon="download" class="mr-1"></font-awesome-icon>
@@ -165,7 +175,7 @@
                 </button>
               </div>
               <div class="col-md-6" v-if="pret.photoIdentite">
-                <h5 class="text-muted mb-3">Photo d'identité</h5>
+                <h5 class="subsection-title mb-3">Photo d'identité</h5>
                 <div class="document-preview">
                   <img
                     :src="pret.photoIdentite"
@@ -177,7 +187,7 @@
                   />
                 </div>
                 <button
-                  class="btn btn-sm btn-outline-primary mt-2 w-100"
+                  class="btn-download mt-2 w-100"
                   @click="downloadDocument(pret.photoIdentite, 'photo_identite_' + pret.reference + '.jpg')"
                 >
                   <font-awesome-icon icon="download" class="mr-1"></font-awesome-icon>
@@ -193,44 +203,48 @@
         </div>
 
         <!-- Informations professionnelles -->
-        <div class="card main-card mb-4">
-          <div class="card-header bg-light">
-            <h4 class="mb-0">
-              <font-awesome-icon icon="briefcase" class="mr-2"></font-awesome-icon>
-              Informations professionnelles
-            </h4>
+        <div class="info-card mb-4">
+          <div class="section-header">
+            <div class="section-title">
+              <font-awesome-icon icon="briefcase" class="section-icon"></font-awesome-icon>
+              <h3>Informations professionnelles</h3>
+            </div>
           </div>
-          <div class="card-body">
+          <div class="card-content">
             <div class="row">
               <div class="col-md-6">
-                <dl class="row">
-                  <dt class="col-sm-5">Profession :</dt>
-                  <dd class="col-sm-7">{{ pret.profession || 'Non spécifié' }}</dd>
-
-                  <dt class="col-sm-5">Employeur :</dt>
-                  <dd class="col-sm-7">{{ pret.employeur || 'Non spécifié' }}</dd>
-
-                  <dt class="col-sm-5">Revenus mensuels :</dt>
-                  <dd class="col-sm-7">
+                <div class="info-row">
+                  <span class="info-label">Profession :</span>
+                  <span class="info-value">{{ pret.profession || 'Non spécifié' }}</span>
+                </div>
+                <div class="info-row">
+                  <span class="info-label">Employeur :</span>
+                  <span class="info-value">{{ pret.employeur || 'Non spécifié' }}</span>
+                </div>
+                <div class="info-row">
+                  <span class="info-label">Revenus mensuels :</span>
+                  <span class="info-value">
                     <strong v-if="pret.revenusMensuels" class="text-success">{{ formatCurrency(pret.revenusMensuels) }}</strong>
                     <span v-else>Non spécifié</span>
-                  </dd>
-                </dl>
+                  </span>
+                </div>
               </div>
               <div class="col-md-6">
-                <h5 class="text-muted mb-2">Autres revenus :</h5>
-                <p class="border p-3 bg-light rounded">{{ pret.autresRevenus || 'Non spécifié' }}</p>
+                <div class="info-subsection">
+                  <h5 class="subsection-title mb-2">Autres revenus :</h5>
+                  <p class="subsection-content">{{ pret.autresRevenus || 'Non spécifié' }}</p>
+                </div>
               </div>
             </div>
 
             <!-- Documents professionnels et de revenus -->
             <div class="row mt-3">
               <div class="col-md-6" v-if="pret.documentProfessionnel">
-                <h5 class="text-muted mb-3">Document professionnel</h5>
+                <h5 class="subsection-title mb-3">Document professionnel</h5>
                 <div v-if="isPDF(pret.documentProfessionnel)" class="pdf-preview border rounded p-4 text-center bg-light">
                   <font-awesome-icon icon="file-pdf" size="4x" class="text-danger mb-3"></font-awesome-icon>
                   <p class="mb-2">Document PDF</p>
-                  <button class="btn btn-sm btn-primary" @click="openPDFModal(pret.documentProfessionnel)">
+                  <button class="btn-primary-action" @click="openPDFModal(pret.documentProfessionnel)">
                     <font-awesome-icon icon="eye" class="mr-1"></font-awesome-icon>
                     Visualiser
                   </button>
@@ -246,7 +260,7 @@
                   />
                 </div>
                 <button
-                  class="btn btn-sm btn-outline-primary mt-2 w-100"
+                  class="btn-download mt-2 w-100"
                   @click="
                     downloadDocument(
                       pret.documentProfessionnel,
@@ -259,11 +273,11 @@
                 </button>
               </div>
               <div class="col-md-6" v-if="pret.documentsRevenus">
-                <h5 class="text-muted mb-3">Documents de revenus</h5>
+                <h5 class="subsection-title mb-3">Documents de revenus</h5>
                 <div v-if="isPDF(pret.documentsRevenus)" class="pdf-preview border rounded p-4 text-center bg-light">
                   <font-awesome-icon icon="file-pdf" size="4x" class="text-danger mb-3"></font-awesome-icon>
                   <p class="mb-2">Document PDF</p>
-                  <button class="btn btn-sm btn-primary" @click="openPDFModal(pret.documentsRevenus)">
+                  <button class="btn-primary-action" @click="openPDFModal(pret.documentsRevenus)">
                     <font-awesome-icon icon="eye" class="mr-1"></font-awesome-icon>
                     Visualiser
                   </button>
@@ -279,7 +293,7 @@
                   />
                 </div>
                 <button
-                  class="btn btn-sm btn-outline-primary mt-2 w-100"
+                  class="btn-download mt-2 w-100"
                   @click="
                     downloadDocument(
                       pret.documentsRevenus,
@@ -296,37 +310,39 @@
         </div>
 
         <!-- Garants -->
-        <div class="card main-card mb-4" v-if="pret.nomGarant1 || pret.nomGarant2">
-          <div class="card-header bg-light">
-            <h4 class="mb-0">
-              <font-awesome-icon icon="users" class="mr-2"></font-awesome-icon>
-              Informations sur les garants
-            </h4>
+        <div class="info-card mb-4" v-if="pret.nomGarant1 || pret.nomGarant2">
+          <div class="section-header">
+            <div class="section-title">
+              <font-awesome-icon icon="users" class="section-icon"></font-awesome-icon>
+              <h3>Informations sur les garants</h3>
+            </div>
           </div>
-          <div class="card-body">
+          <div class="card-content">
             <!-- Garant 1 -->
             <div v-if="pret.nomGarant1" class="garant-section mb-4">
-              <h5 class="text-primary mb-3">
+              <h5 class="garant-title mb-3">
                 <font-awesome-icon icon="user" class="mr-2"></font-awesome-icon>
                 Garant 1
               </h5>
               <div class="row">
                 <div class="col-md-6">
-                  <dl class="row">
-                    <dt class="col-sm-5">Nom :</dt>
-                    <dd class="col-sm-7">{{ pret.nomGarant1 }}</dd>
-
-                    <dt class="col-sm-5">Téléphone :</dt>
-                    <dd class="col-sm-7">{{ pret.telephoneGarant1 || 'Non spécifié' }}</dd>
-
-                    <dt class="col-sm-5">Email :</dt>
-                    <dd class="col-sm-7">{{ pret.emailGarant1 || 'Non spécifié' }}</dd>
-                  </dl>
+                  <div class="info-row">
+                    <span class="info-label">Nom :</span>
+                    <span class="info-value">{{ pret.nomGarant1 }}</span>
+                  </div>
+                  <div class="info-row">
+                    <span class="info-label">Téléphone :</span>
+                    <span class="info-value">{{ pret.telephoneGarant1 || 'Non spécifié' }}</span>
+                  </div>
+                  <div class="info-row">
+                    <span class="info-label">Email :</span>
+                    <span class="info-value">{{ pret.emailGarant1 || 'Non spécifié' }}</span>
+                  </div>
                 </div>
                 <div class="col-md-6">
                   <div class="row">
                     <div class="col-md-6" v-if="pret.photoGarant1">
-                      <h6 class="text-muted mb-2">Photo</h6>
+                      <h6 class="subsection-title mb-2">Photo</h6>
                       <img
                         :src="pret.photoGarant1"
                         alt="Photo garant 1"
@@ -336,14 +352,14 @@
                         style="cursor: pointer; max-height: 150px"
                       />
                       <button
-                        class="btn btn-sm btn-outline-primary mt-1 w-100"
+                        class="btn-download mt-1 w-100"
                         @click="downloadDocument(pret.photoGarant1, 'photo_garant1_' + pret.reference + '.jpg')"
                       >
                         <font-awesome-icon icon="download"></font-awesome-icon>
                       </button>
                     </div>
                     <div class="col-md-6" v-if="pret.cniGarant1">
-                      <h6 class="text-muted mb-2">CNI</h6>
+                      <h6 class="subsection-title mb-2">CNI</h6>
                       <img
                         :src="pret.cniGarant1"
                         alt="CNI garant 1"
@@ -353,7 +369,7 @@
                         style="cursor: pointer; max-height: 150px"
                       />
                       <button
-                        class="btn btn-sm btn-outline-primary mt-1 w-100"
+                        class="btn-download mt-1 w-100"
                         @click="downloadDocument(pret.cniGarant1, 'cni_garant1_' + pret.reference + '.jpg')"
                       >
                         <font-awesome-icon icon="download"></font-awesome-icon>
@@ -366,27 +382,29 @@
 
             <!-- Garant 2 -->
             <div v-if="pret.nomGarant2" class="garant-section">
-              <h5 class="text-primary mb-3">
+              <h5 class="garant-title mb-3">
                 <font-awesome-icon icon="user" class="mr-2"></font-awesome-icon>
                 Garant 2
               </h5>
               <div class="row">
                 <div class="col-md-6">
-                  <dl class="row">
-                    <dt class="col-sm-5">Nom :</dt>
-                    <dd class="col-sm-7">{{ pret.nomGarant2 }}</dd>
-
-                    <dt class="col-sm-5">Téléphone :</dt>
-                    <dd class="col-sm-7">{{ pret.telephoneGarant2 || 'Non spécifié' }}</dd>
-
-                    <dt class="col-sm-5">Email :</dt>
-                    <dd class="col-sm-7">{{ pret.emailGarant2 || 'Non spécifié' }}</dd>
-                  </dl>
+                  <div class="info-row">
+                    <span class="info-label">Nom :</span>
+                    <span class="info-value">{{ pret.nomGarant2 }}</span>
+                  </div>
+                  <div class="info-row">
+                    <span class="info-label">Téléphone :</span>
+                    <span class="info-value">{{ pret.telephoneGarant2 || 'Non spécifié' }}</span>
+                  </div>
+                  <div class="info-row">
+                    <span class="info-label">Email :</span>
+                    <span class="info-value">{{ pret.emailGarant2 || 'Non spécifié' }}</span>
+                  </div>
                 </div>
                 <div class="col-md-6">
                   <div class="row">
                     <div class="col-md-6" v-if="pret.photoGarant2">
-                      <h6 class="text-muted mb-2">Photo</h6>
+                      <h6 class="subsection-title mb-2">Photo</h6>
                       <img
                         :src="pret.photoGarant2"
                         alt="Photo garant 2"
@@ -396,14 +414,14 @@
                         style="cursor: pointer; max-height: 150px"
                       />
                       <button
-                        class="btn btn-sm btn-outline-primary mt-1 w-100"
+                        class="btn-download mt-1 w-100"
                         @click="downloadDocument(pret.photoGarant2, 'photo_garant2_' + pret.reference + '.jpg')"
                       >
                         <font-awesome-icon icon="download"></font-awesome-icon>
                       </button>
                     </div>
                     <div class="col-md-6" v-if="pret.cniGarant2">
-                      <h6 class="text-muted mb-2">CNI</h6>
+                      <h6 class="subsection-title mb-2">CNI</h6>
                       <img
                         :src="pret.cniGarant2"
                         alt="CNI garant 2"
@@ -413,7 +431,7 @@
                         style="cursor: pointer; max-height: 150px"
                       />
                       <button
-                        class="btn btn-sm btn-outline-primary mt-1 w-100"
+                        class="btn-download mt-1 w-100"
                         @click="downloadDocument(pret.cniGarant2, 'cni_garant2_' + pret.reference + '.jpg')"
                       >
                         <font-awesome-icon icon="download"></font-awesome-icon>
@@ -425,39 +443,36 @@
             </div>
 
             <!-- Engagement des garants -->
-            <div v-if="pret.engagementGarants" class="mt-4">
-              <h5 class="text-muted mb-2">Engagement des garants :</h5>
-              <p class="border p-3 bg-light rounded">{{ pret.engagementGarants }}</p>
+            <div v-if="pret.engagementGarants" class="info-subsection mt-4">
+              <h5 class="subsection-title mb-2">Engagement des garants :</h5>
+              <p class="subsection-content">{{ pret.engagementGarants }}</p>
             </div>
           </div>
         </div>
 
         <!-- Actions -->
-        <div class="card main-card">
-          <div class="card-body">
-            <div class="d-flex justify-content-between">
-              <button type="button" @click="previousState()" class="btn btn-secondary">
-                <font-awesome-icon icon="arrow-left"></font-awesome-icon>&nbsp;Retour
+        <div class="actions-footer">
+          <div class="footer-content">
+            <button type="button" @click="previousState()" class="btn-action-secondary">
+              <font-awesome-icon icon="arrow-left" class="mr-2"></font-awesome-icon>
+              <span>Retour</span>
+            </button>
+            <div class="footer-actions">
+              <!-- Les agents ne peuvent pas modifier, seulement approuver/rejeter -->
+              <router-link v-if="pret.id && !isAgent" :to="{ name: 'PretEdit', params: { pretId: pret.id } }" custom v-slot="{ navigate }">
+                <button @click="navigate" class="btn-action-primary mr-2">
+                  <font-awesome-icon icon="pencil-alt" class="mr-2"></font-awesome-icon>
+                  <span>Modifier</span>
+                </button>
+              </router-link>
+              <button v-if="pret.statut === 'EN_ATTENTE'" class="btn-action-success mr-2" @click="openApprovalModal">
+                <font-awesome-icon icon="check" class="mr-2"></font-awesome-icon>
+                <span>Approuver</span>
               </button>
-              <div>
-                <!-- Les agents ne peuvent pas modifier, seulement approuver/rejeter -->
-                <router-link
-                  v-if="pret.id && !isAgent"
-                  :to="{ name: 'PretEdit', params: { pretId: pret.id } }"
-                  custom
-                  v-slot="{ navigate }"
-                >
-                  <button @click="navigate" class="btn btn-primary mr-2">
-                    <font-awesome-icon icon="pencil-alt"></font-awesome-icon>&nbsp;Modifier
-                  </button>
-                </router-link>
-                <button v-if="pret.statut === 'EN_ATTENTE'" class="btn btn-success mr-2" @click="openApprovalModal">
-                  <font-awesome-icon icon="check"></font-awesome-icon>&nbsp;Approuver
-                </button>
-                <button v-if="pret.statut === 'EN_ATTENTE'" class="btn btn-danger" @click="openRejectModal">
-                  <font-awesome-icon icon="times"></font-awesome-icon>&nbsp;Rejeter
-                </button>
-              </div>
+              <button v-if="pret.statut === 'EN_ATTENTE'" class="btn-action-danger" @click="openRejectModal">
+                <font-awesome-icon icon="times" class="mr-2"></font-awesome-icon>
+                <span>Rejeter</span>
+              </button>
             </div>
           </div>
         </div>
@@ -535,53 +550,250 @@
 .page-container {
   display: flex;
   min-height: 100vh;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  position: relative;
 }
 
 .content-container {
   flex: 1;
-  padding: 20px;
-  background-color: #f8f9fa;
-}
-
-.main-card {
-  border-radius: 10px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  border: none;
-}
-
-.card-header {
-  border-radius: 10px 10px 0 0 !important;
-  padding: 15px 20px;
+  margin-left: 300px;
+  padding: 0;
+  min-height: 100vh;
+  width: calc(100% - 300px);
 }
 
 .pret-details-container {
   max-width: 1400px;
   margin: 0 auto;
+  padding-bottom: 2rem;
 }
 
-.badge-lg {
-  font-size: 1.1em;
-  padding: 8px 15px;
+/* Header Principal */
+.page-header {
+  background: linear-gradient(135deg, #0e2f45 0%, #1a4d6d 100%);
+  padding: 2rem 2.5rem;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  margin-top: 0;
 }
 
-dl {
-  margin-bottom: 0;
+.page-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(253, 152, 34, 0.1) 0%, transparent 70%);
 }
 
-dt {
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.btn-back {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 0.75rem 1.25rem;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.btn-back:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateX(-5px);
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.title-icon {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #fd9822 0%, #e6891e 100%);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(253, 152, 34, 0.3);
+}
+
+.title-icon svg {
+  font-size: 1.8rem;
+  color: white;
+}
+
+.header-title h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #fff 0%, #fd9822 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+}
+
+/* Status Badge */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
   font-weight: 600;
-  color: #6c757d;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-dd {
+.status-warning {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  color: white;
+}
+
+.status-success {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+}
+
+.status-danger {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+}
+
+.status-info {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: white;
+}
+
+.status-secondary {
+  background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+  color: white;
+}
+
+/* Info Cards */
+.info-card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+  margin: 2rem 2.5rem 0 2.5rem;
+}
+
+.section-header {
+  background: linear-gradient(135deg, rgba(14, 47, 69, 0.05) 0%, rgba(26, 77, 109, 0.05) 100%);
+  padding: 1.5rem 2rem;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.section-icon {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #fd9822 0%, #e6891e 100%);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.2rem;
+}
+
+.section-title h3 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #0e2f45;
+}
+
+.card-content {
+  padding: 2rem;
+}
+
+/* Info Rows */
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-weight: 600;
+  color: #64748b;
+  font-size: 0.95rem;
+  min-width: 150px;
+}
+
+.info-value {
+  flex: 1;
+  color: #0e2f45;
+  font-size: 1rem;
+  text-align: right;
+}
+
+/* Subsections */
+.info-subsection {
+  margin-bottom: 1.5rem;
+}
+
+.subsection-title {
+  font-weight: 600;
+  color: #64748b;
+  font-size: 1rem;
   margin-bottom: 0.5rem;
 }
 
+.subsection-content {
+  background: #f8f9fa;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1rem;
+  color: #334155;
+  margin: 0;
+}
+
+/* Document Preview */
 .document-preview {
   position: relative;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: 12px;
   background-color: #f8f9fa;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .document-preview img {
@@ -594,34 +806,252 @@ dd {
   transform: scale(1.05);
 }
 
-.garant-section {
-  border: 1px solid #dee2e6;
-  border-radius: 8px;
-  padding: 20px;
-  background-color: #fafafa;
-}
-
 .img-thumbnail {
-  border: 2px solid #dee2e6;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
   transition: all 0.3s ease;
 }
 
 .img-thumbnail:hover {
-  border-color: #007bff;
-  box-shadow: 0 4px 8px rgba(0, 123, 255, 0.2);
+  border-color: #fd9822;
+  box-shadow: 0 4px 12px rgba(253, 152, 34, 0.3);
+}
+
+/* Garants Section */
+.garant-section {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #fafafa 0%, #f8f9fa 100%);
+}
+
+.garant-title {
+  color: #1a4d6d;
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+/* Buttons */
+.btn-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: linear-gradient(135deg, #1a4d6d 0%, #0e2f45 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.btn-download:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(26, 77, 109, 0.3);
+}
+
+.btn-primary-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: linear-gradient(135deg, #fd9822 0%, #e6891e 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.btn-primary-action:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(253, 152, 34, 0.3);
+}
+
+/* Actions Footer */
+.actions-footer {
+  background: white;
+  border-top: 2px solid #e2e8f0;
+  padding: 1.5rem 2.5rem;
+  margin-top: 2rem;
+  box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.footer-actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.btn-action-secondary,
+.btn-action-primary,
+.btn-action-success,
+.btn-action-danger {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  font-size: 1rem;
+}
+
+.btn-action-secondary {
+  background: #f1f5f9;
+  color: #64748b;
+  border: 2px solid #e5e7eb;
+}
+
+.btn-action-secondary:hover {
+  background: #e5e7eb;
+  color: #334155;
+}
+
+.btn-action-primary {
+  background: linear-gradient(135deg, #fd9822 0%, #e6891e 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(253, 152, 34, 0.3);
+}
+
+.btn-action-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(253, 152, 34, 0.4);
+}
+
+.btn-action-success {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.btn-action-success:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.4);
+}
+
+.btn-action-danger {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.btn-action-danger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(239, 68, 68, 0.4);
+}
+
+/* Links */
+.link-primary {
+  color: #1a4d6d;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.link-primary:hover {
+  color: #fd9822;
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .content-container {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .page-header,
+  .info-card {
+    margin-left: 1.5rem;
+    margin-right: 1.5rem;
+  }
+
+  .actions-footer {
+    padding: 1.5rem;
+  }
 }
 
 @media (max-width: 768px) {
-  .content-container {
-    padding: 15px;
+  .page-header {
+    padding: 1.5rem;
+    margin-left: 1rem;
+    margin-right: 1rem;
   }
 
-  .pret-details-container {
-    padding: 0;
+  .header-content {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: stretch;
+  }
+
+  .header-left {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .header-title h1 {
+    font-size: 1.5rem;
+  }
+
+  .info-card {
+    margin: 1rem;
+  }
+
+  .card-content {
+    padding: 1.5rem;
+  }
+
+  .section-header {
+    padding: 1rem;
+  }
+
+  .info-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .info-value {
+    text-align: left;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .footer-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .btn-action-secondary,
+  .btn-action-primary,
+  .btn-action-success,
+  .btn-action-danger {
+    width: 100%;
+    justify-content: center;
   }
 
   .col-md-6 {
-    margin-bottom: 15px;
+    margin-bottom: 1rem;
   }
 }
 </style>

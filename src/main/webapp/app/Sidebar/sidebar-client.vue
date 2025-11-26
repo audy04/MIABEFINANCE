@@ -1,42 +1,665 @@
-<!-- src/components/sidebar/sidebar-client.vue -->
 <template>
-  <div class="sidebar">
-    <ul>
-      <li><router-link to="/dashboard-client">Accueil</router-link></li>
-      <li><router-link to="/tontine">Voir les tontines</router-link></li>
-      <li><router-link to="/pret/new">Demander un prêt</router-link></li>
-      <li><router-link to="/transaction">Mes transactions</router-link></li>
-      <li><router-link to="/account/settings">Paramètres</router-link></li>
-    </ul>
+  <div class="sidebar-client">
+    <!-- Header avec effet de profondeur -->
+    <div class="sidebar-header">
+      <div class="logo-section">
+        <div class="logo-icon">
+          <i class="bi bi-person-circle"></i>
+        </div>
+        <div class="logo-text">
+          <h3>MIABEFINANCE</h3>
+          <p>Gestion financière</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu principal -->
+    <div class="sidebar-menu">
+      <!-- Dashboard -->
+      <div class="menu-section">
+        <router-link to="/dashboard-client" class="menu-item main-item">
+          <div class="menu-icon">
+            <i class="bi bi-house-door-fill"></i>
+          </div>
+          <span class="menu-text">Tableau de bord</span>
+          <div class="active-indicator"></div>
+        </router-link>
+      </div>
+
+      <!-- Mes Tontines -->
+      <div class="menu-section">
+        <div class="section-title" @click="toggleSection('tontines')">
+          <div class="menu-icon">
+            <i class="bi bi-cash-stack"></i>
+          </div>
+          <span class="menu-text">Mes Tontines</span>
+          <div class="section-controls">
+            <div class="count-badge" v-if="tontinesCount > 0">{{ tontinesCount }}</div>
+            <i class="bi toggle-icon" :class="openSections.tontines ? 'bi-chevron-up' : 'bi-chevron-down'"></i>
+          </div>
+        </div>
+        <transition name="slide">
+          <div v-show="openSections.tontines" class="submenu">
+            <router-link to="/mes-tontines" class="menu-item">
+              <div class="submenu-icon">
+                <div class="dot"></div>
+              </div>
+              <span class="menu-text">Mes tontines</span>
+              <span v-if="tontinesCount > 0" class="notification-badge">{{ tontinesCount }}</span>
+            </router-link>
+            <router-link to="/tontines-disponibles" class="menu-item">
+              <div class="submenu-icon">
+                <div class="dot"></div>
+              </div>
+              <span class="menu-text">Tontines disponibles</span>
+            </router-link>
+            <router-link to="/mes-demandes-adhesion" class="menu-item">
+              <div class="submenu-icon">
+                <div class="dot"></div>
+              </div>
+              <span class="menu-text">Mes demandes</span>
+              <span v-if="demandesEnAttenteCount > 0" class="notification-badge warning">{{ demandesEnAttenteCount }}</span>
+            </router-link>
+          </div>
+        </transition>
+      </div>
+
+      <!-- Mes Prêts -->
+      <div class="menu-section">
+        <div class="section-title" @click="toggleSection('prets')">
+          <div class="menu-icon">
+            <i class="bi bi-wallet2"></i>
+          </div>
+          <span class="menu-text">Prêts & Finance</span>
+          <div class="section-controls">
+            <div class="count-badge" v-if="pretsCount > 0">{{ pretsCount }}</div>
+            <i class="bi toggle-icon" :class="openSections.prets ? 'bi-chevron-up' : 'bi-chevron-down'"></i>
+          </div>
+        </div>
+        <transition name="slide">
+          <div v-show="openSections.prets" class="submenu">
+            <router-link to="/mes-prets" class="menu-item">
+              <div class="submenu-icon">
+                <div class="dot"></div>
+              </div>
+              <span class="menu-text">Mes prêts</span>
+              <span v-if="pretsCount > 0" class="notification-badge">{{ pretsCount }}</span>
+            </router-link>
+            <router-link to="/pret/new" class="menu-item highlight">
+              <div class="submenu-icon">
+                <div class="dot highlight"></div>
+              </div>
+              <span class="menu-text">Nouvelle demande</span>
+              <i class="bi bi-plus-circle"></i>
+            </router-link>
+          </div>
+        </transition>
+      </div>
+
+      <!-- Mes Transactions -->
+      <div class="menu-section">
+        <div class="section-title" @click="toggleSection('transactions')">
+          <div class="menu-icon">
+            <i class="bi bi-arrow-left-right"></i>
+          </div>
+          <span class="menu-text">Transactions</span>
+          <i class="bi toggle-icon" :class="openSections.transactions ? 'bi-chevron-up' : 'bi-chevron-down'"></i>
+        </div>
+        <transition name="slide">
+          <div v-show="openSections.transactions" class="submenu">
+            <router-link to="/transaction" class="menu-item">
+              <div class="submenu-icon">
+                <div class="dot"></div>
+              </div>
+              <span class="menu-text">Historique complet</span>
+            </router-link>
+            <router-link to="/transaction?type=depot" class="menu-item">
+              <div class="submenu-icon">
+                <div class="dot"></div>
+              </div>
+              <span class="menu-text">Dépôts</span>
+            </router-link>
+            <router-link to="/transaction?type=retrait" class="menu-item">
+              <div class="submenu-icon">
+                <div class="dot"></div>
+              </div>
+              <span class="menu-text">Retraits</span>
+            </router-link>
+          </div>
+        </transition>
+      </div>
+
+      <!-- Mon Compte -->
+      <div class="menu-section">
+        <div class="section-title" @click="toggleSection('settings')">
+          <div class="menu-icon">
+            <i class="bi bi-person-gear"></i>
+          </div>
+          <span class="menu-text">Mon Compte</span>
+          <i class="bi toggle-icon" :class="openSections.settings ? 'bi-chevron-up' : 'bi-chevron-down'"></i>
+        </div>
+        <transition name="slide">
+          <div v-show="openSections.settings" class="submenu">
+            <router-link to="/account/settings" class="menu-item">
+              <div class="submenu-icon">
+                <div class="dot"></div>
+              </div>
+              <span class="menu-text">Paramètres</span>
+            </router-link>
+            <router-link to="/account/password" class="menu-item">
+              <div class="submenu-icon">
+                <div class="dot"></div>
+              </div>
+              <span class="menu-text">Sécurité</span>
+            </router-link>
+          </div>
+        </transition>
+      </div>
+    </div>
+
+    <!-- Footer utilisateur -->
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar">
+          <i class="bi bi-person-circle"></i>
+        </div>
+        <div class="user-info">
+          <span class="user-name">{{ currentUser }}</span>
+          <span class="user-status">En ligne</span>
+        </div>
+        <div class="user-actions">
+          <i class="bi bi-box-arrow-right logout-icon" title="Déconnexion"></i>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-// Logic for active menu can be added here if needed
+import { ref, reactive, onMounted } from 'vue';
+import axios from 'axios';
+
+const currentUser = ref('Client');
+const tontinesCount = ref(0);
+const pretsCount = ref(0);
+const demandesEnAttenteCount = ref(0);
+
+const openSections = reactive({
+  tontines: true,
+  prets: true,
+  transactions: false,
+  settings: false,
+});
+
+const toggleSection = (section: string) => {
+  openSections[section] = !openSections[section];
+};
+
+const loadClientInfo = async () => {
+  try {
+    const response = await axios.get('/api/client/dashboard');
+    const data = response.data;
+
+    if (data) {
+      // Formater le nom complet du client
+      currentUser.value = `${data.prenoms || ''} ${data.nom || ''}`.trim() || 'Client';
+
+      // Mettre à jour les compteurs
+      tontinesCount.value = data.nombreTontinesInscrit || 0;
+      pretsCount.value = data.mesPrets?.length || 0;
+      demandesEnAttenteCount.value = data.nombreDemandesEnAttente || 0;
+    }
+  } catch (error) {
+    console.error('Erreur lors du chargement des informations client:', error);
+    currentUser.value = 'Client';
+  }
+};
+
+onMounted(() => {
+  loadClientInfo();
+});
 </script>
 
 <style scoped>
-.sidebar {
-  width: 200px;
-  background-color: #0e2f45;
+.sidebar-client {
+  width: 300px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0e2f45 0%, #1a4d6d 50%, #0e2f45 100%);
   color: white;
-  padding: 1rem;
-  height: 150vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow:
+    4px 0 20px rgba(0, 0, 0, 0.3),
+    inset -1px 0 0 rgba(255, 255, 255, 0.1);
+  position: fixed;
+  left: 0;
+  top: 0;
+  overflow-y: auto;
+  z-index: 1000;
+  font-family: 'Segoe UI', system-ui, sans-serif;
 }
-.sidebar ul {
-  list-style: none;
-  padding: 0;
+
+/* Header */
+.sidebar-header {
+  padding: 2rem 1.5rem 1.5rem;
+  background: linear-gradient(135deg, rgba(253, 152, 34, 0.1) 0%, transparent 100%);
+  border-bottom: 1px solid rgba(253, 152, 34, 0.2);
+  position: relative;
+  overflow: hidden;
 }
-.sidebar li {
-  margin-bottom: 1rem;
+
+.sidebar-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #fd9822, transparent);
 }
-.sidebar a {
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo-icon {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #fd9822 0%, #e6891e 100%);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(253, 152, 34, 0.3);
+}
+
+.logo-icon i {
+  font-size: 1.8rem;
   color: white;
+}
+
+.logo-text h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #fff 0%, #fd9822 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.logo-text p {
+  margin: 0.2rem 0 0 0;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 400;
+}
+
+/* Menu */
+.sidebar-menu {
+  flex: 1;
+  padding: 1.5rem 0;
+  overflow-y: auto;
+}
+
+.menu-section {
+  margin-bottom: 0.5rem;
+  padding: 0 0.5rem;
+}
+
+/* Section Titles */
+.section-title {
+  padding: 1rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 12px;
+  margin: 0.2rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #fd9822;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.section-title:hover::before {
+  opacity: 1;
+}
+
+.section-title:hover {
+  background: rgba(253, 152, 34, 0.1);
+  transform: translateX(4px);
+}
+
+.menu-icon {
+  width: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.menu-icon i {
+  font-size: 1.1rem;
+  color: #fd9822;
+}
+
+.menu-text {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  flex: 1;
+}
+
+.section-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.count-badge {
+  background: #fd9822;
+  color: white;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  min-width: 20px;
+  text-align: center;
+}
+
+.toggle-icon {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.6);
+  transition: transform 0.3s ease;
+}
+
+/* Menu Items */
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.9rem 1rem 0.9rem 2.5rem;
+  color: rgba(255, 255, 255, 0.8);
   text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 10px;
+  margin: 0.1rem 0;
+  position: relative;
+  overflow: hidden;
 }
-.sidebar a.router-link-exact-active {
-  font-weight: bold;
-  border-left: 4px solid #fd9822;
-  padding-left: 0.5rem;
+
+.menu-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #fd9822;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.menu-item:hover {
+  background: rgba(253, 152, 34, 0.08);
+  color: white;
+  transform: translateX(4px);
+}
+
+.menu-item:hover::before {
+  opacity: 1;
+}
+
+.menu-item.router-link-exact-active,
+.menu-item.router-link-active {
+  background: rgba(253, 152, 34, 0.15);
+  color: white;
+  font-weight: 600;
+}
+
+.menu-item.router-link-exact-active::before,
+.menu-item.router-link-active::before {
+  opacity: 1;
+}
+
+.menu-item.highlight {
+  background: rgba(253, 152, 34, 0.2);
+  color: #fd9822;
+  font-weight: 600;
+}
+
+.menu-item.highlight:hover {
+  background: rgba(253, 152, 34, 0.3);
+}
+
+/* Submenu Icons */
+.submenu-icon {
+  width: 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.dot.highlight {
+  background: #fd9822;
+}
+
+.menu-item:hover .dot {
+  background: #fd9822;
+  transform: scale(1.2);
+}
+
+/* Badges */
+.notification-badge {
+  background: #17a2b8;
+  color: white;
+  padding: 0.2rem 0.5rem;
+  border-radius: 10px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  min-width: 20px;
+  text-align: center;
+}
+
+.notification-badge.warning {
+  background: #ffc107;
+  color: #000;
+}
+
+/* Main Items */
+.main-item {
+  padding: 1rem 1.2rem;
+  margin: 0.5rem 0;
+  background: rgba(253, 152, 34, 0.05);
+  border: 1px solid rgba(253, 152, 34, 0.1);
+}
+
+.main-item .menu-icon i {
+  color: #fd9822;
+}
+
+.active-indicator {
+  width: 6px;
+  height: 6px;
+  background: #fd9822;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.menu-item.router-link-exact-active .active-indicator {
+  opacity: 1;
+}
+
+/* Footer */
+.sidebar-footer {
+  padding: 1.5rem;
+  background: rgba(0, 0, 0, 0.2);
+  border-top: 1px solid rgba(253, 152, 34, 0.2);
+}
+
+.user-card {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.user-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(253, 152, 34, 0.3);
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #fd9822 0%, #e6891e 100%);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-avatar i {
+  font-size: 1.5rem;
+  color: white;
+}
+
+.user-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: white;
+}
+
+.user-status {
+  font-size: 0.75rem;
+  color: #17a2b8;
+  font-weight: 500;
+}
+
+.logout-icon {
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.logout-icon:hover {
+  color: #fd9822;
+  background: rgba(253, 152, 34, 0.1);
+}
+
+/* Animations */
+.slide-enter-active,
+.slide-leave-active {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.slide-enter-from {
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.slide-enter-to {
+  max-height: 500px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.slide-leave-from {
+  max-height: 500px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.slide-leave-to {
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+/* Scrollbar */
+.sidebar-client::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-client::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+.sidebar-client::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #fd9822 0%, #e6891e 100%);
+  border-radius: 3px;
+}
+
+.sidebar-client::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #e6891e 0%, #fd9822 100%);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar-client {
+    width: 80px;
+  }
+
+  .logo-text,
+  .menu-text,
+  .section-controls .count-badge,
+  .user-info,
+  .user-actions {
+    display: none;
+  }
+
+  .menu-item {
+    justify-content: center;
+    padding: 1rem 0;
+  }
+
+  .section-title {
+    justify-content: center;
+    padding: 1rem 0.5rem;
+  }
+
+  .submenu .menu-item {
+    padding: 0.8rem 0;
+  }
+
+  .user-card {
+    justify-content: center;
+    padding: 0.8rem;
+  }
 }
 </style>

@@ -59,6 +59,8 @@ public class TontineDTO implements Serializable {
     private LocalDate dateTraitementSuppression;
     private String motifRefusSuppression;
     private AgentDTO agentDemandeurSuppression;
+    private GerantDTO gerantValidateur;
+    private BigDecimal montantPeriodique;
 
     public Long getId() {
         return id;
@@ -210,6 +212,22 @@ public class TontineDTO implements Serializable {
 
     public void setAgentDemandeurSuppression(AgentDTO agentDemandeurSuppression) {
         this.agentDemandeurSuppression = agentDemandeurSuppression;
+    }
+
+    public GerantDTO getGerantValidateur() {
+        return gerantValidateur;
+    }
+
+    public void setGerantValidateur(GerantDTO gerantValidateur) {
+        this.gerantValidateur = gerantValidateur;
+    }
+
+    public BigDecimal getMontantPeriodique() {
+        return montantPeriodique;
+    }
+
+    public void setMontantPeriodique(BigDecimal montantPeriodique) {
+        this.montantPeriodique = montantPeriodique;
     }
 
     @Override

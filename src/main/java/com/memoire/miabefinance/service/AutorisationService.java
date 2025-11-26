@@ -80,7 +80,7 @@ public class AutorisationService {
         // Le gÃ©rant peut toujours supprimer aprÃ¨s approbation de la demande
         if (SecurityUtils.hasCurrentUserThisAuthority(AuthoritiesConstants.GERANT)) {
             List<DemandeSuppression> demandesApprouvees = demandeSuppressionRepository
-                .findByTontineId(tontineId)
+                .findByEntiteId(tontineId)
                 .stream()
                 .filter(d -> d.getStatut() == com.memoire.miabefinance.domain.enumeration.StatutDemandeSuppression.APPROUVEE)
                 .toList();

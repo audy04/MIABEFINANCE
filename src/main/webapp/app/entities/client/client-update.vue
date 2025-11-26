@@ -421,15 +421,7 @@ export default defineComponent({
   background-color: #e4ecf5;
 }
 
-.sidebar {
-  flex: 0 0 250px;
-  background-color: #2c3e50;
-  color: white;
-  height: 100vh;
-  position: sticky;
-  top: 0;
-  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
-}
+/* Sidebar styles are defined in the SidebarAgent component */
 
 .main-content {
   flex: 1;

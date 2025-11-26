@@ -25,13 +25,17 @@ const Pret = () => import('@/entities/pret/pret.vue');
 const PretUpdate = () => import('@/entities/pret/pret-update.vue');
 const PretDetails = () => import('@/entities/pret/pret-details.vue');
 const PretDetailsClient = () => import('@/entities/pret/pret-details-client.vue');
+const MesPretsClient = () => import('@/entities/pret/mes-prets-client.vue');
 
 const Tontine = () => import('@/entities/tontine/tontine.vue');
 const TontineUpdate = () => import('@/entities/tontine/tontine-update.vue');
 const TontineDetails = () => import('@/entities/tontine/tontine-details.vue');
+const MesTontinesClient = () => import('@/entities/tontine/mes-tontines-client.vue');
+const TontinesDisponiblesClient = () => import('@/entities/tontine/tontines-disponibles-client.vue');
 
 const DemandeAdhesion = () => import('@/entities/demande-adhesion/demande-adhesion.vue');
 const DemandeAdhesionDetails = () => import('@/entities/demande-adhesion/demande-adhesion-details.vue');
+const MesDemandesAdhesionClient = () => import('@/entities/demande-adhesion/mes-demandes-adhesion-client.vue');
 
 const DemandesSuppressionGerant = () => import('@/entities/demandes-suppression/demandes-suppression-gerant.vue');
 
@@ -69,7 +73,7 @@ export default {
       path: 'client',
       name: 'Client',
       component: Client,
-      meta: { authorities: [Authority.AGENT] },
+      meta: { authorities: [Authority.AGENT, Authority.GERANT] },
     },
     {
       path: 'client/new',
@@ -87,7 +91,7 @@ export default {
       path: 'client/:clientId/view',
       name: 'ClientView',
       component: ClientDetails,
-      meta: { authorities: [Authority.AGENT] },
+      meta: { authorities: [Authority.AGENT, Authority.GERANT] },
     },
     {
       path: 'agent',
@@ -192,10 +196,16 @@ export default {
       meta: { authorities: [Authority.CLIENT] },
     },
     {
+      path: 'mes-prets',
+      name: 'MesPretsClient',
+      component: MesPretsClient,
+      meta: { authorities: [Authority.CLIENT] },
+    },
+    {
       path: 'tontine',
       name: 'Tontine',
       component: Tontine,
-      meta: { authorities: [Authority.AGENT] },
+      meta: { authorities: [Authority.AGENT, Authority.GERANT] },
     },
     {
       path: 'tontine/new',
@@ -213,6 +223,18 @@ export default {
       path: 'tontine/:tontineId/view',
       name: 'TontineView',
       component: TontineDetails,
+      meta: { authorities: [Authority.CLIENT, Authority.GERANT] },
+    },
+    {
+      path: 'mes-tontines',
+      name: 'MesTontinesClient',
+      component: MesTontinesClient,
+      meta: { authorities: [Authority.CLIENT] },
+    },
+    {
+      path: 'tontines-disponibles',
+      name: 'TontinesDisponiblesClient',
+      component: TontinesDisponiblesClient,
       meta: { authorities: [Authority.CLIENT] },
     },
     {
@@ -226,6 +248,12 @@ export default {
       name: 'DemandeAdhesionView',
       component: DemandeAdhesionDetails,
       meta: { authorities: [Authority.AGENT, Authority.GERANT] },
+    },
+    {
+      path: 'mes-demandes-adhesion',
+      name: 'MesDemandesAdhesionClient',
+      component: MesDemandesAdhesionClient,
+      meta: { authorities: [Authority.CLIENT] },
     },
     {
       path: 'demandes-suppression',

@@ -6,6 +6,7 @@ import TontineService from './tontine.service';
 import { type ITontine } from '@/shared/model/tontine.model';
 import { useAlertService } from '@/shared/alert/alert.service';
 import SidebarAgent from '@/Sidebar/sidebar-agent.vue';
+import SidebarClient from '@/Sidebar/sidebar-client.vue';
 import { useStore } from '@/store';
 
 export default defineComponent({
@@ -13,6 +14,7 @@ export default defineComponent({
   name: 'TontineDetails',
   components: {
     SidebarAgent,
+    SidebarClient,
   },
   setup() {
     const tontineService = inject('tontineService', () => new TontineService());

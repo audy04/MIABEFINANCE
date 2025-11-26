@@ -15,10 +15,14 @@ import { type IAgent } from '@/shared/model/agent.model';
 import { type IPret, Pret } from '@/shared/model/pret.model';
 import { StatutPret } from '@/shared/model/enumerations/statut-pret.model';
 import { useStore } from '@/store';
+import SidebarClient from '@/Sidebar/sidebar-client.vue';
 
 export default defineComponent({
   compatConfig: { MODE: 3 },
   name: 'PretUpdate',
+  components: {
+    SidebarClient,
+  },
   setup() {
     const pretService = inject('pretService', () => new PretService());
     const alertService = inject('alertService', () => useAlertService(), true);

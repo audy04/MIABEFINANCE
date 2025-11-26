@@ -20,15 +20,16 @@
         <login-form @authentication-success="handleAuthSuccess"></login-form>
       </b-modal>
 
-      <jhi-footer></jhi-footer>
+      <jhi-footer v-if="isHomePage"></jhi-footer>
     </div>
   </div>
 </template>
 
 <script lang="ts">
-import { defineComponent, provide, ref, onMounted } from 'vue';
+import { defineComponent, provide, ref, onMounted, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { storeToRefs } from 'pinia';
+import { useRoute } from 'vue-router';
 
 import { useLoginModal } from '@/account/login-modal';
 import { useAccountStore } from '@/shared/config/store/account-store';
@@ -53,12 +54,18 @@ export default defineComponent({
     const { loginModalOpen } = storeToRefs(useLoginModal());
     const sidebarCollapsed = ref(false);
     const alertService = useAlertService();
+    const route = useRoute();
 
     provide('alertService', alertService);
 
     const handleAuthSuccess = () => {
       accountStore.fetchAccount();
     };
+
+    // Vérifier si on est sur la page d'accueil
+    const isHomePage = computed(() => {
+      return route.name === 'Home' || route.path === '/' || route.path === '/home';
+    });
 
     onMounted(async () => {
       try {
@@ -73,6 +80,7 @@ export default defineComponent({
       loginModalOpen,
       sidebarCollapsed,
       handleAuthSuccess,
+      isHomePage,
       t$: useI18n().t,
     };
   },
@@ -88,7 +96,7 @@ export default defineComponent({
 
 #app-header {
   position: relative;
-  z-index: 1000;
+  z-index: 999;
 }
 
 .container-fluid {

@@ -1,5 +1,6 @@
 <template>
   <div class="rapports-container">
+    <SidebarAgent />
     <div class="content-wrapper">
       <div class="page-header">
         <h2><font-awesome-icon icon="chart-bar" class="mr-2"></font-awesome-icon>Génération de Rapports</h2>
@@ -163,9 +164,13 @@
 
 <script>
 import axios from 'axios';
+import SidebarAgent from '@/Sidebar/sidebar-agent.vue';
 
 export default {
   name: 'Rapport',
+  components: {
+    SidebarAgent,
+  },
   data() {
     return {
       // Agent report
@@ -382,14 +387,17 @@ export default {
 
 <style scoped>
 .rapports-container {
+  display: flex;
   min-height: 100vh;
   background-color: #f5f7fa;
-  padding: 2rem;
 }
 
 .content-wrapper {
-  max-width: 1200px;
-  margin: 0 auto;
+  flex: 1;
+  margin-left: 300px;
+  padding: 2rem;
+  max-width: 1400px;
+  width: calc(100% - 300px);
 }
 
 .page-header {

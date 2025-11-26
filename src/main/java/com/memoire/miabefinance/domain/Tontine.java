@@ -51,6 +51,9 @@ public class Tontine implements Serializable {
     @Column(name = "montant_cotisation", precision = 21, scale = 2, nullable = false)
     private BigDecimal montantCotisation;
 
+    @Column(name = "montant_periodique", precision = 21, scale = 2)
+    private BigDecimal montantPeriodique;
+
     @NotNull
     @Enumerated(EnumType.STRING)
     @Column(name = "frequence", nullable = false)
@@ -120,6 +123,10 @@ public class Tontine implements Serializable {
     @JsonIgnoreProperties(value = { "user", "agence", "prets", "clients" }, allowSetters = true)
     private Agent agentDemandeurSuppression;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JsonIgnoreProperties(value = { "user", "agence" }, allowSetters = true)
+    private Gerant gerantValidateur;
+
     // jhipster-needle-entity-add-field - JHipster will add fields here
 
     public Long getId() {
@@ -185,6 +192,19 @@ public class Tontine implements Serializable {
 
     public void setMontantCotisation(BigDecimal montantCotisation) {
         this.montantCotisation = montantCotisation;
+    }
+
+    public BigDecimal getMontantPeriodique() {
+        return this.montantPeriodique;
+    }
+
+    public Tontine montantPeriodique(BigDecimal montantPeriodique) {
+        this.setMontantPeriodique(montantPeriodique);
+        return this;
+    }
+
+    public void setMontantPeriodique(BigDecimal montantPeriodique) {
+        this.montantPeriodique = montantPeriodique;
     }
 
     public Frequence getFrequence() {
@@ -394,6 +414,14 @@ public class Tontine implements Serializable {
 
     public void setAgentDemandeurSuppression(Agent agentDemandeurSuppression) {
         this.agentDemandeurSuppression = agentDemandeurSuppression;
+    }
+
+    public Gerant getGerantValidateur() {
+        return gerantValidateur;
+    }
+
+    public void setGerantValidateur(Gerant gerantValidateur) {
+        this.gerantValidateur = gerantValidateur;
     }
 
     // jhipster-needle-entity-add-getters-setters - JHipster will add getters and setters here

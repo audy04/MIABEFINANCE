@@ -3,15 +3,24 @@
     <SidebarAgent class="sidebar" />
 
     <div class="main-content">
+      <!-- Header moderne -->
+      <div class="page-header">
+        <div class="header-content">
+          <button class="btn-back" @click="previousState()">
+            <font-awesome-icon icon="arrow-left"></font-awesome-icon>
+            <span>Retour</span>
+          </button>
+          <div class="header-title">
+            <div class="title-icon">
+              <font-awesome-icon icon="hand-holding-usd"></font-awesome-icon>
+            </div>
+            <h1>{{ t$('miabefinanceApp.tontine.home.createOrEditLabel') }}</h1>
+          </div>
+        </div>
+      </div>
+
       <div class="form-container">
         <div class="card form-card">
-          <div class="card-header">
-            <h2 class="form-title" id="miabefinanceApp.tontine.home.createOrEditLabel" data-cy="TontineCreateUpdateHeading">
-              <i class="fas fa-hand-holding-usd"></i>
-              {{ t$('miabefinanceApp.tontine.home.createOrEditLabel') }}
-            </h2>
-          </div>
-
           <div class="card-body">
             <form name="editForm" novalidate @submit.prevent="save()" class="needs-validation">
               <div class="form-grid">
@@ -274,25 +283,26 @@
 
               <!-- Action Buttons -->
               <div class="form-actions">
-                <button
-                  type="button"
-                  id="cancel-save"
-                  data-cy="entityCreateCancelButton"
-                  class="btn btn-outline-secondary cancel-btn"
-                  @click="previousState()"
-                >
-                  <i class="fas fa-times"></i> {{ t$('entity.action.cancel') }}
+                <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn-cancel" @click="previousState()">
+                  <font-awesome-icon icon="times"></font-awesome-icon>
+                  <span>{{ t$('entity.action.cancel') }}</span>
                 </button>
                 <button
                   type="submit"
                   id="save-entity"
                   data-cy="entityCreateSaveButton"
                   :disabled="v$.$invalid || isSaving"
-                  class="btn btn-primary save-btn"
+                  class="btn-save"
                   :class="{ 'btn-loading': isSaving }"
                 >
-                  <span v-if="!isSaving"><i class="fas fa-save"></i> {{ t$('entity.action.save') }}</span>
-                  <span v-else><i class="fas fa-spinner fa-spin"></i> Enregistrement...</span>
+                  <span v-if="!isSaving">
+                    <font-awesome-icon icon="save"></font-awesome-icon>
+                    {{ t$('entity.action.save') }}
+                  </span>
+                  <span v-else>
+                    <font-awesome-icon icon="spinner" spin></font-awesome-icon>
+                    Enregistrement...
+                  </span>
                 </button>
               </div>
             </form>
@@ -494,54 +504,116 @@ export default defineComponent({
 .page-layout {
   display: flex;
   min-height: 100vh;
-  background-color: #e4ecf5;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
 }
 
-.sidebar {
-  flex: 0 0 250px;
-  background-color: #2c3e50;
-  color: white;
-  height: 100vh;
-  position: sticky;
-  top: 0;
-  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
-}
+/* Sidebar styles are defined in the SidebarAgent component */
 
 .main-content {
   flex: 1;
-  padding: 2rem;
+  margin-left: 300px;
+  padding: 0;
   overflow-y: auto;
+  width: calc(100% - 300px);
+}
+
+/* Header */
+.page-header {
+  background: linear-gradient(135deg, #0e2f45 0%, #1a4d6d 100%);
+  padding: 2rem 2.5rem;
+  color: white;
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+  margin-bottom: 2rem;
+  z-index: 100;
+}
+
+.page-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(253, 152, 34, 0.1) 0%, transparent 70%);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.btn-back {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 0.75rem 1.25rem;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.btn-back:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateX(-5px);
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.title-icon {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #fd9822 0%, #e6891e 100%);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(253, 152, 34, 0.3);
+}
+
+.title-icon svg {
+  font-size: 1.8rem;
+  color: white;
+}
+
+.header-title h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #fff 0%, #fd9822 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .form-container {
-  max-width: 900px;
+  max-width: 1000px;
   margin: 0 auto;
+  padding: 0 2.5rem 2.5rem;
 }
 
 .form-card {
-  border: none;
-  border-radius: 12px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e2e8f0;
   overflow: hidden;
 }
 
-.card-header {
-  background: linear-gradient(135deg, #3498db, #2980b9);
-  color: white;
-  padding: 1.5rem;
-}
-
-.form-title {
-  margin: 0;
-  font-size: 1.5rem;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
 .card-body {
-  padding: 2rem;
+  padding: 2.5rem;
   background-color: white;
 }
 
@@ -553,7 +625,7 @@ export default defineComponent({
 }
 
 .form-group {
-  margin-bottom: 1.5rem;
+  margin-bottom: 0;
 }
 
 .floating-label {
@@ -569,54 +641,74 @@ export default defineComponent({
   pointer-events: none;
   transform-origin: 0 0;
   transition: all 0.2s ease;
-  color: #6c757d;
+  color: #64748b;
+  font-weight: 500;
 }
 
 .floating-label input:focus ~ label,
 .floating-label input:not(:placeholder-shown) ~ label {
-  transform: translateY(-0.5rem) scale(0.8);
+  transform: translateY(-0.5rem) scale(0.85);
   padding: 0 0.25rem;
-  background: white;
-  color: #3498db;
+  background: rgb(254, 253, 253);
+  color: #fd9822;
+  font-weight: 400;
+  height: 20px;
 }
 
 .form-control {
   padding: 1rem 0.75rem;
-  border: 1px solid #ced4da;
-  border-radius: 8px;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
   width: 100%;
-  transition:
-    border-color 0.15s ease-in-out,
-    box-shadow 0.15s ease-in-out;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  background: white;
+  color: #334155;
 }
 
 .form-control:focus {
-  border-color: #3498db;
-  box-shadow: 0 0 0 0.25rem rgba(52, 152, 219, 0.25);
+  outline: none;
+  border-color: #1a4d6d;
+  box-shadow: 0 0 0 3px rgba(26, 77, 109, 0.1);
+}
+
+.form-control:disabled {
+  background-color: #f1f5f9;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.is-valid {
+  border-color: #16a34a !important;
+}
+
+.is-valid:focus {
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1) !important;
 }
 
 .is-invalid {
-  border-color: #e74c3c;
+  border-color: #dc2626 !important;
 }
 
 .is-invalid:focus {
-  box-shadow: 0 0 0 0.25rem rgba(231, 76, 60, 0.25);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1) !important;
 }
 
 .invalid-feedback {
-  color: #e74c3c;
+  color: #dc2626;
   font-size: 0.875rem;
-  margin-top: 0.25rem;
+  margin-top: 0.5rem;
+  display: block;
 }
 
 .form-text {
   display: block;
-  margin-top: 0.25rem;
+  margin-top: 0.5rem;
   font-size: 0.875rem;
 }
 
 .text-muted {
-  color: #6c757d;
+  color: #64748b;
 }
 
 .select-wrapper {
@@ -626,18 +718,28 @@ export default defineComponent({
 .select-label {
   display: block;
   margin-bottom: 0.5rem;
-  color: #495057;
-  font-weight: 500;
+  color: #0e2f45;
+  font-weight: 600;
+  font-size: 0.95rem;
 }
 
 .form-select {
   appearance: none;
   padding: 1rem 2.5rem 1rem 0.75rem;
-  border: 1px solid #ced4da;
-  border-radius: 8px;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
   width: 100%;
   background-color: white;
   cursor: pointer;
+  font-size: 1rem;
+  color: #334155;
+  transition: all 0.3s ease;
+}
+
+.form-select:focus {
+  outline: none;
+  border-color: #1a4d6d;
+  box-shadow: 0 0 0 3px rgba(26, 77, 109, 0.1);
 }
 
 .form-select[multiple] {
@@ -651,7 +753,8 @@ export default defineComponent({
   top: 50%;
   transform: translateY(-50%);
   pointer-events: none;
-  color: #6c757d;
+  color: #fd9822;
+  font-size: 0.875rem;
 }
 
 .form-actions {
@@ -659,48 +762,59 @@ export default defineComponent({
   justify-content: flex-end;
   gap: 1rem;
   margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 2px solid #e5e7eb;
 }
 
-.btn {
-  padding: 0.75rem 1.5rem;
-  border-radius: 8px;
-  font-weight: 500;
-  transition: all 0.2s ease;
+.btn-cancel,
+.btn-save {
+  padding: 0.875rem 1.75rem;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.75rem;
   border: none;
   cursor: pointer;
+  font-size: 1rem;
 }
 
-.btn-primary {
-  background-color: #3498db;
+.btn-cancel {
+  background: #f1f5f9;
+  color: #64748b;
+  border: 2px solid #e5e7eb;
+}
+
+.btn-cancel:hover {
+  background: #e5e7eb;
+  color: #334155;
+  transform: translateY(-2px);
+}
+
+.btn-save {
+  background: linear-gradient(135deg, #fd9822 0%, #e6891e 100%);
   color: white;
+  box-shadow: 0 4px 15px rgba(253, 152, 34, 0.3);
 }
 
-.btn-primary:hover:not(:disabled) {
-  background-color: #2980b9;
+.btn-save:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(253, 152, 34, 0.4);
 }
 
-.btn-primary:disabled {
-  background-color: #bdc3c7;
+.btn-save:disabled {
+  background: #cbd5e1;
+  color: #94a3b8;
   cursor: not-allowed;
-}
-
-.btn-outline-secondary {
-  background-color: transparent;
-  border: 1px solid #6c757d;
-  color: #6c757d;
-}
-
-.btn-outline-secondary:hover {
-  background-color: #f8f9fa;
+  box-shadow: none;
+  opacity: 0.6;
 }
 
 .btn-loading span {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.75rem;
 }
 
 @keyframes fadeIn {
@@ -743,30 +857,81 @@ export default defineComponent({
   animation-delay: 0.8s;
 }
 
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 280px;
+  }
+
+  .main-content {
+    margin-left: 280px;
+    width: calc(100% - 280px);
+  }
+
+  .page-header {
+    padding: 1.5rem 1.5rem;
+  }
+
+  .header-content {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .form-container {
+    padding: 0 1.5rem 1.5rem;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 768px) {
   .page-layout {
     flex-direction: column;
   }
 
   .sidebar {
-    width: 100%;
-    height: 150px;
     position: relative;
+    width: 100%;
+    height: auto;
   }
 
   .main-content {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .page-header {
     padding: 1rem;
   }
 
-  .form-grid {
-    grid-template-columns: 1fr;
+  .header-title h1 {
+    font-size: 1.5rem;
+  }
+
+  .title-icon {
+    width: 50px;
+    height: 50px;
+  }
+
+  .title-icon svg {
+    font-size: 1.5rem;
+  }
+
+  .form-container {
+    padding: 0 1rem 1rem;
+  }
+
+  .card-body {
+    padding: 1.5rem;
   }
 
   .form-actions {
     flex-direction: column;
   }
 
-  .btn {
+  .btn-cancel,
+  .btn-save {
     width: 100%;
     justify-content: center;
   }

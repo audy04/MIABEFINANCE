@@ -82,6 +82,105 @@ public class ClientDashboardService {
     }
 
     /**
+     * Get all tontines for the currently authenticated client.
+     *
+     * @return the list of tontines
+     */
+    public List<TontineDTO> getMesTontines() {
+        LOG.debug("Request to get mes tontines for current client");
+
+        return SecurityUtils.getCurrentUserLogin()
+            .flatMap(clientRepository::findOneByUserLogin)
+            .map(client -> client.getTontines().stream().map(tontineMapper::toDto).collect(Collectors.toList()))
+            .orElse(List.of());
+    }
+
+    /**
+     * Get all available tontines for the currently authenticated client.
+     *
+     * @return a map containing available tontines, client ID, and pending requests count
+     */
+    public java.util.Map<String, Object> getTontinesDisponibles() {
+        LOG.debug("Request to get tontines disponibles for current client");
+
+        return SecurityUtils.getCurrentUserLogin()
+            .flatMap(clientRepository::findOneByUserLogin)
+            .map(client -> {
+                java.util.Map<String, Object> result = new java.util.HashMap<>();
+
+                // Récupérer les tontines disponibles (non complètes et actives)
+                List<Tontine> tontinesDisponibles = tontineRepository.findTontinesDisponibles();
+
+                // Récupérer toutes les demandes du client
+                List<DemandeAdhesion> toutesDemandesClient = demandeAdhesionRepository.findByClientId(client.getId());
+
+                // Récupérer les IDs des tontines pour lesquelles le client a une demande en attente
+                List<Long> tontinesAvecDemandeEnAttente = toutesDemandesClient
+                    .stream()
+                    .filter(d -> d.getStatut() == StatutDemande.EN_ATTENTE)
+                    .map(d -> d.getTontine().getId())
+                    .collect(Collectors.toList());
+
+                // Récupérer les IDs des tontines pour lesquelles le client a déjà une demande (tous statuts)
+                List<Long> tontinesAvecDemande = toutesDemandesClient
+                    .stream()
+                    .map(d -> d.getTontine().getId())
+                    .collect(Collectors.toList());
+
+                // Récupérer les IDs des tontines auxquelles le client est déjà inscrit
+                List<Long> tontinesInscrites = client.getTontines().stream().map(Tontine::getId).collect(Collectors.toList());
+
+                // Filtrer les tontines disponibles pour exclure celles qui ont déjà une demande ou auxquelles le client est déjà inscrit
+                List<TontineDisponibleDTO> tontinesDisponiblesDTOs = tontinesDisponibles
+                    .stream()
+                    .filter(tontine -> !tontinesAvecDemande.contains(tontine.getId()) && !tontinesInscrites.contains(tontine.getId()))
+                    .map(tontine -> convertToTontineDisponibleDTO(tontine, tontinesAvecDemandeEnAttente))
+                    .collect(Collectors.toList());
+
+                result.put("tontinesDisponibles", tontinesDisponiblesDTOs);
+                result.put("clientId", client.getId());
+                result.put("nombreDemandesEnAttente", (int) tontinesAvecDemandeEnAttente.size());
+
+                return result;
+            })
+            .orElse(java.util.Map.of());
+    }
+
+    /**
+     * Get all demandes d'adhésion for the currently authenticated client.
+     *
+     * @return the list of demandes d'adhésion
+     */
+    public List<DemandeAdhesionDTO> getMesDemandesAdhesion() {
+        LOG.debug("Request to get mes demandes adhesion for current client");
+
+        return SecurityUtils.getCurrentUserLogin()
+            .flatMap(clientRepository::findOneByUserLogin)
+            .map(client ->
+                demandeAdhesionRepository
+                    .findByClientId(client.getId())
+                    .stream()
+                    .map(demandeAdhesionMapper::toDto)
+                    .collect(Collectors.toList())
+            )
+            .orElse(List.of());
+    }
+
+    /**
+     * Get all prets for the currently authenticated client.
+     *
+     * @return the list of prets
+     */
+    public List<PretDTO> getMesPrets() {
+        LOG.debug("Request to get mes prets for current client");
+
+        return SecurityUtils.getCurrentUserLogin()
+            .flatMap(clientRepository::findOneByUserLogin)
+            .map(client -> pretRepository.findByClientId(client.getId()).stream().map(pretMapper::toDto).collect(Collectors.toList()))
+            .orElse(List.of());
+    }
+
+    /**
      * Get dashboard data for a specific client.
      *
      * @param clientId the client id

@@ -127,6 +127,22 @@
                   </b-table>
                   <div v-else class="text-center text-muted py-3">Aucune demande de désactivation en attente</div>
                 </b-tab>
+
+                <b-tab title="Historique des suppressions">
+                  <b-table
+                    v-if="historiqueSuppressions.length > 0"
+                    striped
+                    hover
+                    :items="historiqueSuppressions"
+                    :fields="historiqueFields"
+                    small
+                  >
+                    <template #cell(dateSuppression)="data">
+                      {{ formatDate(data.value) }}
+                    </template>
+                  </b-table>
+                  <div v-else class="text-center text-muted py-3">Aucun historique de suppression</div>
+                </b-tab>
               </b-tabs>
             </div>
           </div>
@@ -203,11 +219,21 @@ export default {
       demandesSuppression: [],
       demandesModification: [],
       demandesDesactivation: [],
+      historiqueSuppressions: [],
       suppressionFields: [
         { key: 'id', label: 'ID' },
-        { key: 'tontine.nom', label: 'Tontine' },
-        { key: 'motif', label: 'Motif' },
+        { key: 'nom', label: 'Tontine' },
+        { key: 'motifDemandeSuppression', label: 'Motif' },
+        { key: 'dateDemandeSuppression', label: 'Date demande' },
         { key: 'actions', label: 'Actions' },
+      ],
+      historiqueFields: [
+        { key: 'typeEntite', label: 'Type' },
+        { key: 'nomEntite', label: 'Nom' },
+        { key: 'detailsEntite', label: 'Détails' },
+        { key: 'agentDemandeur.nom', label: 'Agent demandeur' },
+        { key: 'motifSuppression', label: 'Motif' },
+        { key: 'dateSuppression', label: 'Date suppression' },
       ],
       modificationFields: [
         { key: 'id', label: 'ID' },
@@ -244,24 +270,26 @@ export default {
     async loadDashboardData() {
       try {
         // Load all data in parallel
-        const [tontinesRes, agentsRes, clientsRes, agencesRes, demandesModRes, demandesDesRes] = await Promise.all([
-          axios.get('/api/gerant/tontines'),
-          axios.get('/api/gerant/agents'),
-          axios.get('/api/gerant/clients'),
-          axios.get('/api/gerant/agences'),
-          axios.get('/api/gerant/demandes-modification'),
-          axios.get('/api/gerant/demandes-desactivation'),
-        ]);
+        const [tontinesRes, agentsRes, clientsRes, agencesRes, demandesSupRes, demandesModRes, demandesDesRes, historiqueRes] =
+          await Promise.all([
+            axios.get('/api/gerant/tontines'),
+            axios.get('/api/gerant/agents'),
+            axios.get('/api/gerant/clients'),
+            axios.get('/api/gerant/agences'),
+            axios.get('/api/tontines/demandes-suppression-en-attente'),
+            axios.get('/api/gerant/demandes-modification'),
+            axios.get('/api/gerant/demandes-desactivation'),
+            axios.get('/api/historique-supressions/all'),
+          ]);
 
         this.tontines = tontinesRes.data || [];
         this.agents = agentsRes.data || [];
         this.clients = clientsRes.data || [];
         this.agences = agencesRes.data || [];
-        // NOTE: Les demandes de suppression sont maintenant gérées dans une page dédiée
-        // Accessible via le menu : /demandes-suppression
-        this.demandesSuppression = [];
+        this.demandesSuppression = demandesSupRes.data || [];
         this.demandesModification = demandesModRes.data || [];
         this.demandesDesactivation = demandesDesRes.data || [];
+        this.historiqueSuppressions = historiqueRes.data || [];
       } catch (error) {
         console.error('Erreur chargement dashboard:', error);
         this.$bvToast.toast('Erreur lors du chargement des données', {
@@ -273,26 +301,48 @@ export default {
         this.loading = false;
       }
     },
-    // NOTE: Les méthodes suivantes ne sont plus utilisées car la gestion des demandes
-    // de suppression se fait maintenant dans la page dédiée /demandes-suppression
-    /*
-    async approuverSuppression(demande) {
-      // Cette fonctionnalité est maintenant disponible dans /demandes-suppression
-      this.$bvToast.toast('Veuillez utiliser la page "Demandes de suppression" dans le menu', {
-        title: 'Information',
-        variant: 'info',
-        solid: true,
-      });
+    async approuverSuppression(tontine) {
+      try {
+        await axios.post(`/api/tontines/${tontine.id}/approuver-suppression`);
+        this.$bvToast.toast('Demande de suppression approuvée et tontine supprimée', {
+          title: 'Succès',
+          variant: 'success',
+          solid: true,
+        });
+        await this.loadDashboardData();
+      } catch (error) {
+        console.error('Erreur approbation suppression:', error);
+        this.$bvToast.toast("Erreur lors de l'approbation de la suppression", {
+          title: 'Erreur',
+          variant: 'danger',
+          solid: true,
+        });
+      }
     },
-    async rejeterSuppression(demande) {
-      // Cette fonctionnalité est maintenant disponible dans /demandes-suppression
-      this.$bvToast.toast('Veuillez utiliser la page "Demandes de suppression" dans le menu', {
-        title: 'Information',
-        variant: 'info',
-        solid: true,
-      });
+    async rejeterSuppression(tontine) {
+      const motifRefus = prompt('Veuillez entrer le motif du refus:');
+      if (!motifRefus) {
+        return;
+      }
+      try {
+        await axios.post(`/api/tontines/${tontine.id}/refuser-suppression`, null, {
+          params: { motifRefus },
+        });
+        this.$bvToast.toast('Demande de suppression refusée', {
+          title: 'Succès',
+          variant: 'success',
+          solid: true,
+        });
+        await this.loadDashboardData();
+      } catch (error) {
+        console.error('Erreur rejet suppression:', error);
+        this.$bvToast.toast('Erreur lors du rejet de la suppression', {
+          title: 'Erreur',
+          variant: 'danger',
+          solid: true,
+        });
+      }
     },
-    */
     async traiterModification(demande, approuve) {
       try {
         await axios.put(`/api/gerant/demandes-modification/${demande.id}/traiter`, null, {
@@ -353,6 +403,11 @@ export default {
         .format(value)
         .replace('XOF', 'FCFA');
     },
+    formatDate(dateString) {
+      if (!dateString) return '-';
+      const options = { day: 'numeric', month: 'short', year: 'numeric' };
+      return new Date(dateString).toLocaleDateString('fr-FR', options);
+    },
     navigateTo(route) {
       this.$router.push(route);
     },
@@ -370,6 +425,7 @@ export default {
 
 .main-content {
   flex-grow: 1;
+  margin-left: 280px;
   padding: 2rem;
   background-color: #f5f7fa;
 }

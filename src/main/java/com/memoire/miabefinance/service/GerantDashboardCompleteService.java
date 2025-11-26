@@ -268,12 +268,15 @@ public class GerantDashboardCompleteService {
 
         demande.setStatut(StatutDemandeSuppression.APPROUVEE);
         demande.setDateTraitement(LocalDate.now());
-        demande.setGerantTraitant(gerant);
+        demande.setGerant(gerant.getUser());
 
         // Supprimer la tontine
-        Tontine tontine = demande.getTontine();
-        if (tontine != null) {
-            tontineRepository.delete(tontine);
+        if (demande.getEntiteId() != null && demande.getTypeEntite() == TypeEntiteSuppression.TONTINE) {
+            tontineRepository
+                .findById(demande.getEntiteId())
+                .ifPresent(tontine -> {
+                    tontineRepository.delete(tontine);
+                });
         }
 
         demandeSuppressionRepository.save(demande);
@@ -296,9 +299,9 @@ public class GerantDashboardCompleteService {
             throw new RuntimeException("Cette demande a déjà été traitée");
         }
 
-        demande.setStatut(StatutDemandeSuppression.REJETEE);
+        demande.setStatut(StatutDemandeSuppression.REFUSEE);
         demande.setDateTraitement(LocalDate.now());
-        demande.setGerantTraitant(gerant);
+        demande.setGerant(gerant.getUser());
 
         demandeSuppressionRepository.save(demande);
     }
