@@ -96,6 +96,36 @@
         </transition>
       </div>
 
+      <!-- Paiements -->
+      <div class="menu-section">
+        <div class="section-title" @click="toggleSection('paiements')">
+          <div class="menu-icon">
+            <i class="bi bi-credit-card-2-front"></i>
+          </div>
+          <span class="menu-text">Paiements</span>
+          <div class="section-controls">
+            <i class="bi toggle-icon" :class="openSections.paiements ? 'bi-chevron-up' : 'bi-chevron-down'"></i>
+          </div>
+        </div>
+        <transition name="slide">
+          <div v-show="openSections.paiements" class="submenu">
+            <router-link to="/paiements/depot" class="menu-item highlight">
+              <div class="submenu-icon">
+                <div class="dot highlight"></div>
+              </div>
+              <span class="menu-text">Effectuer un dépôt</span>
+              <i class="bi bi-cash-coin"></i>
+            </router-link>
+            <router-link to="/paiements/historique" class="menu-item">
+              <div class="submenu-icon">
+                <div class="dot"></div>
+              </div>
+              <span class="menu-text">Historique des paiements</span>
+            </router-link>
+          </div>
+        </transition>
+      </div>
+
       <!-- Mes Transactions -->
       <div class="menu-section">
         <div class="section-title" @click="toggleSection('transactions')">
@@ -187,6 +217,7 @@ const demandesEnAttenteCount = ref(0);
 const openSections = reactive({
   tontines: true,
   prets: true,
+  paiements: true,
   transactions: false,
   settings: false,
 });

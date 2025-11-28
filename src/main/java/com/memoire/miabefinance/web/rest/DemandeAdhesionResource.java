@@ -268,15 +268,16 @@ public class DemandeAdhesionResource {
         // Récupérer l'agent connecté
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         String username = authentication.getName();
+        final DemandeAdhesionDTO finalDemande = demande;
         agentRepository
             .findOneByUserLogin(username)
             .ifPresent(agent -> {
                 com.memoire.miabefinance.service.dto.AgentDTO agentDTO = new com.memoire.miabefinance.service.dto.AgentDTO();
                 agentDTO.setId(agent.getId());
-                demande.setAgentDemandeurSuppression(agentDTO);
+                finalDemande.setAgentDemandeurSuppression(agentDTO);
             });
 
-        demande = demandeAdhesionService.update(demande);
+        demande = demandeAdhesionService.update(finalDemande);
         return ResponseEntity.ok()
             .headers(HeaderUtil.createAlert(applicationName, "Demande de suppression envoyée", id.toString()))
             .body(demande);

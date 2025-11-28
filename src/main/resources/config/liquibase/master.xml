@@ -40,6 +40,7 @@
     <include file="config/liquibase/changelog/20251120130000_add_demande_suppression_fields.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20251123000000_added_entity_HistoriqueSupression.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20251123100000_add_montant_periodique_tontine.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251126132326_added_entity_Paiement.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
     <include file="config/liquibase/changelog/20250713185907_added_entity_constraints_Client.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250713220128_added_entity_constraints_Transaction.xml" relativeToChangelogFile="false"/>
@@ -48,6 +49,7 @@
     <include file="config/liquibase/changelog/20250713184909_added_entity_constraints_Agence.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250713223322_added_entity_constraints_Tontine.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250713190751_added_entity_constraints_Gerant.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251126132326_added_entity_constraints_Paiement.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
     <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
 </databaseChangeLog>

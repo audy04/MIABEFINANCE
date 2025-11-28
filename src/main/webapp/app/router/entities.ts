@@ -39,6 +39,9 @@ const MesDemandesAdhesionClient = () => import('@/entities/demande-adhesion/mes-
 
 const DemandesSuppressionGerant = () => import('@/entities/demandes-suppression/demandes-suppression-gerant.vue');
 
+const DepotPaiement = () => import('@/entities/paiement/depot-paiement.vue');
+const HistoriquePaiements = () => import('@/entities/paiement/historique-paiements.vue');
+
 // jhipster-needle-add-entity-to-router-import - JHipster will import entities to the router here
 
 export default {
@@ -253,6 +256,18 @@ export default {
       path: 'mes-demandes-adhesion',
       name: 'MesDemandesAdhesionClient',
       component: MesDemandesAdhesionClient,
+      meta: { authorities: [Authority.CLIENT] },
+    },
+    {
+      path: 'paiements/depot',
+      name: 'DepotPaiement',
+      component: DepotPaiement,
+      meta: { authorities: [Authority.CLIENT] },
+    },
+    {
+      path: 'paiements/historique',
+      name: 'HistoriquePaiements',
+      component: HistoriquePaiements,
       meta: { authorities: [Authority.CLIENT] },
     },
     {

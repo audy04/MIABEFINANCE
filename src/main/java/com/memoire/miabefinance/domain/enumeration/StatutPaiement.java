@@ -7,4 +7,9 @@ public enum StatutPaiement {
     PAYE,
     EN_RETARD,
     NON_PAYE,
+    EN_ATTENTE,
+    APPROUVE,
+    ECHOUE,
+    ANNULE,
+    REMBOURSE,
 }

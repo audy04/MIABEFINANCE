@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <!--
+        Added the entity constraints for Paiement.
+    -->
+    <changeSet id="20251126132326-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="client_id"
+                                 baseTableName="paiement"
+                                 constraintName="fk_paiement__client_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="client"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="tontine_id"
+                                 baseTableName="paiement"
+                                 constraintName="fk_paiement__tontine_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="tontine"
+                                 />
+    </changeSet>
+</databaseChangeLog>

@@ -19,6 +19,8 @@ logging:
     tech.jhipster: DEBUG
     org.hibernate.SQL: DEBUG
     com.memoire.miabefinance: DEBUG
+  file:
+    name: application.log
 
 management:
   health:
@@ -125,3 +127,10 @@ jhipster:
 # ===================================================================
 
 # application:
+
+application:
+  fedapay:
+    public-key: pk_live_Vnnls_vIObgAvtMQK4u_Iq8D
+    private-key: sk_live_s5UpSrod4HlHTwAb5yygs4v9
+    environment: live
+    callback-url: http://localhost:8080/api/paiements/webhook
