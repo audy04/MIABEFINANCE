@@ -4,7 +4,7 @@
     <div class="sidebar-header">
       <div class="logo-section">
         <div class="logo-icon">
-          <i class="bi bi-person-badge-fill"></i>
+          <img src="./miabefinance.jpg" alt="descrption" style="width: 40px; height: 40px; border-radius: 8px" />
         </div>
         <div class="logo-text">
           <h3>MIABEFINANCE</h3>
@@ -117,7 +117,28 @@
         </transition>
       </div>
 
-      <!-- Transactions -->
+      <!-- Paiements -->
+      <div class="menu-section">
+        <div class="section-title" @click="toggleSection('paiements')">
+          <div class="menu-icon">
+            <i class="bi bi-credit-card-2-front"></i>
+          </div>
+          <span class="menu-text">Paiements</span>
+          <i class="bi toggle-icon" :class="openSections.paiements ? 'bi-chevron-up' : 'bi-chevron-down'"></i>
+        </div>
+        <transition name="slide">
+          <div v-show="openSections.paiements" class="submenu">
+            <router-link to="/paiements/historique" class="menu-item">
+              <div class="submenu-icon">
+                <div class="dot"></div>
+              </div>
+              <span class="menu-text">Historique des paiements</span>
+            </router-link>
+          </div>
+        </transition>
+      </div>
+
+      <!-- Transactions - MASQUÉ TEMPORAIREMENT
       <div class="menu-section">
         <div class="section-title" @click="toggleSection('transactions')">
           <div class="menu-icon">
@@ -144,6 +165,7 @@
           </div>
         </transition>
       </div>
+      -->
 
       <!-- Rapports -->
       <div class="menu-section">
@@ -213,6 +235,7 @@ const openSections = reactive({
   clients: true,
   tontines: true,
   prets: false,
+  paiements: false,
   transactions: false,
   settings: false,
 });
@@ -304,7 +327,7 @@ onMounted(() => {
   margin: 0;
   font-size: 1.3rem;
   font-weight: 700;
-  background: linear-gradient(135deg, #fff 0%, #fd9822 100%);
+  background: linear-gradient(135deg, #fd9822 0%, #fd9822 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

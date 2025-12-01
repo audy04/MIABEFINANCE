@@ -79,6 +79,14 @@ public interface PaiementService {
     List<PaiementDTO> findByTontineId(Long tontineId);
 
     /**
+     * Get all paiements for clients of an agent.
+     *
+     * @param agentId the id of the agent.
+     * @return the list of entities.
+     */
+    List<PaiementDTO> findByAgentId(Long agentId);
+
+    /**
      * Initiate a payment with FedaPay.
      *
      * @param paiementDTO the payment details.

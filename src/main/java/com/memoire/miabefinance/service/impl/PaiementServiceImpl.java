@@ -4,13 +4,19 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.memoire.miabefinance.domain.Client;
 import com.memoire.miabefinance.domain.Paiement;
+import com.memoire.miabefinance.domain.enumeration.ModePaiement;
 import com.memoire.miabefinance.domain.enumeration.StatutPaiement;
+import com.memoire.miabefinance.domain.enumeration.TransactionType;
 import com.memoire.miabefinance.repository.ClientRepository;
 import com.memoire.miabefinance.repository.PaiementRepository;
 import com.memoire.miabefinance.repository.search.PaiementSearchRepository;
 import com.memoire.miabefinance.service.FedaPayService;
 import com.memoire.miabefinance.service.PaiementService;
+import com.memoire.miabefinance.service.TransactionService;
+import com.memoire.miabefinance.service.dto.ClientDTO;
 import com.memoire.miabefinance.service.dto.PaiementDTO;
+import com.memoire.miabefinance.service.dto.TontineDTO;
+import com.memoire.miabefinance.service.dto.TransactionDTO;
 import com.memoire.miabefinance.service.mapper.PaiementMapper;
 import java.time.Instant;
 import java.util.List;
@@ -38,6 +44,7 @@ public class PaiementServiceImpl implements PaiementService {
     private final FedaPayService fedaPayService;
     private final ObjectMapper objectMapper;
     private final ClientRepository clientRepository;
+    private final TransactionService transactionService;
 
     public PaiementServiceImpl(
         PaiementRepository paiementRepository,
@@ -45,7 +52,8 @@ public class PaiementServiceImpl implements PaiementService {
         PaiementSearchRepository paiementSearchRepository,
         FedaPayService fedaPayService,
         ObjectMapper objectMapper,
-        ClientRepository clientRepository
+        ClientRepository clientRepository,
+        TransactionService transactionService
     ) {
         this.paiementRepository = paiementRepository;
         this.paiementMapper = paiementMapper;
@@ -53,6 +61,7 @@ public class PaiementServiceImpl implements PaiementService {
         this.fedaPayService = fedaPayService;
         this.objectMapper = objectMapper;
         this.clientRepository = clientRepository;
+        this.transactionService = transactionService;
     }
 
     @Override
@@ -135,6 +144,17 @@ public class PaiementServiceImpl implements PaiementService {
     public List<PaiementDTO> findByTontineId(Long tontineId) {
         log.debug("Request to get all Paiements for tontine : {}", tontineId);
         return paiementRepository.findByTontineId(tontineId).stream().map(paiementMapper::toDto).collect(Collectors.toList());
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<PaiementDTO> findByAgentId(Long agentId) {
+        log.debug("Request to get all Paiements for agent's clients : {}", agentId);
+        return paiementRepository
+            .findByClientAgentIdOrderByDateCreationDesc(agentId)
+            .stream()
+            .map(paiementMapper::toDto)
+            .collect(Collectors.toList());
     }
 
     @Override
@@ -231,6 +251,17 @@ public class PaiementServiceImpl implements PaiementService {
             if (approved != null && approved) {
                 paiement.setStatut(StatutPaiement.APPROUVE);
                 paiement.setDatePaiement(Instant.now());
+
+                // Créer une Transaction si le paiement concerne une tontine
+                if (paiement.getTontine() != null) {
+                    log.debug("Creating Transaction for approved tontine payment: {}", transactionId);
+                    try {
+                        creerTransactionPourPaiement(paiement);
+                    } catch (Exception e) {
+                        log.error("Error creating Transaction for payment: {}", transactionId, e);
+                        // Continue même si la création de transaction échoue
+                    }
+                }
             } else if ("canceled".equals(status)) {
                 paiement.setStatut(StatutPaiement.ANNULE);
             } else if ("declined".equals(status)) {
@@ -266,5 +297,78 @@ public class PaiementServiceImpl implements PaiementService {
             log.error("Error processing FedaPay webhook", e);
             throw new RuntimeException("Erreur lors du traitement du webhook: " + e.getMessage(), e);
         }
+    }
+
+    /**
+     * Crée une Transaction à partir d'un Paiement approuvé pour une tontine
+     */
+    private void creerTransactionPourPaiement(Paiement paiement) {
+        log.debug("Creating Transaction for payment: {}", paiement.getId());
+
+        TransactionDTO transactionDTO = new TransactionDTO();
+
+        // Montant
+        transactionDTO.setMontant(paiement.getMontant().toString());
+
+        // Type de transaction: COTISATION pour les paiements de tontine
+        transactionDTO.setTypeTransaction(TransactionType.COTISATION);
+
+        // Mode de paiement: détecter selon le numéro de téléphone ou moyenPaiement
+        transactionDTO.setModePaiement(determinerModePaiement(paiement));
+
+        // Client
+        ClientDTO clientDTO = new ClientDTO();
+        clientDTO.setId(paiement.getClient().getId());
+        transactionDTO.setClient(clientDTO);
+
+        // Tontine
+        TontineDTO tontineDTO = new TontineDTO();
+        tontineDTO.setId(paiement.getTontine().getId());
+        transactionDTO.setTontine(tontineDTO);
+
+        // Pret: null pour les cotisations de tontine
+        transactionDTO.setPret(null);
+
+        // Sauvegarder la transaction
+        TransactionDTO savedTransaction = transactionService.save(transactionDTO);
+
+        log.info(
+            "Transaction created successfully: {} for payment: {} (tontine: {})",
+            savedTransaction.getId(),
+            paiement.getId(),
+            paiement.getTontine().getId()
+        );
+    }
+
+    /**
+     * Détermine le mode de paiement selon les informations du paiement
+     */
+    private ModePaiement determinerModePaiement(Paiement paiement) {
+        String numeroTelephone = paiement.getNumeroTelephone();
+        String moyenPaiement = paiement.getMoyenPaiement();
+
+        // Si le moyen de paiement est déjà défini
+        if (moyenPaiement != null && !moyenPaiement.isEmpty()) {
+            if (moyenPaiement.toUpperCase().contains("TMONEY")) {
+                return ModePaiement.TMONEY;
+            } else if (moyenPaiement.toUpperCase().contains("FLOOZ") || moyenPaiement.toUpperCase().contains("MOOV")) {
+                return ModePaiement.FLOOZ;
+            }
+        }
+
+        // Détecter selon le numéro de téléphone (préfixes au Bénin)
+        if (numeroTelephone != null && !numeroTelephone.isEmpty()) {
+            // TMoney (Togocel): commence généralement par +228 ou 228
+            if (numeroTelephone.startsWith("+228") || numeroTelephone.startsWith("228")) {
+                return ModePaiement.TMONEY;
+            }
+            // Flooz (Moov Bénin): autres numéros béninois
+            if (numeroTelephone.startsWith("+229") || numeroTelephone.startsWith("229")) {
+                return ModePaiement.FLOOZ;
+            }
+        }
+
+        // Par défaut: FLOOZ (le plus courant au Bénin)
+        return ModePaiement.FLOOZ;
     }
 }

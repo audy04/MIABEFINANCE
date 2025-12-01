@@ -4,167 +4,304 @@
     <SidebarAgent />
 
     <div class="main-content">
+      <!-- Header amélioré -->
       <header class="dashboard-header">
-        <h2>
-          Bienvenue, <span class="highlight">{{ agentName }}</span> !
-        </h2>
-        <p class="subtitle">Votre tableau de bord opérationnel</p>
-        <div class="quick-actions">
-          <b-button variant="primary" @click="showDepositModal"> <i class="fas fa-plus-circle mr-2"></i>Nouveau dépôt </b-button>
-          <b-button variant="outline-primary" @click="showWithdrawalModal">
-            <i class="fas fa-exchange-alt mr-2"></i>Effectuer un retrait
-          </b-button>
-          <b-button variant="outline-success" @click="showClientModal"> <i class="fas fa-user-plus mr-2"></i>Ajouter client </b-button>
+        <div class="header-content">
+          <div class="welcome-section">
+            <h1 class="welcome-title">
+              Bon retour, <span class="highlight">{{ agentName }}</span> !
+            </h1>
+            <p class="subtitle">Votre tableau de bord opérationnel</p>
+          </div>
+          <div class="quick-actions">
+            <b-button variant="primary" class="action-btn primary" @click="showDepositModal">
+              <div class="btn-content">
+                <i class="fas fa-plus-circle btn-icon"></i>
+                <span>Nouveau dépôt</span>
+              </div>
+            </b-button>
+            <b-button variant="outline-primary" class="action-btn secondary" @click="showWithdrawalModal">
+              <div class="btn-content">
+                <i class="fas fa-exchange-alt btn-icon"></i>
+                <span>Effectuer un retrait</span>
+              </div>
+            </b-button>
+            <b-button variant="outline-success" class="action-btn success" @click="showClientModal">
+              <div class="btn-content">
+                <i class="fas fa-user-plus btn-icon"></i>
+                <span>Ajouter client</span>
+              </div>
+            </b-button>
+          </div>
+        </div>
+        <div class="header-decoration">
+          <div class="decoration-circle circle-1"></div>
+          <div class="decoration-circle circle-2"></div>
+          <div class="decoration-circle circle-3"></div>
         </div>
       </header>
 
-      <div v-if="loading" class="text-center">
-        <b-spinner label="Chargement..."></b-spinner>
+      <!-- Loader amélioré -->
+      <div v-if="loading" class="loading-container">
+        <div class="loader-wrapper">
+          <div class="spinner"></div>
+          <p class="loading-text">Chargement de vos données...</p>
+        </div>
       </div>
 
-      <div v-else>
+      <!-- Contenu principal -->
+      <div v-else class="dashboard-content">
+        <!-- Cartes de statistiques -->
         <div class="stats-summary">
-          <div class="stat-card blue-gradient clickable" @click="navigateTo('/client')">
+          <div class="stat-card clients-card clickable" @click="navigateTo('/client')">
+            <div class="stat-background">
+              <div class="wave"></div>
+            </div>
             <div class="stat-content">
-              <h3>Clients attribués</h3>
+              <div class="stat-header">
+                <h3>Clients attribués</h3>
+              </div>
               <p class="stat-value">{{ dashboardData.nombreClientsGeres || 0 }}</p>
-              <span class="stat-detail"> <i class="fas fa-user-check mr-1"></i> Clients sous votre gestion </span>
+              <div class="stat-footer">
+                <span class="stat-detail">Clients sous votre gestion</span>
+              </div>
             </div>
-            <div class="stat-icon">
-              <i class="fas fa-users"></i>
+            <div class="stat-badge">
+              <i class="fas fa-arrow-right"></i>
             </div>
           </div>
 
-          <div class="stat-card yellow-gradient clickable" @click="navigateTo('/pret')">
+          <div class="stat-card loans-card clickable" @click="navigateTo('/pret')">
+            <div class="stat-background">
+              <div class="wave"></div>
+            </div>
             <div class="stat-content">
-              <h3>Prêts en attente</h3>
+              <div class="stat-header">
+                <h3>Prêts en attente</h3>
+              </div>
               <p class="stat-value">{{ demandesPret.length }}</p>
-              <span class="stat-detail"> <i class="fas fa-calendar-day mr-1"></i> Demandes à traiter </span>
+              <div class="stat-footer">
+                <span class="stat-detail">Demandes à traiter</span>
+              </div>
             </div>
-            <div class="stat-icon">
-              <i class="fas fa-hand-holding-usd"></i>
+            <div class="stat-badge">
+              <i class="fas fa-arrow-right"></i>
             </div>
           </div>
 
-          <div class="stat-card green-gradient clickable" @click="navigateTo('/demande-adhesion')">
+          <div class="stat-card adhesion-card clickable" @click="navigateTo('/demande-adhesion')">
+            <div class="stat-background">
+              <div class="wave"></div>
+            </div>
             <div class="stat-content">
-              <h3>Demandes d'adhésion</h3>
+              <div class="stat-header">
+                <h3>Demandes d'adhésion</h3>
+              </div>
               <p class="stat-value">{{ demandesAdhesion.length }}</p>
-              <span class="stat-detail"> <i class="fas fa-user-plus mr-1"></i> À traiter </span>
+              <div class="stat-footer">
+                <span class="stat-detail">En attente de traitement</span>
+              </div>
             </div>
-            <div class="stat-icon">
-              <i class="fas fa-user-check"></i>
+            <div class="stat-badge">
+              <i class="fas fa-arrow-right"></i>
             </div>
           </div>
 
-          <div class="stat-card blue-light clickable" @click="navigateTo('/tontine')">
-            <div class="stat-content">
-              <h3>Tontines actives</h3>
-              <p class="stat-value">{{ tontines.length }}</p>
-              <span class="stat-detail"> <i class="fas fa-piggy-bank mr-1"></i> Tontines gérées </span>
+          <div class="stat-card tontines-card clickable" @click="navigateTo('/tontine')">
+            <div class="stat-background">
+              <div class="wave"></div>
             </div>
-            <div class="stat-icon">
-              <i class="fas fa-coins"></i>
+            <div class="stat-content">
+              <div class="stat-header">
+                <h3>Tontines actives</h3>
+              </div>
+              <p class="stat-value">{{ tontines.length }}</p>
+              <div class="stat-footer">
+                <span class="stat-detail">Tontines gérées</span>
+              </div>
+            </div>
+            <div class="stat-badge">
+              <i class="fas fa-arrow-right"></i>
             </div>
           </div>
         </div>
 
+        <!-- Section des graphiques et tableaux -->
         <div class="charts-container">
+          <!-- Section principale des demandes -->
           <div class="main-chart" ref="demandesSection">
-            <h3 class="chart-title">Demandes à traiter</h3>
-            <b-tabs content-class="mt-3" ref="demandeTabs" v-model="activeTabIndex">
-              <b-tab title="Demandes de prêt">
-                <div class="table-responsive">
-                  <b-table v-if="demandesPret.length > 0" striped hover :items="demandesPret" :fields="pretFields" class="pret-table">
-                    <template #cell(montant)="data">
-                      <span class="font-weight-bold">{{ formatCurrency(data.value) }}</span>
-                    </template>
-                    <template #cell(actions)="data">
-                      <b-button size="sm" variant="success" @click="traiterPret(data.item, true)" class="mr-1">
-                        <i class="fas fa-check"></i> Approuver
-                      </b-button>
-                      <b-button size="sm" variant="danger" @click="traiterPret(data.item, false)">
-                        <i class="fas fa-times"></i> Rejeter
-                      </b-button>
-                    </template>
-                  </b-table>
-                  <div v-else class="text-center text-muted py-4">Aucune demande de prêt en attente</div>
+            <div class="chart-header">
+              <h3 class="chart-title">Demandes à traiter</h3>
+              <div class="chart-actions">
+                <b-badge variant="primary" class="notification-badge">
+                  {{ totalDemandesEnAttente }}
+                </b-badge>
+              </div>
+            </div>
+
+            <b-tabs content-class="mt-3 custom-tabs" ref="demandeTabs" v-model="activeTabIndex">
+              <b-tab title="Demandes de prêt" class="custom-tab">
+                <template #title>
+                  <div class="tab-title-content">
+                    <i class="fas fa-hand-holding-usd tab-icon"></i>
+                    <span>Prêts ({{ demandesPret.length }})</span>
+                  </div>
+                </template>
+                <div class="table-container">
+                  <div v-if="demandesPret && demandesPret.length > 0">
+                    <table class="table table-striped table-hover custom-table">
+                      <thead class="custom-thead">
+                        <tr>
+                          <th>Montant</th>
+                          <th>Durée (mois)</th>
+                          <th>Client</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr v-for="pret in demandesPret" :key="pret.id">
+                          <td>
+                            <span class="amount-value">{{ formatCurrency(pret.montant) }}</span>
+                          </td>
+                          <td>{{ pret.duree }}</td>
+                          <td>{{ pret.client?.nom || '-' }} {{ pret.client?.prenoms || '' }}</td>
+                          <td>
+                            <div class="action-buttons">
+                              <b-button size="sm" variant="success" @click="traiterPret(pret, true)" class="action-btn approve">
+                                <i class="fas fa-check"></i> Approuver
+                              </b-button>
+                              <b-button size="sm" variant="outline-danger" @click="traiterPret(pret, false)" class="action-btn reject">
+                                <i class="fas fa-times"></i> Rejeter
+                              </b-button>
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div v-else class="empty-state">
+                    <i class="fas fa-check-circle empty-icon"></i>
+                    <p class="empty-text">Aucune demande de prêt en attente</p>
+                  </div>
                 </div>
               </b-tab>
 
-              <b-tab title="Demandes d'adhésion">
-                <div class="table-responsive">
-                  <b-table v-if="demandesAdhesion.length > 0" striped hover :items="demandesAdhesion" :fields="adhesionFields">
-                    <template #cell(dateDemande)="data">
-                      {{ formatDate(data.value) }}
-                    </template>
-                    <template #cell(actions)="data">
-                      <b-button size="sm" variant="success" @click="approuverAdhesion(data.item)" class="mr-1">
-                        <i class="fas fa-check"></i> Approuver
-                      </b-button>
-                      <b-button size="sm" variant="danger" @click="rejeterAdhesion(data.item)">
-                        <i class="fas fa-times"></i> Rejeter
-                      </b-button>
-                    </template>
-                  </b-table>
-                  <div v-else class="text-center text-muted py-4">Aucune demande d'adhésion en attente</div>
+              <b-tab title="Demandes d'adhésion" class="custom-tab">
+                <template #title>
+                  <div class="tab-title-content">
+                    <i class="fas fa-user-plus tab-icon"></i>
+                    <span>Adhésions ({{ demandesAdhesion.length }})</span>
+                  </div>
+                </template>
+                <div class="table-container">
+                  <div v-if="demandesAdhesion && demandesAdhesion.length > 0">
+                    <table class="table table-striped table-hover custom-table">
+                      <thead class="custom-thead">
+                        <tr>
+                          <th>Client</th>
+                          <th>Prénoms</th>
+                          <th>Tontine</th>
+                          <th>Date</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr v-for="demande in demandesAdhesion" :key="demande.id">
+                          <td>{{ demande.client?.nom || '-' }}</td>
+                          <td>{{ demande.client?.prenoms || '-' }}</td>
+                          <td>{{ demande.tontine?.nom || '-' }}</td>
+                          <td>
+                            <span class="date-value">{{ formatDate(demande.dateDemande) }}</span>
+                          </td>
+                          <td>
+                            <div class="action-buttons">
+                              <b-button size="sm" variant="success" @click="approuverAdhesion(demande)" class="action-btn approve">
+                                <i class="fas fa-check"></i> Approuver
+                              </b-button>
+                              <b-button size="sm" variant="outline-danger" @click="rejeterAdhesion(demande)" class="action-btn reject">
+                                <i class="fas fa-times"></i> Rejeter
+                              </b-button>
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div v-else class="empty-state">
+                    <i class="fas fa-user-check empty-icon"></i>
+                    <p class="empty-text">Aucune demande d'adhésion en attente</p>
+                  </div>
                 </div>
               </b-tab>
 
-              <b-tab title="Suppressions approuvées">
-                <div class="table-responsive">
+              <b-tab title="Suppressions approuvées" class="custom-tab">
+                <template #title>
+                  <div class="tab-title-content">
+                    <i class="fas fa-trash-alt tab-icon"></i>
+                    <span>Suppressions ({{ suppressionsApprouvees.length }})</span>
+                  </div>
+                </template>
+                <div class="table-container">
                   <b-table
                     v-if="suppressionsApprouvees.length > 0"
                     striped
                     hover
                     :items="suppressionsApprouvees"
                     :fields="suppressionFields"
+                    class="custom-table"
+                    thead-class="custom-thead"
                   >
                     <template #cell(dateDemandeSuppression)="data">
-                      {{ formatDate(data.value) }}
+                      <span class="date-value">{{ formatDate(data.value) }}</span>
                     </template>
                     <template #cell(dateTraitementSuppression)="data">
-                      {{ formatDate(data.value) }}
+                      <span class="date-value">{{ formatDate(data.value) }}</span>
                     </template>
                     <template #cell(actions)="data">
-                      <b-button size="sm" variant="danger" @click="validerSuppressionDefinitive(data.item)">
+                      <b-button size="sm" variant="danger" @click="validerSuppressionDefinitive(data.item)" class="action-btn delete">
                         <i class="fas fa-check-double"></i> Valider suppression
                       </b-button>
                     </template>
                   </b-table>
-                  <div v-else class="text-center text-muted py-4">Aucune suppression approuvée en attente</div>
+                  <div v-else class="empty-state">
+                    <i class="fas fa-trash empty-icon"></i>
+                    <p class="empty-text">Aucune suppression approuvée en attente</p>
+                  </div>
                 </div>
               </b-tab>
             </b-tabs>
           </div>
 
+          <!-- Section secondaire -->
           <div class="secondary-section">
-            <div class="quick-access-card">
-              <h3 class="card-title">Accès rapide</h3>
+            <!-- Accès rapide -->
+            <div class="quick-access-card custom-card">
+              <div class="card-header">
+                <h3 class="card-title">Accès rapide</h3>
+              </div>
               <div class="quick-access-grid">
                 <button class="quick-access-item" @click="navigateTo('/client')">
-                  <i class="fas fa-user-friends"></i>
                   <span>Gestion Clients</span>
                 </button>
                 <button class="quick-access-item" @click="navigateTo('/transaction')">
-                  <i class="fas fa-exchange-alt"></i>
                   <span>Transactions</span>
                 </button>
                 <button class="quick-access-item" @click="navigateTo('/tontine')">
-                  <i class="fas fa-piggy-bank"></i>
                   <span>Tontines</span>
                 </button>
                 <button class="quick-access-item" @click="navigateTo('/pret')">
-                  <i class="fas fa-hand-holding-usd"></i>
                   <span>Prêts</span>
                 </button>
               </div>
             </div>
 
-            <div class="tontines-card">
-              <div class="card-header-flex">
-                <h3 class="card-title">Mes Tontines</h3>
-                <b-badge variant="primary">{{ tontines.length }}</b-badge>
+            <!-- Tontines -->
+            <div class="tontines-card custom-card">
+              <div class="card-header">
+                <div class="card-header-flex">
+                  <h3 class="card-title">Mes Tontines</h3>
+                  <b-badge variant="primary" class="count-badge">{{ tontines.length }}</b-badge>
+                </div>
               </div>
               <div class="tontines-list">
                 <div v-for="tontine in tontines.slice(0, 5)" :key="tontine.id" class="tontine-item">
@@ -183,16 +320,20 @@
                     </button>
                   </div>
                 </div>
-                <div v-if="tontines.length === 0" class="text-center text-muted py-3">Aucune tontine</div>
+                <div v-if="tontines.length === 0" class="empty-tontines">
+                  <i class="fas fa-piggy-bank empty-icon"></i>
+                  <p class="empty-text">Aucune tontine active</p>
+                </div>
               </div>
-              <button v-if="tontines.length > 5" class="view-all-btn" @click="navigateTo('/tontine')">Voir toutes les tontines</button>
+              <button v-if="tontines.length > 5" class="view-all-btn" @click="navigateTo('/tontine')">
+                Voir toutes les tontines
+                <i class="fas fa-arrow-right"></i>
+              </button>
             </div>
           </div>
         </div>
       </div>
     </div>
-
-    <!-- Modals would be added here -->
   </div>
 </template>
 
@@ -217,26 +358,31 @@ export default {
       tontines: [],
       activeTabIndex: 0,
       pretFields: [
-        { key: 'montant', label: 'Montant' },
-        { key: 'duree', label: 'Durée (mois)' },
-        { key: 'client.nom', label: 'Client' },
+        { key: 'montant', label: 'Montant', sortable: true },
+        { key: 'duree', label: 'Durée (mois)', sortable: true },
+        { key: 'client', label: 'Client', sortable: false },
         { key: 'actions', label: 'Actions' },
       ],
       adhesionFields: [
-        { key: 'client.nom', label: 'Client' },
-        { key: 'client.prenoms', label: 'Prénoms' },
-        { key: 'tontine.nom', label: 'Tontine' },
-        { key: 'dateDemande', label: 'Date' },
+        { key: 'clientNom', label: 'Client', sortable: false },
+        { key: 'clientPrenoms', label: 'Prénoms', sortable: false },
+        { key: 'tontineNom', label: 'Tontine', sortable: false },
+        { key: 'dateDemande', label: 'Date', sortable: true },
         { key: 'actions', label: 'Actions' },
       ],
       suppressionFields: [
-        { key: 'nom', label: 'Tontine' },
+        { key: 'nom', label: 'Tontine', sortable: true },
         { key: 'motifDemandeSuppression', label: 'Motif demande' },
-        { key: 'dateDemandeSuppression', label: 'Date demande' },
-        { key: 'dateTraitementSuppression', label: 'Date approbation' },
+        { key: 'dateDemandeSuppression', label: 'Date demande', sortable: true },
+        { key: 'dateTraitementSuppression', label: 'Date approbation', sortable: true },
         { key: 'actions', label: 'Actions' },
       ],
     };
+  },
+  computed: {
+    totalDemandesEnAttente() {
+      return this.demandesPret.length + this.demandesAdhesion.length + this.suppressionsApprouvees.length;
+    },
   },
   async mounted() {
     await this.loadUserInfo();
@@ -245,11 +391,9 @@ export default {
   methods: {
     async loadUserInfo() {
       try {
-        // Get current user info from account store
         const response = await axios.get('/api/account');
         this.agentName = response.data.firstName + ' ' + response.data.lastName;
 
-        // Get agent ID from the user login
         const agentResponse = await axios.get(`/api/agents`);
         const agent = agentResponse.data.find(a => a.user?.login === response.data.login);
         if (agent) {
@@ -266,23 +410,18 @@ export default {
       }
 
       try {
-        // Load dashboard
         const dashboardResponse = await axios.get(`/api/agent/dashboard/${this.agentId}`);
         this.dashboardData = dashboardResponse.data;
 
-        // Load demandes de prêt
         const pretResponse = await axios.get(`/api/agent/demandes-pret/${this.agentId}`);
         this.demandesPret = pretResponse.data;
 
-        // Load demandes d'adhésion
         const adhesionResponse = await axios.get(`/api/agent/demandes-adhesion/${this.agentId}`);
         this.demandesAdhesion = adhesionResponse.data;
 
-        // Load suppressions approuvées en attente de validation agent
         const suppressionsResponse = await axios.get('/api/tontines/suppressions-approuvees-en-attente');
         this.suppressionsApprouvees = suppressionsResponse.data;
 
-        // Load tontines
         const tontineResponse = await axios.get(`/api/agent/tontines`, {
           params: { agentId: this.agentId },
         });
@@ -500,15 +639,12 @@ export default {
       return new Date(dateString).toLocaleDateString('fr-FR', options);
     },
     showDepositModal() {
-      // Implementation for deposit modal
       this.$router.push('/transaction/new');
     },
     showWithdrawalModal() {
-      // Implementation for withdrawal modal
       this.$router.push('/transaction/new');
     },
     showClientModal() {
-      // Implementation for client modal
       this.$router.push('/client/new');
     },
     navigateTo(route) {
@@ -522,37 +658,54 @@ export default {
 .dashboard-agent {
   display: flex;
   min-height: 100vh;
-  background-color: #f5f7fa;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .main-content {
   flex-grow: 1;
-  margin-left: 300px;
+  margin-left: 280px;
   padding: 2rem;
-  background-color: #f5f7fa;
+  background: transparent;
 }
 
+/* Header amélioré */
 .dashboard-header {
+  background: linear-gradient(135deg, #0e2f45 0%, #1a4d6d 50%);
+  border-radius: 16px;
+  padding: 2rem;
   margin-bottom: 2rem;
-  margin-top: 0;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.2);
 }
 
-.dashboard-header h2 {
-  color: #4887b1;
+.header-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.welcome-title {
+  color: #ffffff;
   font-weight: 700;
   margin-bottom: 0.5rem;
-  font-size: 1.8rem;
+  font-size: 2rem;
 }
 
-.dashboard-header .highlight {
-  color: #f1c40f;
+.welcome-title .highlight {
+  color: #f59e0b;
+  text-shadow: 0 2px 4px rgba(245, 158, 11, 0.3);
 }
 
 .subtitle {
-  color: #7f8c8d;
+  color: rgba(255, 255, 255, 0.9);
   font-size: 1.1rem;
-  margin-bottom: 1.5rem;
+  margin: 0;
 }
 
 .quick-actions {
@@ -561,99 +714,286 @@ export default {
   flex-wrap: wrap;
 }
 
-.quick-actions .btn {
-  border-radius: 8px;
-  padding: 0.5rem 1.2rem;
-  font-weight: 500;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+.action-btn {
+  border-radius: 12px;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  border: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
+.action-btn.primary {
+  background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+  color: white;
+}
+
+.action-btn.secondary {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.action-btn.success {
+  background: transparent;
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn-content {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-icon {
+  font-size: 1rem;
+}
+
+/* Décoration header */
+.header-decoration {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow: hidden;
+}
+
+.decoration-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.circle-1 {
+  width: 120px;
+  height: 120px;
+  top: -40px;
+  right: -40px;
+}
+
+.circle-2 {
+  width: 80px;
+  height: 80px;
+  bottom: -20px;
+  right: 100px;
+}
+
+.circle-3 {
+  width: 60px;
+  height: 60px;
+  bottom: 40px;
+  right: 200px;
+}
+
+/* Loader amélioré */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+.loader-wrapper {
+  text-align: center;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid #dbeafe;
+  border-top: 4px solid #0e2f45;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-text {
+  color: #6b7280;
+  font-weight: 500;
+}
+
+/* Cartes de statistiques */
 .stats-summary {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 1.5rem;
   margin-bottom: 2rem;
 }
 
 .stat-card {
-  border-radius: 12px;
+  background: #ffffff;
+  border-radius: 16px;
   padding: 1.5rem;
-  color: white;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  transition: transform 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
 }
 
 .stat-card.clickable {
   cursor: pointer;
 }
 
-.stat-card:hover {
-  transform: translateY(-5px);
+.stat-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0.05;
 }
 
-.stat-card.clickable:hover {
-  transform: translateY(-5px) scale(1.02);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+.stat-card.clients-card .stat-background {
+  background: #0e2f45;
 }
 
-.stat-content h3 {
-  font-size: 1rem;
-  margin-bottom: 0.5rem;
-  font-weight: 500;
-  opacity: 0.9;
+.stat-card.loans-card .stat-background {
+  background: #f59e0b;
+}
+
+.stat-card.adhesion-card .stat-background {
+  background: #10b981;
+}
+
+.stat-card.tontines-card .stat-background {
+  background: #3b82f6;
+}
+
+.wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 30px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+}
+
+.stat-content {
+  position: relative;
+  z-index: 2;
+}
+
+.stat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.stat-header h3 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #6b7280;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-title-icon {
+  font-size: 1.2rem;
+  opacity: 0.7;
+}
+
+.stat-card.clients-card .stat-title-icon {
+  color: #2563eb;
+}
+
+.stat-card.loans-card .stat-title-icon {
+  color: #f59e0b;
+}
+
+.stat-card.adhesion-card .stat-title-icon {
+  color: #10b981;
+}
+
+.stat-card.tontines-card .stat-title-icon {
+  color: #3b82f6;
 }
 
 .stat-value {
-  font-size: 1.8rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin: 0.5rem 0;
+  line-height: 1;
+}
+
+.stat-card.clients-card .stat-value {
+  color: #2563eb;
+}
+
+.stat-card.loans-card .stat-value {
+  color: #f59e0b;
+}
+
+.stat-card.adhesion-card .stat-value {
+  color: #10b981;
+}
+
+.stat-card.tontines-card .stat-value {
+  color: #3b82f6;
+}
+
+.stat-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.footer-icon {
+  font-size: 0.8rem;
+  opacity: 0.7;
 }
 
 .stat-detail {
   font-size: 0.85rem;
-  opacity: 0.8;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.stat-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
   display: flex;
   align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.9);
+  color: #374151;
+  font-size: 0.8rem;
+  transition: all 0.3s ease;
 }
 
-.stat-icon {
-  font-size: 2.5rem;
-  opacity: 0.2;
+.stat-card:hover .stat-badge {
+  transform: translateX(3px);
 }
 
-.blue-gradient {
-  background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
-}
-
-.yellow-gradient {
-  background: linear-gradient(135deg, #f1c40f 0%, #f39c12 100%);
-}
-
-.green-gradient {
-  background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
-}
-
-.blue-light {
-  background: #e8f4fc;
-  color: #3498db;
-}
-
-.blue-light .stat-detail {
-  color: #3498db !important;
-}
-
-.yellow-light {
-  background: #fef9e7;
-  color: #d35400;
-}
-
-.yellow-light .stat-detail {
-  color: #d35400 !important;
-}
-
+/* Section des graphiques */
 .charts-container {
   display: grid;
   grid-template-columns: 2fr 1fr;
@@ -661,54 +1001,161 @@ export default {
   margin-bottom: 2rem;
 }
 
-@media (max-width: 992px) {
+@media (max-width: 1200px) {
   .charts-container {
     grid-template-columns: 1fr;
   }
 }
 
+/* Cartes personnalisées */
+.custom-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
 .main-chart {
-  background: white;
-  border-radius: 12px;
+  background: #ffffff;
+  border-radius: 16px;
   padding: 1.5rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
-.chart-title {
-  color: #3498db;
-  margin-bottom: 1rem;
-  font-size: 1.2rem;
-  font-weight: 600;
-}
-
-.secondary-section {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.quick-access-card,
-.tontines-card {
-  background: white;
-  border-radius: 12px;
-  padding: 1.5rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-}
-
-.card-title {
-  color: #3498db;
-  margin-bottom: 1.2rem;
-  font-size: 1.1rem;
-  font-weight: 600;
-}
-
-.card-header-flex {
+.chart-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1.2rem;
+  margin-bottom: 1.5rem;
 }
 
+.chart-title {
+  color: #374151;
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.title-icon {
+  color: #2563eb;
+}
+
+.notification-badge {
+  background: #f59e0b;
+  border-radius: 20px;
+  padding: 0.35rem 0.75rem;
+  font-weight: 600;
+}
+
+/* Tabs personnalisées */
+.custom-tabs {
+  border: none;
+}
+
+.custom-tab .tab-title-content {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+}
+
+.tab-icon {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+/* Tables personnalisées */
+.table-container {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.custom-table {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.custom-thead {
+  background: linear-gradient(135deg, #0e2f45 0%, #1a4d6d 50%);
+}
+
+.custom-thead th {
+  color: white;
+  font-weight: 600;
+  border: none;
+  padding: 1rem;
+}
+
+.custom-table td {
+  padding: 1rem;
+  vertical-align: middle;
+  border-color: rgba(0, 0, 0, 0.05);
+}
+
+.amount-value {
+  font-weight: 700;
+  color: #2563eb;
+}
+
+.date-value {
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.action-btn.approve {
+  background: #db7815;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.action-btn.reject {
+  border-color: #3d0ced;
+  color: #e4820a;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.action-btn.delete {
+  background: #0e0b1d;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+/* États vides */
+.empty-state {
+  text-align: center;
+  padding: 3rem 2rem;
+  color: #6b7280;
+}
+
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+.empty-text {
+  font-size: 1.1rem;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Accès rapide */
 .quick-access-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -720,43 +1167,93 @@ export default {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 1.5rem 0.5rem;
-  border-radius: 8px;
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
+  padding: 1.5rem 1rem;
+  border-radius: 12px;
+  background: #f3f4f6;
+  border: 2px solid transparent;
   transition: all 0.3s ease;
   cursor: pointer;
+  text-decoration: none;
+  color: inherit;
 }
 
 .quick-access-item:hover {
-  background-color: #e8f4fc;
+  background: #ffffff;
+  border-color: #2563eb;
   transform: translateY(-3px);
-  box-shadow: 0 4px 8px rgba(52, 152, 219, 0.2);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.15);
 }
 
-.quick-access-item i {
-  font-size: 1.8rem;
-  color: #3498db;
-  margin-bottom: 0.8rem;
+.access-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.access-icon.clients {
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+  color: white;
+}
+
+.access-icon.transactions {
+  background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+  color: white;
+}
+
+.access-icon.tontines {
+  background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+  color: white;
+}
+
+.access-icon.loans {
+  background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+  color: white;
 }
 
 .quick-access-item span {
-  color: #4a5568;
-  font-weight: 500;
-  font-size: 0.9rem;
+  font-weight: 600;
+  color: #374151;
+  text-align: center;
 }
 
+/* Liste des tontines */
 .tontines-list {
   max-height: 300px;
   overflow-y: auto;
+  margin-bottom: 1rem;
 }
 
 .tontine-item {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 0.8rem 0;
-  border-bottom: 1px solid #edf2f7;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 12px;
+  background: #f3f4f6;
+  margin-bottom: 0.75rem;
+  transition: all 0.3s ease;
+}
+
+.tontine-item:hover {
+  background: #dbeafe;
+  transform: translateX(5px);
+}
+
+.tontine-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1rem;
 }
 
 .tontine-info {
@@ -765,12 +1262,12 @@ export default {
 
 .tontine-name {
   margin: 0;
-  font-weight: 500;
-  color: #2d3748;
+  font-weight: 600;
+  color: #374151;
 }
 
 .tontine-detail {
-  color: #718096;
+  color: #6b7280;
   font-size: 0.85rem;
 }
 
@@ -779,51 +1276,99 @@ export default {
   gap: 0.5rem;
 }
 
-.view-btn {
-  width: 32px;
-  height: 32px;
+.view-btn,
+.delete-btn {
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  background-color: #e8f4fc;
   border: none;
-  color: #3498db;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.view-btn {
+  background: #dbeafe;
+  color: #0e2f45;
 }
 
 .view-btn:hover {
-  background-color: #3498db;
+  background: #2563eb;
   color: white;
 }
 
 .delete-btn {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background-color: #fde8e8;
-  border: none;
-  color: #e74c3c;
-  cursor: pointer;
-  transition: all 0.2s;
+  background: #fef2f2;
+  color: #31314f;
 }
 
 .delete-btn:hover {
-  background-color: #e74c3c;
+  background: #2e2e75;
   color: white;
+}
+
+.empty-tontines {
+  text-align: center;
+  padding: 2rem;
+  color: #6b7280;
 }
 
 .view-all-btn {
   width: 100%;
-  padding: 0.5rem;
-  margin-top: 1rem;
-  background: none;
-  border: none;
-  color: #3498db;
-  font-weight: 500;
+  padding: 0.75rem;
+  background: transparent;
+  border: 2px solid #dbeafe;
+  color: #0e2f45;
+  border-radius: 12px;
+  font-weight: 600;
   cursor: pointer;
-  transition: color 0.2s;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
 }
 
 .view-all-btn:hover {
-  color: #2980b9;
+  background: #dbeafe;
+  transform: translateY(-2px);
+}
+
+.count-badge {
+  background: #f59e0b;
+  border-radius: 20px;
+  padding: 0.35rem 0.75rem;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0;
+    padding: 1rem;
+  }
+
+  .header-content {
+    flex-direction: column;
+  }
+
+  .quick-actions {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .stats-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .quick-access-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
 }
 </style>

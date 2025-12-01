@@ -46,16 +46,12 @@
             <div class="stat-wave"></div>
           </div>
           <div class="stat-content">
-            <div class="stat-icon">
-              <font-awesome-icon icon="list"></font-awesome-icon>
-            </div>
+            <div class="stat-icon"></div>
             <div class="stat-info">
               <h3>{{ prets.length }}</h3>
               <p>Total demandes</p>
             </div>
-            <div class="stat-trend">
-              <font-awesome-icon icon="file-alt"></font-awesome-icon>
-            </div>
+            <div class="stat-trend"></div>
           </div>
         </div>
 
@@ -64,16 +60,12 @@
             <div class="stat-wave"></div>
           </div>
           <div class="stat-content">
-            <div class="stat-icon">
-              <font-awesome-icon icon="clock"></font-awesome-icon>
-            </div>
+            <div class="stat-icon"></div>
             <div class="stat-info">
               <h3>{{ pretsEnAttente }}</h3>
               <p>En attente</p>
             </div>
-            <div class="stat-trend">
-              <font-awesome-icon icon="hourglass-half"></font-awesome-icon>
-            </div>
+            <div class="stat-trend"></div>
           </div>
         </div>
 
@@ -82,16 +74,12 @@
             <div class="stat-wave"></div>
           </div>
           <div class="stat-content">
-            <div class="stat-icon">
-              <font-awesome-icon icon="check-circle"></font-awesome-icon>
-            </div>
+            <div class="stat-icon"></div>
             <div class="stat-info">
               <h3>{{ pretsApprouves }}</h3>
               <p>Approuvés</p>
             </div>
-            <div class="stat-trend">
-              <font-awesome-icon icon="thumbs-up"></font-awesome-icon>
-            </div>
+            <div class="stat-trend"></div>
           </div>
         </div>
 
@@ -100,16 +88,12 @@
             <div class="stat-wave"></div>
           </div>
           <div class="stat-content">
-            <div class="stat-icon">
-              <font-awesome-icon icon="money-bill-wave"></font-awesome-icon>
-            </div>
+            <div class="stat-icon"></div>
             <div class="stat-info">
               <h3>{{ formatCurrency(montantTotalApprouve) }}</h3>
               <p>Montant approuvé</p>
             </div>
-            <div class="stat-trend">
-              <font-awesome-icon icon="chart-line"></font-awesome-icon>
-            </div>
+            <div class="stat-trend"></div>
           </div>
         </div>
       </div>

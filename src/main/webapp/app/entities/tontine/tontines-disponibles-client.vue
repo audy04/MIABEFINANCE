@@ -46,7 +46,7 @@
               <p>Tontines disponibles</p>
             </div>
             <div class="stat-trend">
-              <font-awesome-icon icon="trending-up"></font-awesome-icon>
+              <font-awesome-icon icon="chart-line"></font-awesome-icon>
             </div>
           </div>
         </div>

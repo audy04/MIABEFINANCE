@@ -4,7 +4,7 @@
     <div class="sidebar-header">
       <div class="logo-section">
         <div class="logo-icon">
-          <i class="bi bi-person-circle"></i>
+          <img src="./miabefinance.jpg" alt="descrption" style="width: 40px; height: 40px; border-radius: 8px" />
         </div>
         <div class="logo-text">
           <h3>MIABEFINANCE</h3>
@@ -126,7 +126,7 @@
         </transition>
       </div>
 
-      <!-- Mes Transactions -->
+      <!-- Mes Transactions - MASQUÉ TEMPORAIREMENT
       <div class="menu-section">
         <div class="section-title" @click="toggleSection('transactions')">
           <div class="menu-icon">
@@ -158,6 +158,7 @@
           </div>
         </transition>
       </div>
+      -->
 
       <!-- Mon Compte -->
       <div class="menu-section">
@@ -255,7 +256,7 @@ onMounted(() => {
 .sidebar-client {
   width: 300px;
   min-height: 100vh;
-  background: linear-gradient(135deg, #0e2f45 0%, #1a4d6d 50%, #0e2f45 100%);
+  background: linear-gradient(135deg, #0e2f45 0%, #1a4d6d 50%);
   color: white;
   display: flex;
   flex-direction: column;
@@ -315,7 +316,7 @@ onMounted(() => {
   margin: 0;
   font-size: 1.3rem;
   font-weight: 700;
-  background: linear-gradient(135deg, #fff 0%, #fd9822 100%);
+  background: linear-gradient(135deg, #fd9822 50%, #fd9822 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

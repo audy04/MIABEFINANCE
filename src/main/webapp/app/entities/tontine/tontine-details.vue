@@ -14,7 +14,7 @@
               </button>
               <div class="header-title">
                 <div class="title-icon">
-                  <font-awesome-icon icon="cash-stack"></font-awesome-icon>
+                  <font-awesome-icon icon="coins"></font-awesome-icon>
                 </div>
                 <h1>Détails de la tontine</h1>
               </div>

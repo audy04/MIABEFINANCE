@@ -41,6 +41,7 @@ const DemandesSuppressionGerant = () => import('@/entities/demandes-suppression/
 
 const DepotPaiement = () => import('@/entities/paiement/depot-paiement.vue');
 const HistoriquePaiements = () => import('@/entities/paiement/historique-paiements.vue');
+const PaiementSucces = () => import('@/entities/paiement/paiement-succes.vue');
 
 // jhipster-needle-add-entity-to-router-import - JHipster will import entities to the router here
 
@@ -148,7 +149,7 @@ export default {
       path: 'transaction',
       name: 'Transaction',
       component: Transaction,
-      meta: { authorities: [Authority.AGENT] },
+      meta: { authorities: [Authority.CLIENT, Authority.AGENT, Authority.GERANT] },
     },
     {
       path: 'transaction/new',
@@ -268,7 +269,13 @@ export default {
       path: 'paiements/historique',
       name: 'HistoriquePaiements',
       component: HistoriquePaiements,
-      meta: { authorities: [Authority.CLIENT] },
+      meta: { authorities: [Authority.CLIENT, Authority.AGENT, Authority.GERANT] },
+    },
+    {
+      path: 'paiement-succes',
+      name: 'PaiementSucces',
+      component: PaiementSucces,
+      // Route publique - pas d'authentification requise
     },
     {
       path: 'demandes-suppression',

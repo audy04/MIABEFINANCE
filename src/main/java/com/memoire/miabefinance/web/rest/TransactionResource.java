@@ -1,6 +1,8 @@
 package com.memoire.miabefinance.web.rest;
 
+import com.memoire.miabefinance.repository.ClientRepository;
 import com.memoire.miabefinance.repository.TransactionRepository;
+import com.memoire.miabefinance.security.SecurityUtils;
 import com.memoire.miabefinance.service.TransactionQueryService;
 import com.memoire.miabefinance.service.TransactionService;
 import com.memoire.miabefinance.service.criteria.TransactionCriteria;
@@ -23,6 +25,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+import tech.jhipster.service.filter.LongFilter;
 import tech.jhipster.web.util.HeaderUtil;
 import tech.jhipster.web.util.PaginationUtil;
 import tech.jhipster.web.util.ResponseUtil;
@@ -47,14 +50,18 @@ public class TransactionResource {
 
     private final TransactionQueryService transactionQueryService;
 
+    private final ClientRepository clientRepository;
+
     public TransactionResource(
         TransactionService transactionService,
         TransactionRepository transactionRepository,
-        TransactionQueryService transactionQueryService
+        TransactionQueryService transactionQueryService,
+        ClientRepository clientRepository
     ) {
         this.transactionService = transactionService;
         this.transactionRepository = transactionRepository;
         this.transactionQueryService = transactionQueryService;
+        this.clientRepository = clientRepository;
     }
 
     /**
@@ -158,6 +165,20 @@ public class TransactionResource {
         @org.springdoc.core.annotations.ParameterObject Pageable pageable
     ) {
         LOG.debug("REST request to get Transactions by criteria: {}", criteria);
+
+        // Si l'utilisateur est un CLIENT, filtrer uniquement ses transactions
+        if (SecurityUtils.hasCurrentUserThisAuthority("ROLE_CLIENT")) {
+            String currentLogin = SecurityUtils.getCurrentUserLogin().orElseThrow(() -> new RuntimeException("User not found"));
+            clientRepository
+                .findOneByUserLogin(currentLogin)
+                .ifPresent(client -> {
+                    if (criteria.getClientId() == null) {
+                        LongFilter clientIdFilter = new LongFilter();
+                        clientIdFilter.setEquals(client.getId());
+                        criteria.setClientId(clientIdFilter);
+                    }
+                });
+        }
 
         Page<TransactionDTO> page = transactionQueryService.findByCriteria(criteria, pageable);
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);

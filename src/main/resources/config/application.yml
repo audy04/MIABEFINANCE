@@ -234,3 +234,4 @@ application:
     private-key: sk_sandbox_YOUR_PRIVATE_KEY # Remplacer par votre clé privée FedaPay
     environment: sandbox # sandbox ou live
     callback-url: http://localhost:8080/api/paiements/webhook
+    return-url: http://localhost:9000/#/paiement-succes

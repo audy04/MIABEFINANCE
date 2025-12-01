@@ -86,8 +86,13 @@ public class SecurityConfiguration {
                     .requestMatchers(mvc.pattern("/api/clients/**")).hasAnyAuthority(AuthoritiesConstants.AGENT, AuthoritiesConstants.GERANT)
                     .requestMatchers(mvc.pattern("/api/prets/**")).hasAnyAuthority(AuthoritiesConstants.AGENT, AuthoritiesConstants.GERANT)
             
-                                    // COMPTABLE - Transactions financières
-                   // .requestMatchers(mvc.pattern("/api/transactions/**")).hasAnyAuthority(AuthoritiesConstants.COMPTABLE, AuthoritiesConstants.ADMIN)
+                                    // Transactions - Accessible par CLIENT, AGENT, GERANT et ADMIN
+                    .requestMatchers(mvc.pattern("/api/transactions/**")).hasAnyAuthority(
+                        AuthoritiesConstants.CLIENT,
+                        AuthoritiesConstants.AGENT,
+                        AuthoritiesConstants.GERANT,
+                        AuthoritiesConstants.ADMIN
+                    )
             
                                      // CLIENT - Accès limité
                     .requestMatchers(mvc.pattern("/api/mon-compte/**")).hasAuthority(AuthoritiesConstants.CLIENT)

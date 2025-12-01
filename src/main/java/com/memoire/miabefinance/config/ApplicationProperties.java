@@ -45,6 +45,7 @@ public class ApplicationProperties {
         private String privateKey;
         private String environment = "sandbox";
         private String callbackUrl;
+        private String returnUrl;
 
         public String getPublicKey() {
             return publicKey;
@@ -76,6 +77,14 @@ public class ApplicationProperties {
 
         public void setCallbackUrl(String callbackUrl) {
             this.callbackUrl = callbackUrl;
+        }
+
+        public String getReturnUrl() {
+            return returnUrl;
+        }
+
+        public void setReturnUrl(String returnUrl) {
+            this.returnUrl = returnUrl;
         }
     }
     // jhipster-needle-application-properties-property-class

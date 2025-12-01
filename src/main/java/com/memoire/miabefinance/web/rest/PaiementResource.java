@@ -1,5 +1,8 @@
 package com.memoire.miabefinance.web.rest;
 
+import com.memoire.miabefinance.repository.AgentRepository;
+import com.memoire.miabefinance.repository.ClientRepository;
+import com.memoire.miabefinance.security.SecurityUtils;
 import com.memoire.miabefinance.service.PaiementService;
 import com.memoire.miabefinance.service.dto.PaiementDTO;
 import com.memoire.miabefinance.web.rest.errors.BadRequestAlertException;
@@ -32,9 +35,13 @@ public class PaiementResource {
     private String applicationName;
 
     private final PaiementService paiementService;
+    private final AgentRepository agentRepository;
+    private final ClientRepository clientRepository;
 
-    public PaiementResource(PaiementService paiementService) {
+    public PaiementResource(PaiementService paiementService, AgentRepository agentRepository, ClientRepository clientRepository) {
         this.paiementService = paiementService;
+        this.agentRepository = agentRepository;
+        this.clientRepository = clientRepository;
     }
 
     /**
@@ -174,12 +181,42 @@ public class PaiementResource {
 
     /**
      * {@code GET  /paiements} : get all the paiements.
+     * Filtre selon le rôle de l'utilisateur:
+     * - CLIENT: uniquement ses propres paiements
+     * - AGENT: uniquement les paiements de ses clients
+     * - GERANT/ADMIN: tous les paiements
      *
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of paiements in body.
      */
     @GetMapping("")
     public List<PaiementDTO> getAllPaiements() {
         log.debug("REST request to get all Paiements");
+
+        String currentLogin = SecurityUtils.getCurrentUserLogin().orElseThrow(() -> new RuntimeException("User not found"));
+
+        // Si l'utilisateur est un CLIENT, filtrer uniquement ses paiements
+        if (SecurityUtils.hasCurrentUserThisAuthority("ROLE_CLIENT")) {
+            return clientRepository
+                .findOneByUserLogin(currentLogin)
+                .map(client -> {
+                    log.debug("Filtering paiements for client: {}", client.getId());
+                    return paiementService.findByClientId(client.getId());
+                })
+                .orElseThrow(() -> new RuntimeException("Client not found for user: " + currentLogin));
+        }
+
+        // Si l'utilisateur est un AGENT, filtrer uniquement les paiements de ses clients
+        if (SecurityUtils.hasCurrentUserThisAuthority("ROLE_AGENT")) {
+            return agentRepository
+                .findOneByUserLogin(currentLogin)
+                .map(agent -> {
+                    log.debug("Filtering paiements for agent's clients: {}", agent.getId());
+                    return paiementService.findByAgentId(agent.getId());
+                })
+                .orElseThrow(() -> new RuntimeException("Agent not found for user: " + currentLogin));
+        }
+
+        // Sinon (GERANT, ADMIN), retourner tous les paiements
         return paiementService.findAll();
     }
 

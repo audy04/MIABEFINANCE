@@ -49,13 +49,11 @@ public class Transaction implements Serializable {
     @JsonIgnoreProperties(value = { "user", "tontines", "prets", "transactions", "agent" }, allowSetters = true)
     private Client client;
 
-    @ManyToOne(optional = false)
-    @NotNull
+    @ManyToOne(fetch = FetchType.LAZY)
     @JsonIgnoreProperties(value = { "agence", "clients", "transactions" }, allowSetters = true)
     private Tontine tontine;
 
-    @ManyToOne(optional = false)
-    @NotNull
+    @ManyToOne(fetch = FetchType.LAZY)
     @JsonIgnoreProperties(value = { "client", "agent", "transactions" }, allowSetters = true)
     private Pret pret;
 

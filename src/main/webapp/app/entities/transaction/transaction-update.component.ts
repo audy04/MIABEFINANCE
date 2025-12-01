@@ -70,6 +70,15 @@ export default defineComponent({
         .retrieve()
         .then(res => {
           tontines.value = res.data;
+
+          // Pré-remplir la tontine si tontineId est passé en query param
+          if (route.query?.tontineId) {
+            const tontineId = Number(route.query.tontineId);
+            const selectedTontine = res.data.find(t => t.id === tontineId);
+            if (selectedTontine) {
+              transaction.value.tontine = selectedTontine;
+            }
+          }
         });
       pretService()
         .retrieve()
@@ -79,6 +88,15 @@ export default defineComponent({
     };
 
     initRelationships();
+
+    // Pré-remplir le montant et le type de transaction si passés en query param
+    if (route.query?.montant) {
+      transaction.value.montant = String(route.query.montant);
+    }
+    if (route.query?.tontineId) {
+      // Si on vient d'une tontine, le type de transaction est COTISATION
+      transaction.value.typeTransaction = TransactionType.COTISATION;
+    }
 
     const { t: t$ } = useI18n();
     const validations = useValidation();
@@ -95,12 +113,8 @@ export default defineComponent({
       client: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
-      tontine: {
-        required: validations.required(t$('entity.validation.required').toString()),
-      },
-      pret: {
-        required: validations.required(t$('entity.validation.required').toString()),
-      },
+      tontine: {},
+      pret: {},
     };
     const v$ = useVuelidate(validationRules, transaction as any);
     v$.value.$validate();

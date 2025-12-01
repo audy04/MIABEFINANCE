@@ -104,7 +104,7 @@
           </div>
           <div class="form-group">
             <label class="form-control-label" v-text="t$('miabefinanceApp.transaction.tontine')" for="transaction-tontine"></label>
-            <select class="form-control" id="transaction-tontine" data-cy="tontine" name="tontine" v-model="transaction.tontine" required>
+            <select class="form-control" id="transaction-tontine" data-cy="tontine" name="tontine" v-model="transaction.tontine">
               <option v-if="!transaction.tontine" :value="null" selected></option>
               <option
                 :value="transaction.tontine && tontineOption.id === transaction.tontine.id ? transaction.tontine : tontineOption"
@@ -120,7 +120,7 @@
           </div>
           <div class="form-group">
             <label class="form-control-label" v-text="t$('miabefinanceApp.transaction.pret')" for="transaction-pret"></label>
-            <select class="form-control" id="transaction-pret" data-cy="pret" name="pret" v-model="transaction.pret" required>
+            <select class="form-control" id="transaction-pret" data-cy="pret" name="pret" v-model="transaction.pret">
               <option v-if="!transaction.pret" :value="null" selected></option>
               <option
                 :value="transaction.pret && pretOption.id === transaction.pret.id ? transaction.pret : pretOption"

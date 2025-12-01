@@ -56,8 +56,27 @@ public class FedaPayService {
             requestBody.put("amount", paiementDTO.getMontant().intValue());
             requestBody.put("currency", Map.of("iso", "XOF"));
             requestBody.put("customer", customer);
-            requestBody.put("callback_url", applicationProperties.getFedapay().getCallbackUrl()); // Au niveau racine
-            requestBody.put("custom_metadata", Map.of("reference", paiementDTO.getReferenceExterne()));
+            requestBody.put("callback_url", applicationProperties.getFedapay().getCallbackUrl()); // Webhook serveur-à-serveur
+
+            // URL de retour pour l'utilisateur après paiement - redirection vers la page de détails de la tontine
+            if (applicationProperties.getFedapay().getReturnUrl() != null && paiementDTO.getTontineId() != null) {
+                // Rediriger vers la page de détails de la tontine après paiement
+                String returnUrl = applicationProperties
+                    .getFedapay()
+                    .getReturnUrl()
+                    .replace("/paiement-succes", "/tontine/" + paiementDTO.getTontineId() + "/view");
+                requestBody.put("return_url", returnUrl);
+            } else if (applicationProperties.getFedapay().getReturnUrl() != null) {
+                requestBody.put("return_url", applicationProperties.getFedapay().getReturnUrl());
+            }
+
+            // Stocker l'ID de la tontine dans les métadonnées
+            Map<String, Object> metadata = new java.util.HashMap<>();
+            metadata.put("reference", paiementDTO.getReferenceExterne());
+            if (paiementDTO.getTontineId() != null) {
+                metadata.put("tontineId", paiementDTO.getTontineId().toString());
+            }
+            requestBody.put("custom_metadata", metadata);
 
             HttpHeaders headers = createHeaders();
             HttpEntity<Map<String, Object>> request = new HttpEntity<>(requestBody, headers);

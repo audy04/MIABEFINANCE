@@ -6,10 +6,9 @@
       <header class="dashboard-header">
         <div class="header-content">
           <div class="welcome-section">
-            <div class="welcome-badge">
-              <i class="fas fa-calendar-check"></i>
+            <h1>
               <span>{{ getCurrentGreeting() }}</span>
-            </div>
+            </h1>
             <h1>
               <span class="highlight">{{ dashboardData.prenoms }} {{ dashboardData.nom }}</span> !
             </h1>
@@ -82,9 +81,6 @@
                 <span class="stat-detail">Tontines actives</span>
               </div>
             </div>
-            <div class="stat-badge">
-              <i class="fas fa-chevron-right"></i>
-            </div>
           </div>
 
           <!-- Carte Tontines disponibles -->
@@ -101,9 +97,6 @@
                 <p class="stat-value">{{ dashboardData.tontinesDisponibles?.length || 0 }}</p>
                 <span class="stat-detail">Nouvelles opportunités</span>
               </div>
-            </div>
-            <div class="stat-badge">
-              <i class="fas fa-plus-circle"></i>
             </div>
           </div>
 
@@ -122,9 +115,6 @@
                 <span class="stat-detail">Demandes en cours</span>
               </div>
             </div>
-            <div class="stat-badge">
-              <i class="fas fa-hourglass-half"></i>
-            </div>
           </div>
 
           <!-- Carte Prêts -->
@@ -141,9 +131,6 @@
                 <p class="stat-value">{{ dashboardData.mesPrets?.length || 0 }}</p>
                 <span class="stat-detail">{{ dashboardData.nombrePretsEnAttente || 0 }} en attente</span>
               </div>
-            </div>
-            <div class="stat-badge">
-              <i class="fas fa-file-invoice-dollar"></i>
             </div>
           </div>
 
@@ -162,7 +149,6 @@
                 <span class="stat-detail">Compte en règle</span>
               </div>
             </div>
-            <div class="status-indicator active"></div>
           </div>
         </div>
 
@@ -172,7 +158,6 @@
           <div class="section-container chart-section" ref="mesTontinesSection">
             <div class="section-header">
               <div class="section-title">
-                <i class="fas fa-chart-pie"></i>
                 <h3>Répartition de mes activités</h3>
               </div>
             </div>
@@ -199,7 +184,6 @@
           <div class="section-container chart-section" ref="mesPretSection">
             <div class="section-header">
               <div class="section-title">
-                <i class="fas fa-chart-bar"></i>
                 <h3>Analyse financière</h3>
               </div>
               <button class="btn-primary" @click="navigateTo('/pret/new')">
@@ -220,6 +204,7 @@
               </div>
               <div class="info-card">
                 <i class="fas fa-hand-holding-usd"></i>
+
                 <div>
                   <span class="info-label">Total prêts</span>
                   <span class="info-value">{{ formatCurrency(calculateTotalPrets()) }}</span>
@@ -675,29 +660,11 @@ export default {
 </script>
 
 <style scoped>
-/* Variables de couleurs */
-:root {
-  --primary-blue: #1e40af;
-  --secondary-blue: #3b82f6;
-  --light-blue: #dbeafe;
-  --primary-orange: #ff6b35;
-  --secondary-orange: #ff8c42;
-  --light-orange: #ffe4d6;
-  --dark-gray: #1f2937;
-  --medium-gray: #6b7280;
-  --light-gray: #f3f4f6;
-  --white: #ffffff;
-  --success: #10b981;
-  --warning: #f59e0b;
-  --danger: #ef4444;
-  --info: #3b82f6;
-}
-
 /* Structure principale */
 .client-dashboard {
   display: flex;
   min-height: 100vh;
-  background: linear-gradient(135deg, var(--light-blue) 0%, #f0f9ff 50%, var(--light-gray) 100%);
+  background: linear-gradient(135deg, #dbeafe 0%, #f0f9ff 50%, #f3f4f6 100%);
   font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
@@ -730,22 +697,22 @@ export default {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: var(--white);
+  background: #ffffff;
   padding: 0.5rem 1rem;
   border-radius: 50px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
   margin-bottom: 1rem;
   font-size: 0.9rem;
-  color: var(--primary-blue);
+  color: #1e40af;
   font-weight: 500;
 }
 
 .welcome-badge i {
-  color: var(--primary-orange);
+  color: #44271c;
 }
 
 .welcome-section h1 {
-  color: var(--dark-gray);
+  color: #1f2937;
   font-weight: 700;
   margin-bottom: 0.5rem;
   font-size: 2.2rem;
@@ -753,14 +720,14 @@ export default {
 }
 
 .welcome-section .highlight {
-  color: var(--primary-orange);
-  background: linear-gradient(135deg, var(--primary-orange), var(--secondary-orange));
+  color: #fd9822;
+  background: linear-gradient(135deg, #ff6b35, #ff8c42);
   -webkit-background-clip: text;
-  -webkit-text-fill-color: var(--primary-orange);
+  -webkit-text-fill-color: #f7ab1f;
 }
 
 .welcome-section .subtitle {
-  color: var(--medium-gray);
+  color: #6b7280;
   font-size: 1.1rem;
   margin: 0;
 }
@@ -775,7 +742,7 @@ export default {
   display: flex;
   align-items: center;
   gap: 1rem;
-  background: var(--white);
+  background: #ffffff;
   padding: 1.5rem;
   border-radius: 16px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
@@ -791,11 +758,11 @@ export default {
   width: 50px;
   height: 50px;
   border-radius: 12px;
-  background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+  background: linear-gradient(135deg, #1e40af, #3b82f6);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--white);
+  color: #ffffff;
   font-size: 1.2rem;
 }
 
@@ -804,21 +771,21 @@ export default {
 }
 
 .account-label {
-  color: var(--medium-gray);
+  color: #6b7280;
   font-size: 0.9rem;
   display: block;
   margin-bottom: 0.3rem;
 }
 
 .account-details h3 {
-  color: var(--dark-gray);
+  color: #1f2937;
   font-size: 1.5rem;
   margin: 0;
   font-weight: 700;
 }
 
 .account-details p {
-  color: var(--primary-blue);
+  color: #1e40af;
   font-weight: 600;
   margin: 0;
   font-size: 1rem;
@@ -841,8 +808,8 @@ export default {
 .spinner-circle {
   width: 60px;
   height: 60px;
-  border: 4px solid var(--light-blue);
-  border-top: 4px solid var(--primary-orange);
+  border: 4px solid #dbeafe;
+  border-top: 4px solid #ff6b35;
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
@@ -857,7 +824,7 @@ export default {
 }
 
 .loading-container p {
-  color: var(--medium-gray);
+  color: #6b7280;
   font-size: 1.1rem;
 }
 
@@ -870,26 +837,26 @@ export default {
   display: flex;
   align-items: center;
   gap: 1.5rem;
-  background: var(--white);
+  background: #ffffff;
   padding: 1.5rem;
   border-radius: 16px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  border-left: 4px solid var(--warning);
+  border-left: 4px solid #f59e0b;
 }
 
 .alert-card.warning {
-  border-left-color: var(--warning);
+  border-left-color: #f59e0b;
 }
 
 .alert-icon {
   width: 50px;
   height: 50px;
   border-radius: 12px;
-  background: var(--light-orange);
+  background: #ffe4d6;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--warning);
+  color: #f59e0b;
   font-size: 1.2rem;
 }
 
@@ -898,19 +865,19 @@ export default {
 }
 
 .alert-content h4 {
-  color: var(--dark-gray);
+  color: #1f2937;
   margin: 0 0 0.5rem 0;
   font-size: 1.2rem;
 }
 
 .alert-content p {
-  color: var(--medium-gray);
+  color: #6b7280;
   margin: 0;
 }
 
 .alert-action {
-  background: var(--primary-orange);
-  color: var(--white);
+  background: #ff6b35;
+  color: #ffffff;
   border: none;
   padding: 0.7rem 1.5rem;
   border-radius: 8px;
@@ -923,7 +890,7 @@ export default {
 }
 
 .alert-action:hover {
-  background: var(--secondary-orange);
+  background: #ff8c42;
   transform: translateY(-2px);
 }
 
@@ -939,7 +906,7 @@ export default {
   position: relative;
   border-radius: 20px;
   padding: 1.5rem;
-  color: var(--white);
+  color: #ffffff;
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
   transition: all 0.4s ease;
   overflow: hidden;
@@ -1051,11 +1018,11 @@ export default {
 }
 
 .available-card {
-  background: linear-gradient(135deg, var(--success), #10155f);
+  background: linear-gradient(135deg, #10b981, #10155f);
 }
 
 .pending-card {
-  background: linear-gradient(135deg, var(--warning), #d97706);
+  background: linear-gradient(135deg, #f59e0b, #d97706);
 }
 
 .loans-card {
@@ -1095,19 +1062,19 @@ export default {
 
 .section-title i {
   font-size: 1.5rem;
-  color: var(--primary-orange);
+  color: #ff6b35;
 }
 
 .section-title h3 {
-  color: var(--dark-gray);
+  color: #1f2937;
   margin: 0;
   font-size: 1.4rem;
   font-weight: 600;
 }
 
 .section-badge {
-  background: var(--light-blue);
-  color: var(--primary-blue);
+  background: #dbeafe;
+  color: #1e40af;
   padding: 0.5rem 1rem;
   border-radius: 20px;
   font-weight: 600;
@@ -1126,7 +1093,7 @@ export default {
 .demande-card {
   border-radius: 16px;
   padding: 1.5rem;
-  background: var(--white);
+  background: #ffffff;
   border: 1px solid #d3dff8;
   transition: all 0.3s ease;
   position: relative;
@@ -1145,19 +1112,19 @@ export default {
   left: 0;
   width: 4px;
   height: 100%;
-  background: var(--primary-blue);
+  background: #1e40af;
 }
 
 .demande-card.statut-approvee::before {
-  background: var(--success);
+  background: #10b981;
 }
 
 .demande-card.statut-rejetee::before {
-  background: var(--danger);
+  background: #ef4444;
 }
 
 .demande-card.pret-item::before {
-  background: var(--primary-orange);
+  background: #ff6b35;
 }
 
 .demande-header {
@@ -1175,13 +1142,13 @@ export default {
 }
 
 .demande-title i {
-  color: var(--primary-blue);
+  color: #1e40af;
   font-size: 1.2rem;
 }
 
 .demande-title h4 {
   margin: 0;
-  color: var(--dark-gray);
+  color: #1f2937;
   font-size: 1.1rem;
   font-weight: 600;
 }
@@ -1213,7 +1180,7 @@ export default {
 
 .demande-badge.info {
   background: #dbeafe;
-  color: var(--primary-blue);
+  color: #1e40af;
 }
 
 .demande-body {
@@ -1233,14 +1200,14 @@ export default {
 }
 
 .info-item i {
-  color: var(--medium-gray);
+  color: #6b7280;
   font-size: 0.9rem;
   margin-top: 0.2rem;
   min-width: 16px;
 }
 
 .info-item span {
-  color: var(--medium-gray);
+  color: #6b7280;
   font-size: 0.9rem;
   line-height: 1.4;
 }
@@ -1251,7 +1218,7 @@ export default {
 
 .justificatif-box {
   background: #fef3c7;
-  border-left: 4px solid var(--warning);
+  border-left: 4px solid #f59e0b;
   padding: 1rem;
   margin-top: 1rem;
   border-radius: 8px;
@@ -1278,14 +1245,14 @@ export default {
   align-items: flex-start;
   gap: 0.8rem;
   background: #d1fae5;
-  border-left: 4px solid var(--success);
+  border-left: 4px solid #10b981;
   padding: 1rem;
   margin-top: 1rem;
   border-radius: 8px;
 }
 
 .approval-message i {
-  color: var(--success);
+  color: #10b981;
   font-size: 1rem;
   margin-top: 0.1rem;
 }
@@ -1303,7 +1270,7 @@ export default {
 .approval-details {
   margin-top: 0.5rem;
   padding: 0.8rem;
-  background: var(--white);
+  background: #ffffff;
   border-radius: 6px;
   border: 1px solid #a7f3d0;
 }
@@ -1321,7 +1288,7 @@ export default {
 .tontine-card {
   border-radius: 16px;
   padding: 1.5rem;
-  background: var(--white);
+  background: #ffffff;
   border: 1px solid #b9caed;
   transition: all 0.3s ease;
   display: flex;
@@ -1334,7 +1301,7 @@ export default {
 }
 
 .tontine-card.my-tontine {
-  border-left: 4px solid var(--primary-orange);
+  border-left: 4px solid #ff6b35;
 }
 
 .tontine-header {
@@ -1352,13 +1319,13 @@ export default {
 }
 
 .tontine-title i {
-  color: var(--primary-orange);
+  color: #ff6b35;
   font-size: 1.2rem;
 }
 
 .tontine-title h4 {
   margin: 0;
-  color: var(--dark-gray);
+  color: #1f2937;
   font-size: 1.1rem;
   font-weight: 600;
 }
@@ -1367,8 +1334,8 @@ export default {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  background: var(--light-blue);
-  color: var(--primary-blue);
+  background: #dbeafe;
+  color: #1e40af;
   padding: 0.5rem 1rem;
   border-radius: 20px;
   font-size: 0.8rem;
@@ -1388,7 +1355,7 @@ export default {
 }
 
 .tontine-description {
-  background: var(--light-gray);
+  background: #f3f4f6;
   padding: 1rem;
   border-radius: 8px;
   margin: 0;
@@ -1396,7 +1363,7 @@ export default {
 
 .tontine-description p {
   margin: 0;
-  color: var(--medium-gray);
+  color: #6b7280;
   font-size: 0.9rem;
   line-height: 1.5;
   font-style: italic;
@@ -1408,8 +1375,8 @@ export default {
 
 /* Boutons */
 .btn-primary {
-  background: linear-gradient(135deg, var(--primary-orange), var(--secondary-orange));
-  color: var(--white);
+  background: linear-gradient(135deg, #fd9822 0%, #e6891e 100%);
+  color: #ffffff;
   border: none;
   padding: 0.8rem 1.5rem;
   border-radius: 12px;
@@ -1430,8 +1397,8 @@ export default {
 .join-btn {
   width: 100%;
   padding: 0.8rem;
-  background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
-  color: var(--white);
+  background: linear-gradient(135deg, #1e40af, #3b82f6);
+  color: #ffffff;
   border: none;
   border-radius: 12px;
   font-weight: 600;
@@ -1449,22 +1416,22 @@ export default {
 }
 
 .join-btn:disabled {
-  background: var(--medium-gray);
+  background: #6b7280;
   cursor: not-allowed;
   transform: none;
 }
 
 .btn-pending {
-  background: var(--medium-gray) !important;
+  background: #6b7280 !important;
   cursor: not-allowed !important;
 }
 
 .view-details-btn {
   width: 100%;
   padding: 0.8rem;
-  background: var(--white);
-  color: var(--primary-blue);
-  border: 2px solid var(--primary-blue);
+  background: #ffffff;
+  color: #1e40af;
+  border: 2px solid #1e40af;
   border-radius: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -1476,8 +1443,8 @@ export default {
 }
 
 .view-details-btn:hover {
-  background: var(--primary-blue);
-  color: var(--white);
+  background: #1e40af;
+  color: #ffffff;
   transform: translateY(-2px);
   box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
 }
@@ -1495,13 +1462,13 @@ export default {
 }
 
 .empty-state h4 {
-  color: var(--dark-gray);
+  color: #1f2937;
   margin-bottom: 0.5rem;
   font-size: 1.3rem;
 }
 
 .empty-state p {
-  color: var(--medium-gray);
+  color: #6b7280;
   margin-bottom: 1.5rem;
   font-size: 1rem;
 }
@@ -1518,7 +1485,7 @@ export default {
   align-items: center;
   justify-content: space-between;
   padding: 1.5rem;
-  background: var(--white);
+  background: #ffffff;
   border: 1px solid #e5e7eb;
   border-radius: 16px;
   cursor: pointer;
@@ -1529,38 +1496,38 @@ export default {
 .action-btn:hover {
   transform: translateY(-5px);
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-  border-color: var(--primary-blue);
+  border-color: #1e40af;
 }
 
 .action-icon {
   width: 50px;
   height: 50px;
   border-radius: 12px;
-  background: var(--light-blue);
+  background: #dbeafe;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--primary-blue);
+  color: #1e40af;
   font-size: 1.3rem;
 }
 
 .action-btn span {
   flex: 1;
   margin-left: 1rem;
-  color: var(--dark-gray);
+  color: #1f2937;
   font-weight: 500;
   font-size: 1rem;
 }
 
 .action-arrow {
-  color: var(--medium-gray);
+  color: #6b7280;
   font-size: 0.9rem;
   transition: transform 0.3s ease;
 }
 
 .action-btn:hover .action-arrow {
   transform: translateX(5px);
-  color: var(--primary-orange);
+  color: #ff6b35;
 }
 
 /* Conteneur des graphiques */
@@ -1609,7 +1576,7 @@ export default {
   align-items: center;
   gap: 1rem;
   font-size: 1rem;
-  color: var(--dark-gray);
+  color: #1f2937;
 }
 
 .legend-color {
@@ -1656,7 +1623,7 @@ export default {
 
 .info-card i {
   font-size: 2rem;
-  color: var(--primary-orange);
+  color: #fd9822;
 }
 
 .info-card > div {
@@ -1667,13 +1634,13 @@ export default {
 
 .info-label {
   font-size: 0.9rem;
-  color: var(--medium-gray);
+  color: #6b7280;
   font-weight: 500;
 }
 
 .info-value {
   font-size: 1.3rem;
-  color: var(--dark-gray);
+  color: #1f2937;
   font-weight: 700;
 }
 
@@ -1813,7 +1780,7 @@ export default {
 
 :deep(.swal-icon) {
   font-size: 3rem;
-  color: var(--primary-orange);
+  color: #fd9822 0%;
   margin-bottom: 1rem;
 }
 </style>

@@ -20,4 +20,7 @@ public interface PaiementRepository extends JpaRepository<Paiement, Long> {
     Paiement findByTransactionIdFedapay(String transactionId);
 
     Paiement findByReferenceExterne(String referenceExterne);
+
+    @Query("select p from Paiement p where p.client.agent.id = :agentId order by p.dateCreation desc")
+    List<Paiement> findByClientAgentIdOrderByDateCreationDesc(@org.springframework.data.repository.query.Param("agentId") Long agentId);
 }

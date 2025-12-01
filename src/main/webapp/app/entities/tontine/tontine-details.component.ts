@@ -41,8 +41,14 @@ export default defineComponent({
     };
 
     const effectuerDepot = () => {
-      // TODO: Implémenter la logique de dépôt
-      router.push({ name: 'TransactionNew', params: { tontineId: tontine.value.id } });
+      // Rediriger vers la page de paiement avec l'ID de la tontine et le montant
+      router.push({
+        name: 'DepotPaiement',
+        query: {
+          tontineId: tontine.value.id,
+          montant: tontine.value.montantCotisation,
+        },
+      });
     };
 
     if (route.params?.tontineId) {

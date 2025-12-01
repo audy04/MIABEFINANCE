@@ -26,10 +26,8 @@ public class TransactionDTO implements Serializable {
     @NotNull
     private ClientDTO client;
 
-    @NotNull
     private TontineDTO tontine;
 
-    @NotNull
     private PretDTO pret;
 
     public Long getId() {
