@@ -88,4 +88,8 @@ public interface DemandeAdhesionRepository extends JpaRepository<DemandeAdhesion
         "where da.demandeSuppressionEnvoyee = :demandeEnvoyee"
     )
     List<DemandeAdhesion> findByDemandeSuppressionEnvoyee(@Param("demandeEnvoyee") Boolean demandeEnvoyee);
+
+    @Modifying
+    @Query("delete from DemandeAdhesion da where da.tontine.id = :tontineId")
+    void deleteByTontineId(@Param("tontineId") Long tontineId);
 }

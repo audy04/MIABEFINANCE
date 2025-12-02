@@ -112,6 +112,19 @@ export default class TontineService {
     });
   }
 
+  cancelDeletionRequest(id: number): Promise<any> {
+    return new Promise<any>((resolve, reject) => {
+      axios
+        .post(`${baseApiUrl}/${id}/annuler-demande-suppression`)
+        .then(res => {
+          resolve(res.data);
+        })
+        .catch(err => {
+          reject(err);
+        });
+    });
+  }
+
   getDemandesSuppressionEnAttente(): Promise<any> {
     return new Promise<any>((resolve, reject) => {
       axios

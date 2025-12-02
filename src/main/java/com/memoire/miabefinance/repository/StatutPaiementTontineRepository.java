@@ -50,4 +50,8 @@ public interface StatutPaiementTontineRepository
     List<StatutPaiementTontine> findByTontineIdAndStatut(Long tontineId, StatutPaiement statut);
 
     List<StatutPaiementTontine> findByClientIdAndTontineId(Long clientId, Long tontineId);
+
+    @Modifying
+    @Query("delete from StatutPaiementTontine spt where spt.tontine.id = :tontineId")
+    void deleteByTontineId(@Param("tontineId") Long tontineId);
 }

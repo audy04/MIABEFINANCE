@@ -49,4 +49,8 @@ public interface DemandeModificationTontineRepository
     List<DemandeModificationTontine> findByStatut(StatutDemande statut);
 
     List<DemandeModificationTontine> findByTontineIdAndStatut(Long tontineId, StatutDemande statut);
+
+    @Modifying
+    @Query("delete from DemandeModificationTontine dmt where dmt.tontine.id = :tontineId")
+    void deleteByTontineId(@Param("tontineId") Long tontineId);
 }

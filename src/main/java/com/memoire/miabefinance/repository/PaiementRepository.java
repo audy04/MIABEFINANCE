@@ -23,4 +23,8 @@ public interface PaiementRepository extends JpaRepository<Paiement, Long> {
 
     @Query("select p from Paiement p where p.client.agent.id = :agentId order by p.dateCreation desc")
     List<Paiement> findByClientAgentIdOrderByDateCreationDesc(@org.springframework.data.repository.query.Param("agentId") Long agentId);
+
+    @Modifying
+    @Query("delete from Paiement p where p.tontine.id = :tontineId")
+    void deleteByTontineId(@org.springframework.data.repository.query.Param("tontineId") Long tontineId);
 }

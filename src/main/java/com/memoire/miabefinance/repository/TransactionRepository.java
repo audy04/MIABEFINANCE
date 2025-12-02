@@ -41,4 +41,8 @@ public interface TransactionRepository extends JpaRepository<Transaction, Long>,
         "select transaction from Transaction transaction left join fetch transaction.client left join fetch transaction.tontine left join fetch transaction.pret where transaction.id =:id"
     )
     Optional<Transaction> findOneWithToOneRelationships(@Param("id") Long id);
+
+    @Modifying
+    @Query("delete from Transaction t where t.tontine.id = :tontineId")
+    void deleteByTontineId(@Param("tontineId") Long tontineId);
 }

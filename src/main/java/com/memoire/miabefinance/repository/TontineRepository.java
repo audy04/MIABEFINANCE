@@ -46,6 +46,23 @@ public interface TontineRepository
 
     long countByAgenceId(Long agenceId);
 
+    /**
+     * Récupère les tontines actives d'une agence (excluant celles en cours de suppression).
+     * Une tontine est considérée comme active si :
+     * - Elle n'a pas de demande de suppression en cours
+     * - OU sa demande a été refusée
+     * Exclut :
+     * - Tontines avec demande en attente de traitement
+     * - Tontines dont la suppression a été approuvée
+     */
+    @Query(
+        "select t from Tontine t " +
+        "where t.agence.id = :agenceId " +
+        "and (t.demandeSuppressionEnvoyee is null or t.demandeSuppressionEnvoyee = false " +
+        "or (t.demandeSuppressionEnvoyee = true and t.suppressionApprouvee = false))"
+    )
+    List<Tontine> findActiveByAgenceId(@Param("agenceId") Long agenceId);
+
     @Query(
         "select t from Tontine t left join fetch t.clients where t.statut in (com.memoire.miabefinance.domain.enumeration.StatutTontine.EN_ATTENTE, com.memoire.miabefinance.domain.enumeration.StatutTontine.ACTIVE) and SIZE(t.clients) < t.nombreMaxParticipants"
     )

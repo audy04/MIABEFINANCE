@@ -77,8 +77,8 @@ public class AgentDashboardCompleteService {
         dashboard.setDemandesPretEnAttente(pretMapper.toDto(pretEnAttente));
         dashboard.setNombreDemandesPret((long) pretEnAttente.size());
 
-        // Tontines créées par l'agent
-        List<Tontine> tontines = tontineRepository.findByAgenceId(agent.getAgence().getId());
+        // Tontines actives créées par l'agence (excluant celles en cours de suppression)
+        List<Tontine> tontines = tontineRepository.findActiveByAgenceId(agent.getAgence().getId());
         dashboard.setTontinesCrees(tontineMapper.toDto(tontines));
         dashboard.setNombreTontines((long) tontines.size());
 
@@ -216,12 +216,12 @@ public class AgentDashboardCompleteService {
     }
 
     /**
-     * Récupère les tontines créées par l'agence de l'agent.
+     * Récupère les tontines actives créées par l'agence de l'agent (excluant celles en cours de suppression).
      */
     public List<TontineDTO> getTontinesCrees(Long agentId) {
         Agent agent = agentRepository.findById(agentId).orElseThrow(() -> new RuntimeException("Agent non trouvé"));
 
-        List<Tontine> tontines = tontineRepository.findByAgenceId(agent.getAgence().getId());
+        List<Tontine> tontines = tontineRepository.findActiveByAgenceId(agent.getAgence().getId());
         return tontineMapper.toDto(tontines);
     }
 }

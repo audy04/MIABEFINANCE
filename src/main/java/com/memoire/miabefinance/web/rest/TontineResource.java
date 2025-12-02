@@ -2,7 +2,10 @@ package com.memoire.miabefinance.web.rest;
 
 import com.memoire.miabefinance.repository.AgentRepository;
 import com.memoire.miabefinance.repository.DemandeAdhesionRepository;
+import com.memoire.miabefinance.repository.DemandeModificationTontineRepository;
 import com.memoire.miabefinance.repository.GerantRepository;
+import com.memoire.miabefinance.repository.PaiementRepository;
+import com.memoire.miabefinance.repository.StatutPaiementTontineRepository;
 import com.memoire.miabefinance.repository.TontineRepository;
 import com.memoire.miabefinance.repository.TransactionRepository;
 import com.memoire.miabefinance.service.HistoriqueSupressionService;
@@ -32,6 +35,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
@@ -66,6 +70,12 @@ public class TontineResource {
 
     private final TransactionRepository transactionRepository;
 
+    private final PaiementRepository paiementRepository;
+
+    private final DemandeModificationTontineRepository demandeModificationTontineRepository;
+
+    private final StatutPaiementTontineRepository statutPaiementTontineRepository;
+
     private final HistoriqueSupressionService historiqueSupressionService;
 
     private final GerantRepository gerantRepository;
@@ -78,6 +88,9 @@ public class TontineResource {
         TontineMapper tontineMapper,
         DemandeAdhesionRepository demandeAdhesionRepository,
         TransactionRepository transactionRepository,
+        PaiementRepository paiementRepository,
+        DemandeModificationTontineRepository demandeModificationTontineRepository,
+        StatutPaiementTontineRepository statutPaiementTontineRepository,
         HistoriqueSupressionService historiqueSupressionService,
         GerantRepository gerantRepository
     ) {
@@ -88,6 +101,9 @@ public class TontineResource {
         this.tontineMapper = tontineMapper;
         this.demandeAdhesionRepository = demandeAdhesionRepository;
         this.transactionRepository = transactionRepository;
+        this.paiementRepository = paiementRepository;
+        this.demandeModificationTontineRepository = demandeModificationTontineRepository;
+        this.statutPaiementTontineRepository = statutPaiementTontineRepository;
         this.historiqueSupressionService = historiqueSupressionService;
         this.gerantRepository = gerantRepository;
     }
@@ -303,6 +319,46 @@ public class TontineResource {
     }
 
     /**
+     * {@code POST  /tontines/:id/annuler-demande-suppression} : Annule une demande de suppression en cours.
+     * Permet à l'agent ou au gérant d'annuler une demande si elle n'a pas encore été traitée.
+     *
+     * @param id the id of the tontineDTO to cancel deletion request.
+     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated tontineDTO.
+     */
+    @PostMapping("/{id}/annuler-demande-suppression")
+    @PreAuthorize("hasAnyAuthority('ROLE_AGENT', 'ROLE_GERANT', 'ROLE_ADMIN')")
+    public ResponseEntity<TontineDTO> annulerDemandeSuppression(@PathVariable("id") Long id) {
+        LOG.debug("REST request to cancel deletion request of Tontine : {}", id);
+
+        Optional<TontineDTO> tontineDTO = tontineService.findOne(id);
+        if (tontineDTO.isEmpty()) {
+            throw new BadRequestAlertException("Entity not found", ENTITY_NAME, "idnotfound");
+        }
+
+        TontineDTO tontine = tontineDTO.get();
+
+        // Vérifier qu'une demande est en cours et pas encore traitée
+        if (!Boolean.TRUE.equals(tontine.getDemandeSuppressionEnvoyee())) {
+            throw new BadRequestAlertException("Aucune demande de suppression en cours", ENTITY_NAME, "no_request");
+        }
+
+        if (tontine.getSuppressionApprouvee() != null) {
+            throw new BadRequestAlertException("La demande a déjà été traitée par le gérant", ENTITY_NAME, "already_processed");
+        }
+
+        // Réinitialiser les champs de demande de suppression
+        tontine.setDemandeSuppressionEnvoyee(false);
+        tontine.setDateDemandeSuppression(null);
+        tontine.setMotifDemandeSuppression(null);
+        tontine.setAgentDemandeurSuppression(null);
+
+        TontineDTO updatedTontine = tontineService.update(tontine);
+        return ResponseEntity.ok()
+            .headers(HeaderUtil.createAlert(applicationName, "Demande de suppression annulée", id.toString()))
+            .body(updatedTontine);
+    }
+
+    /**
      * {@code GET  /tontines/demandes-suppression-en-attente} : Récupère toutes les demandes de suppression en attente.
      *
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of tontines with pending deletion requests.
@@ -419,6 +475,7 @@ public class TontineResource {
      */
     @PostMapping("/{id}/valider-suppression-agent")
     @PreAuthorize("hasAuthority('ROLE_AGENT')")
+    @Transactional
     public ResponseEntity<Void> validerSuppressionAgent(@PathVariable("id") Long id) {
         LOG.debug("REST request by agent to validate final deletion of Tontine : {}", id);
 
@@ -434,9 +491,9 @@ public class TontineResource {
             throw new BadRequestAlertException("La suppression n'a pas été approuvée par le gérant", ENTITY_NAME, "not_approved");
         }
 
-        // Récupérer la tontine complète avec toutes ses relations
+        // Récupérer la tontine complète avec toutes ses relations (y compris les clients)
         com.memoire.miabefinance.domain.Tontine tontineEntity = tontineRepository
-            .findById(id)
+            .findOneWithEagerRelationships(id)
             .orElseThrow(() -> new BadRequestAlertException("Entity not found", ENTITY_NAME, "idnotfound"));
 
         // Créer un enregistrement dans l'historique avant la suppression
@@ -473,25 +530,33 @@ public class TontineResource {
         // Sauvegarder l'historique
         historiqueSupressionService.save(historique);
 
-        // 1. Supprimer les transactions liées à cette tontine
-        transactionRepository
-            .findAll()
-            .stream()
-            .filter(t -> t.getTontine() != null && t.getTontine().getId().equals(id))
-            .forEach(t -> transactionRepository.deleteById(t.getId()));
+        // 1. Supprimer les statuts de paiement liés à cette tontine
+        statutPaiementTontineRepository.deleteByTontineId(id);
 
-        // 2. Supprimer les demandes d'adhésion liées à cette tontine
-        demandeAdhesionRepository
-            .findAll()
-            .stream()
-            .filter(da -> da.getTontine() != null && da.getTontine().getId().equals(id))
-            .forEach(da -> demandeAdhesionRepository.deleteById(da.getId()));
+        // 2. Supprimer les paiements liés à cette tontine
+        paiementRepository.deleteByTontineId(id);
 
-        // 3. Supprimer les relations many-to-many avec les clients
+        // 3. Supprimer les transactions liées à cette tontine
+        transactionRepository.deleteByTontineId(id);
+
+        // 4. Supprimer les demandes de modification liées à cette tontine
+        demandeModificationTontineRepository.deleteByTontineId(id);
+
+        // 5. Supprimer les demandes d'adhésion liées à cette tontine
+        demandeAdhesionRepository.deleteByTontineId(id);
+
+        // 6. Supprimer les relations many-to-many avec les clients (bidirectionnel)
+        // Supprimer la référence de la tontine dans chaque client
+        tontineEntity
+            .getClients()
+            .forEach(client -> {
+                client.getTontines().remove(tontineEntity);
+            });
+        // Vider la collection de clients de la tontine
         tontineEntity.getClients().clear();
         tontineRepository.save(tontineEntity);
 
-        // 4. Finalement, supprimer la tontine
+        // 7. Finalement, supprimer la tontine
         tontineService.delete(id);
 
         return ResponseEntity.noContent()
