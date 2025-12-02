@@ -426,6 +426,7 @@
 <script>
 import SidebarGerant from '@/Sidebar/sidebar-gerant.vue';
 import axios from 'axios';
+import Swal from 'sweetalert2';
 
 export default {
   name: 'GerantDashboard',
@@ -559,11 +560,20 @@ export default {
       }
     },
     async rejeterSuppression(tontine) {
-      const motifRefus = await this.$bvModal.msgBoxPrompt('Veuillez indiquer le motif du refus :', {
+      const { value: motifRefus } = await Swal.fire({
         title: `Refuser la suppression de ${tontine.nom}`,
-        okTitle: 'Confirmer le refus',
-        cancelTitle: 'Annuler',
-        okVariant: 'warning',
+        text: 'Veuillez indiquer le motif du refus :',
+        input: 'textarea',
+        inputPlaceholder: 'Motif du refus...',
+        showCancelButton: true,
+        confirmButtonText: 'Confirmer le refus',
+        cancelButtonText: 'Annuler',
+        confirmButtonColor: '#f59e0b',
+        inputValidator: value => {
+          if (!value) {
+            return 'Vous devez indiquer un motif !';
+          }
+        },
       });
 
       if (motifRefus) {
@@ -571,18 +581,20 @@ export default {
           await axios.post(`/api/tontines/${tontine.id}/refuser-suppression`, null, {
             params: { motifRefus },
           });
-          this.$bvToast.toast('Demande de suppression refusée', {
+          Swal.fire({
             title: 'Succès',
-            variant: 'success',
-            solid: true,
+            text: 'Demande de suppression refusée',
+            icon: 'success',
+            confirmButtonColor: '#10b981',
           });
           await this.loadDashboardData();
         } catch (error) {
           console.error('Erreur rejet suppression:', error);
-          this.$bvToast.toast('Erreur lors du rejet de la suppression', {
+          Swal.fire({
             title: 'Erreur',
-            variant: 'danger',
-            solid: true,
+            text: 'Erreur lors du rejet de la suppression',
+            icon: 'error',
+            confirmButtonColor: '#ef4444',
           });
         }
       }

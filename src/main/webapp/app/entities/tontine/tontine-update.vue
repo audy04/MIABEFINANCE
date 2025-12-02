@@ -166,31 +166,18 @@
 
                 <!-- Date Début Field -->
                 <div class="form-group animated-input">
-                  <div class="floating-label">
+                  <div class="date-input-wrapper">
                     <label class="select-label" v-text="t$('miabefinanceApp.tontine.dateDebut')"></label>
-                    <b-input-group>
-                      <b-form-datepicker
-                        v-model="v$.dateDebut.$model"
-                        :locale="currentLanguage"
-                        button-only
-                        today-button
-                        reset-button
-                        close-button
-                        class="form-control"
-                        :class="{ 'is-valid': isFieldValid('dateDebut'), 'is-invalid': isFieldInvalid('dateDebut') }"
-                      ></b-form-datepicker>
-                      <b-form-input
-                        id="tontine-dateDebut"
-                        data-cy="dateDebut"
-                        type="text"
-                        class="form-control"
-                        name="dateDebut"
-                        :class="{ 'is-valid': isFieldValid('dateDebut'), 'is-invalid': isFieldInvalid('dateDebut') }"
-                        v-model="v$.dateDebut.$model"
-                        required
-                        placeholder=" "
-                      />
-                    </b-input-group>
+                    <input
+                      type="date"
+                      class="form-control"
+                      id="tontine-dateDebut"
+                      name="dateDebut"
+                      data-cy="dateDebut"
+                      :class="{ 'is-valid': isFieldValid('dateDebut'), 'is-invalid': isFieldInvalid('dateDebut') }"
+                      v-model="v$.dateDebut.$model"
+                      required
+                    />
                     <div class="invalid-feedback" v-if="isFieldInvalid('dateDebut')">
                       <small v-for="error of v$.dateDebut.$errors" :key="error.$uid">{{ error.$message }}</small>
                     </div>
@@ -199,31 +186,18 @@
 
                 <!-- Date Fin Field -->
                 <div class="form-group animated-input">
-                  <div class="floating-label">
+                  <div class="date-input-wrapper">
                     <label class="select-label" v-text="t$('miabefinanceApp.tontine.dateFin')"></label>
-                    <b-input-group>
-                      <b-form-datepicker
-                        v-model="v$.dateFin.$model"
-                        :locale="currentLanguage"
-                        button-only
-                        today-button
-                        reset-button
-                        close-button
-                        class="form-control"
-                        :class="{ 'is-valid': isFieldValid('dateFin'), 'is-invalid': isFieldInvalid('dateFin') }"
-                      ></b-form-datepicker>
-                      <b-form-input
-                        id="tontine-dateFin"
-                        data-cy="dateFin"
-                        type="text"
-                        class="form-control"
-                        name="dateFin"
-                        :class="{ 'is-valid': isFieldValid('dateFin'), 'is-invalid': isFieldInvalid('dateFin') }"
-                        v-model="v$.dateFin.$model"
-                        required
-                        placeholder=" "
-                      />
-                    </b-input-group>
+                    <input
+                      type="date"
+                      class="form-control"
+                      id="tontine-dateFin"
+                      name="dateFin"
+                      data-cy="dateFin"
+                      :class="{ 'is-valid': isFieldValid('dateFin'), 'is-invalid': isFieldInvalid('dateFin') }"
+                      v-model="v$.dateFin.$model"
+                      required
+                    />
                     <div class="invalid-feedback" v-if="isFieldInvalid('dateFin')">
                       <small v-for="error of v$.dateFin.$errors" :key="error.$uid">{{ error.$message }}</small>
                     </div>
@@ -711,7 +685,8 @@ export default defineComponent({
   color: #64748b;
 }
 
-.select-wrapper {
+.select-wrapper,
+.date-input-wrapper {
   position: relative;
 }
 
@@ -721,6 +696,16 @@ export default defineComponent({
   color: #0e2f45;
   font-weight: 600;
   font-size: 0.95rem;
+}
+
+.date-input-wrapper input[type='date'] {
+  cursor: pointer;
+}
+
+.date-input-wrapper input[type='date']::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  color: #fd9822;
+  font-size: 1.2rem;
 }
 
 .form-select {

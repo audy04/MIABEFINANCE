@@ -340,6 +340,7 @@
 <script>
 import SidebarAgent from '@/Sidebar/sidebar-agent.vue';
 import axios from 'axios';
+import Swal from 'sweetalert2';
 
 export default {
   name: 'AgentDashboard',
@@ -509,19 +510,21 @@ export default {
       }
     },
     async rejeterAdhesion(demande) {
-      const justificatif = await this.$bvModal.msgBoxPrompt(
-        `Veuillez indiquer le motif du rejet de la demande d'adhésion de ${demande.client?.nom || 'ce client'} :`,
-        {
-          title: 'Rejeter la demande',
-          okTitle: 'Rejeter',
-          cancelTitle: 'Annuler',
-          okVariant: 'danger',
-          inputAttrs: {
-            placeholder: 'Motif du rejet...',
-            required: true,
-          },
+      const { value: justificatif } = await Swal.fire({
+        title: 'Rejeter la demande',
+        text: `Veuillez indiquer le motif du rejet de la demande d'adhésion de ${demande.client?.nom || 'ce client'} :`,
+        input: 'textarea',
+        inputPlaceholder: 'Motif du rejet...',
+        showCancelButton: true,
+        confirmButtonText: 'Rejeter',
+        cancelButtonText: 'Annuler',
+        confirmButtonColor: '#ef4444',
+        inputValidator: value => {
+          if (!value || !value.trim()) {
+            return 'Le justificatif est obligatoire pour rejeter une demande !';
+          }
         },
-      );
+      });
 
       if (justificatif && justificatif.trim()) {
         try {
@@ -532,35 +535,40 @@ export default {
             },
           });
 
-          this.$bvToast.toast("Demande d'adhésion rejetée. Le justificatif a été envoyé au client.", {
+          Swal.fire({
             title: 'Succès',
-            variant: 'success',
-            solid: true,
+            text: "Demande d'adhésion rejetée. Le justificatif a été envoyé au client.",
+            icon: 'success',
+            confirmButtonColor: '#10b981',
           });
 
           await this.loadDashboardData();
         } catch (error) {
           console.error('Erreur rejet adhésion:', error);
-          this.$bvToast.toast('Erreur lors du rejet', {
+          Swal.fire({
             title: 'Erreur',
-            variant: 'danger',
-            solid: true,
+            text: 'Erreur lors du rejet',
+            icon: 'error',
+            confirmButtonColor: '#ef4444',
           });
         }
-      } else if (justificatif !== null) {
-        this.$bvToast.toast('Le justificatif est obligatoire pour rejeter une demande', {
-          title: 'Erreur',
-          variant: 'warning',
-          solid: true,
-        });
       }
     },
     async demanderSuppression(tontine) {
-      const motif = await this.$bvModal.msgBoxPrompt('Motif de la demande de suppression:', {
+      const { value: motif } = await Swal.fire({
         title: `Demander la suppression de ${tontine.nom}`,
-        okTitle: 'Envoyer la demande',
-        cancelTitle: 'Annuler',
-        okVariant: 'warning',
+        text: 'Motif de la demande de suppression:',
+        input: 'textarea',
+        inputPlaceholder: 'Indiquez le motif...',
+        showCancelButton: true,
+        confirmButtonText: 'Envoyer la demande',
+        cancelButtonText: 'Annuler',
+        confirmButtonColor: '#f59e0b',
+        inputValidator: value => {
+          if (!value) {
+            return 'Vous devez indiquer un motif !';
+          }
+        },
       });
 
       if (motif) {
@@ -571,19 +579,21 @@ export default {
             },
           });
 
-          this.$bvToast.toast('Demande de suppression envoyée au gérant', {
+          Swal.fire({
             title: 'Succès',
-            variant: 'success',
-            solid: true,
+            text: 'Demande de suppression envoyée au gérant',
+            icon: 'success',
+            confirmButtonColor: '#10b981',
           });
 
           await this.loadDashboardData();
         } catch (error) {
           console.error('Erreur demande suppression:', error);
-          this.$bvToast.toast('Erreur lors de la demande de suppression', {
+          Swal.fire({
             title: 'Erreur',
-            variant: 'danger',
-            solid: true,
+            text: 'Erreur lors de la demande de suppression',
+            icon: 'error',
+            confirmButtonColor: '#ef4444',
           });
         }
       }

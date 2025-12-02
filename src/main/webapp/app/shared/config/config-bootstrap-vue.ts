@@ -23,12 +23,17 @@ import {
   BPagination,
   BProgress,
   BProgressBar,
+  BTab,
+  BTabs,
+  BTable,
+  ModalPlugin,
   ToastPlugin,
   VBModal,
 } from 'bootstrap-vue';
 
 export function initBootstrapVue(vue) {
   vue.use(ToastPlugin);
+  vue.use(ModalPlugin);
 
   vue.component('b-badge', BBadge);
   vue.component('b-dropdown', BDropdown);
@@ -55,4 +60,7 @@ export function initBootstrapVue(vue) {
   vue.component('b-form-datepicker', BFormDatepicker);
   vue.component('b-input-group', BInputGroup);
   vue.component('b-input-group-prepend', BInputGroupPrepend);
+  vue.component('b-tabs', BTabs);
+  vue.component('b-tab', BTab);
+  vue.component('b-table', BTable);
 }
