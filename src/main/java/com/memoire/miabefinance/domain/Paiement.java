@@ -72,10 +72,18 @@ public class Paiement implements Serializable {
     @ManyToOne(optional = false)
     @NotNull
     @JsonIgnoreProperties(value = { "user", "tontines", "prets", "transactions", "agent" }, allowSetters = true)
+    @org.springframework.data.elasticsearch.annotations.Field(
+        type = org.springframework.data.elasticsearch.annotations.FieldType.Object,
+        enabled = false
+    )
     private Client client;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JsonIgnoreProperties(value = { "agence", "clients", "transactions" }, allowSetters = true)
+    @org.springframework.data.elasticsearch.annotations.Field(
+        type = org.springframework.data.elasticsearch.annotations.FieldType.Object,
+        enabled = false
+    )
     private Tontine tontine;
 
     // jhipster-needle-entity-add-field - JHipster will add fields here

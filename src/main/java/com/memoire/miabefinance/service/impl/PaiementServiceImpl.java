@@ -18,6 +18,7 @@ import com.memoire.miabefinance.service.dto.PaiementDTO;
 import com.memoire.miabefinance.service.dto.TontineDTO;
 import com.memoire.miabefinance.service.dto.TransactionDTO;
 import com.memoire.miabefinance.service.mapper.PaiementMapper;
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
@@ -251,6 +252,16 @@ public class PaiementServiceImpl implements PaiementService {
             if (approved != null && approved) {
                 paiement.setStatut(StatutPaiement.APPROUVE);
                 paiement.setDatePaiement(Instant.now());
+
+                // Mettre à jour le solde du client
+                Client client = paiement.getClient();
+                if (client != null) {
+                    log.debug("Updating client balance for payment: {}", transactionId);
+                    BigDecimal nouveauSolde = (client.getSolde() != null ? client.getSolde() : BigDecimal.ZERO).add(paiement.getMontant());
+                    client.setSolde(nouveauSolde);
+                    clientRepository.save(client);
+                    log.info("Client {} balance updated: {} FCFA", client.getId(), nouveauSolde);
+                }
 
                 // Créer une Transaction si le paiement concerne une tontine
                 if (paiement.getTontine() != null) {

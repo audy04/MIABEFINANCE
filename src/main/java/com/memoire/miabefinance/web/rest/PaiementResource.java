@@ -111,6 +111,32 @@ public class PaiementResource {
     }
 
     /**
+     * {@code GET  /paiements/webhook} : Handle FedaPay return redirect for clients.
+     * This endpoint receives the client after payment and redirects to the frontend success page.
+     *
+     * @param status the payment status from FedaPay.
+     * @param id the FedaPay transaction ID.
+     * @return Redirects to the frontend payment success page.
+     */
+    @GetMapping("/webhook")
+    public ResponseEntity<Void> handleFedaPayReturn(
+        @RequestParam(required = false) String status,
+        @RequestParam(required = false) String id
+    ) {
+        log.debug("FedaPay return redirect - status: {}, transaction_id: {}", status, id);
+
+        // Si l'ID de transaction est fourni, rediriger vers la page de succès avec ce paramètre
+        if (id != null && !id.isEmpty()) {
+            String redirectUrl = "http://localhost:9000/#/paiement-succes?transaction_id=" + id;
+            return ResponseEntity.status(302).header("Location", redirectUrl).build();
+        }
+
+        // Sinon rediriger vers la page de succès sans paramètre (elle affichera une erreur)
+        String redirectUrl = "http://localhost:9000/#/paiement-succes";
+        return ResponseEntity.status(302).header("Location", redirectUrl).build();
+    }
+
+    /**
      * {@code PUT  /paiements/:id} : Updates an existing paiement.
      *
      * @param id the id of the paiementDTO to save.

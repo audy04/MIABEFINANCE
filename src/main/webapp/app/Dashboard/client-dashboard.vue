@@ -21,7 +21,7 @@
               </div>
               <div class="account-details">
                 <span class="account-label">Solde actuel</span>
-                <h3>{{ formatCurrency(dashboardData.solde || 0) }}</h3>
+                <h3>{{ formatCurrency(dashboardData.solde) }}</h3>
               </div>
             </div>
             <div class="account-card">
@@ -547,7 +547,7 @@ export default {
       }
     },
     formatCurrency(value) {
-      if (!value) return '0 FCFA';
+      if (value === null || value === undefined) return '0 FCFA';
       return new Intl.NumberFormat('fr-FR', {
         style: 'currency',
         currency: 'XOF',

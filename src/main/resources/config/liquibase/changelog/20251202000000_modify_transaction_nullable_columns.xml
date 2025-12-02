@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <!--
+        Modifier les colonnes tontine_id et pret_id pour permettre les valeurs NULL
+        car une transaction peut concerner soit une tontine, soit un prêt, mais pas les deux.
+    -->
+    <changeSet id="20251202000000-1" author="system">
+        <dropNotNullConstraint
+            tableName="transaction"
+            columnName="tontine_id"
+            columnDataType="bigint"/>
+
+        <dropNotNullConstraint
+            tableName="transaction"
+            columnName="pret_id"
+            columnDataType="bigint"/>
+    </changeSet>
+
+</databaseChangeLog>

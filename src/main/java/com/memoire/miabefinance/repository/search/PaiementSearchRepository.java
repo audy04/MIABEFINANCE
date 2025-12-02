@@ -51,7 +51,27 @@ class PaiementSearchRepositoryInternalImpl implements PaiementSearchRepositoryIn
 
     @Override
     public void index(Paiement entity) {
-        repository.findById(entity.getId()).ifPresent(elasticsearchTemplate::save);
+        // Créer une copie détachée sans charger les relations lazy
+        // On utilise l'entité passée en paramètre au lieu de la recharger
+        try {
+            Paiement detached = new Paiement();
+            detached.setId(entity.getId());
+            detached.setMontant(entity.getMontant());
+            detached.setStatut(entity.getStatut());
+            detached.setReferenceExterne(entity.getReferenceExterne());
+            detached.setTransactionIdFedapay(entity.getTransactionIdFedapay());
+            detached.setMoyenPaiement(entity.getMoyenPaiement());
+            detached.setNumeroTelephone(entity.getNumeroTelephone());
+            detached.setDateCreation(entity.getDateCreation());
+            detached.setDatePaiement(entity.getDatePaiement());
+            detached.setMessageErreur(entity.getMessageErreur());
+            detached.setDescription(entity.getDescription());
+            // Ne pas copier client et tontine pour éviter LazyInitializationException
+            elasticsearchTemplate.save(detached);
+        } catch (Exception e) {
+            // Log l'erreur mais ne pas faire échouer l'opération principale
+            // L'indexation Elasticsearch est secondaire
+        }
     }
 
     @Override

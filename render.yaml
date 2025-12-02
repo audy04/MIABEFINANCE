@@ -1,0 +1,38 @@
+services:
+  # Application Spring Boot
+  - type: web
+    name: miabefinance
+    runtime: java
+    plan: free
+    buildCommand: ./mvnw clean package -Pprod -DskipTests
+    startCommand: java -jar target/*.jar --spring.profiles.active=prod
+    envVars:
+      - key: SPRING_DATASOURCE_URL
+        fromDatabase:
+          name: miabefinance-db
+          property: connectionString
+      - key: SPRING_DATASOURCE_USERNAME
+        fromDatabase:
+          name: miabefinance-db
+          property: user
+      - key: SPRING_DATASOURCE_PASSWORD
+        fromDatabase:
+          name: miabefinance-db
+          property: password
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: JHIPSTER_SECURITY_AUTHENTICATION_JWT_BASE64_SECRET
+        generateValue: true
+      - key: JAVA_TOOL_OPTIONS
+        value: -Xmx512m
+      # FedaPay - À configurer manuellement
+      - key: FEDAPAY_API_KEY
+        sync: false
+      - key: FEDAPAY_ENVIRONMENT
+        value: sandbox
+
+databases:
+  - name: miabefinance-db
+    databaseName: miabefinance
+    user: miabefinance
+    plan: free
