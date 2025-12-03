@@ -1,7 +1,6 @@
 services:
   - type: web
     name: miabefinance
-    env: docker
     plan: free
     buildCommand: ./mvnw clean package -Pprod -DskipTests
     startCommand: java -Xmx512m -Dserver.port=$PORT -jar target/*.jar --spring.profiles.active=prod
