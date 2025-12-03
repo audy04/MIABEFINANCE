@@ -1,6 +1,7 @@
 services:
-  - type: web
+  - type: web-service
     name: miabefinance
+    runtime: java
     plan: free
     buildCommand: ./mvnw clean package -Pprod -DskipTests
     startCommand: java -Xmx512m -Dserver.port=$PORT -jar target/*.jar --spring.profiles.active=prod
