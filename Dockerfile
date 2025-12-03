@@ -4,6 +4,7 @@ WORKDIR /app
 COPY pom.xml .
 COPY mvnw .
 COPY .mvn .mvn
+COPY sonar-project.properties .
 COPY src src
 RUN chmod +x ./mvnw
 RUN ./mvnw clean package -Pprod -DskipTests
