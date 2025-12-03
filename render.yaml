@@ -5,10 +5,18 @@ services:
     plan: free
     healthCheckPath: /management/health
     envVars:
-      - key: DATABASE_URL
+      - key: DB_HOST
         fromDatabase:
           name: miabefinance-db
-          property: connectionString
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: miabefinance-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: miabefinance-db
+          property: database
       - key: SPRING_DATASOURCE_USERNAME
         fromDatabase:
           name: miabefinance-db
