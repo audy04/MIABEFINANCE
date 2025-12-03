@@ -1,9 +1,8 @@
 services:
   - type: web
     name: miabefinance
+    runtime: docker
     plan: free
-    buildCommand: ./mvnw clean package -Pprod -DskipTests
-    startCommand: java -Xmx512m -Dserver.port=$PORT -jar target/*.jar --spring.profiles.active=prod
     healthCheckPath: /management/health
     envVars:
       - key: SPRING_DATASOURCE_URL
