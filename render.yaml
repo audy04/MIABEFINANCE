@@ -1,10 +1,8 @@
 services:
-  # Application Spring Boot
   - type: web
     name: miabefinance
-    runtime: java
+    env: java
     plan: free
-    region: frankfurt
     buildCommand: ./mvnw clean package -Pprod -DskipTests
     startCommand: java -Xmx512m -Dserver.port=$PORT -jar target/*.jar --spring.profiles.active=prod
     healthCheckPath: /management/health
@@ -27,24 +25,13 @@ services:
         generateValue: true
       - key: JAVA_TOOL_OPTIONS
         value: -Xmx512m -Xms256m
-      # Désactiver Elasticsearch (non disponible en plan gratuit)
       - key: SPRING_AUTOCONFIGURE_EXCLUDE
         value: org.springframework.boot.autoconfigure.data.elasticsearch.ElasticsearchDataAutoConfiguration,org.springframework.boot.autoconfigure.elasticsearch.ElasticsearchRestClientAutoConfiguration
-      # FedaPay - À configurer manuellement dans l'interface Render
-      - key: FEDAPAY_PUBLIC_KEY
-        sync: false
-      - key: FEDAPAY_PRIVATE_KEY
-        sync: false
       - key: FEDAPAY_ENVIRONMENT
         value: sandbox
-      - key: FEDAPAY_CALLBACK_URL
-        sync: false
-      - key: FEDAPAY_RETURN_URL
-        sync: false
 
 databases:
   - name: miabefinance-db
     databaseName: miabefinance
     user: miabefinance
     plan: free
-    region: frankfurt
