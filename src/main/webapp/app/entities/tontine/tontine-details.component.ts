@@ -7,6 +7,7 @@ import { type ITontine } from '@/shared/model/tontine.model';
 import { useAlertService } from '@/shared/alert/alert.service';
 import SidebarAgent from '@/Sidebar/sidebar-agent.vue';
 import SidebarClient from '@/Sidebar/sidebar-client.vue';
+import SidebarGerant from '@/Sidebar/sidebar-gerant.vue';
 import { useStore } from '@/store';
 
 export default defineComponent({
@@ -15,6 +16,7 @@ export default defineComponent({
   components: {
     SidebarAgent,
     SidebarClient,
+    SidebarGerant,
   },
   setup() {
     const tontineService = inject('tontineService', () => new TontineService());
@@ -29,6 +31,14 @@ export default defineComponent({
 
     const isClient = computed(() => {
       return store.account?.authorities?.includes('ROLE_CLIENT') || false;
+    });
+
+    const isGerant = computed(() => {
+      return store.account?.authorities?.includes('ROLE_GERANT') || false;
+    });
+
+    const isAgent = computed(() => {
+      return store.account?.authorities?.includes('ROLE_AGENT') || false;
     });
 
     const retrieveTontine = async tontineId => {
@@ -59,6 +69,8 @@ export default defineComponent({
       alertService,
       tontine,
       isClient,
+      isGerant,
+      isAgent,
       previousState,
       effectuerDepot,
       t$: useI18n().t,

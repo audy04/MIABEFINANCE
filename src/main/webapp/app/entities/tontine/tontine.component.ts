@@ -1,17 +1,27 @@
-import { type Ref, defineComponent, inject, onMounted, ref, watch } from 'vue';
+import { type Ref, defineComponent, inject, onMounted, ref, watch, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 import TontineService from './tontine.service';
 import { type ITontine } from '@/shared/model/tontine.model';
 import { useAlertService } from '@/shared/alert/alert.service';
+import SidebarAgent from '@/Sidebar/sidebar-agent.vue';
+import SidebarClient from '@/Sidebar/sidebar-client.vue';
+import SidebarGerant from '@/Sidebar/sidebar-gerant.vue';
+import { useStore } from '@/store';
 
 export default defineComponent({
   compatConfig: { MODE: 3 },
   name: 'Tontine',
+  components: {
+    SidebarAgent,
+    SidebarClient,
+    SidebarGerant,
+  },
   setup() {
     const { t: t$ } = useI18n();
     const tontineService = inject('tontineService', () => new TontineService());
     const alertService = inject('alertService', () => useAlertService(), true);
+    const store = useStore();
 
     const currentSearch = ref('');
     const itemsPerPage = ref(20);
@@ -122,6 +132,18 @@ export default defineComponent({
       await retrieveTontines();
     });
 
+    const isClient = computed(() => {
+      return store.account?.authorities?.includes('ROLE_CLIENT') || false;
+    });
+
+    const isGerant = computed(() => {
+      return store.account?.authorities?.includes('ROLE_GERANT') || false;
+    });
+
+    const isAgent = computed(() => {
+      return store.account?.authorities?.includes('ROLE_AGENT') || false;
+    });
+
     return {
       tontines,
       handleSyncList,
@@ -142,6 +164,9 @@ export default defineComponent({
       totalItems,
       changeOrder,
       t$,
+      isClient,
+      isGerant,
+      isAgent,
     };
   },
 });

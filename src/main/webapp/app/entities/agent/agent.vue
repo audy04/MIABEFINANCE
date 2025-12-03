@@ -324,59 +324,211 @@ export default defineComponent({
 .page-container {
   display: flex;
   min-height: 100vh;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  position: relative;
 }
 
 .content-container {
   flex: 1;
-  padding: 20px;
-  background-color: #f8f9fa;
+  margin-left: 300px;
+  padding: 0;
+  min-height: 100vh;
+  width: calc(100% - 300px);
+  margin-top: 0;
 }
 
 .main-card {
-  border-radius: 10px;
+  margin: 2rem 2.5rem;
+  border-radius: 16px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  border: none;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  background: white;
+  overflow: hidden;
 }
 
 .card-header {
-  border-radius: 10px 10px 0 0 !important;
-  padding: 15px 20px;
+  background: linear-gradient(135deg, #0e2f45 0%, #1a4d6d 100%);
+  border-radius: 0 !important;
+  padding: 2rem 2.5rem;
+  border: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-header h2 {
+  color: white;
+  font-weight: 700;
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+.card-body {
+  padding: 2rem 2.5rem;
 }
 
 .sortable-header {
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: all 0.2s ease;
+  user-select: none;
+  font-weight: 600;
+  color: #0e2f45;
 }
 
 .sortable-header:hover {
-  background-color: #f1f1f1;
+  background-color: rgba(14, 47, 69, 0.05);
+  color: #fd9822;
 }
 
 .active-sort {
-  background-color: #e9ecef;
+  background-color: rgba(253, 152, 34, 0.1);
+  color: #fd9822;
+}
+
+.table {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.thead-light {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+}
+
+.thead-light th {
+  font-weight: 600;
+  border: none;
+  padding: 1rem;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  color: #64748b;
+}
+
+.table td {
+  padding: 1rem;
+  vertical-align: middle;
+  border-color: rgba(0, 0, 0, 0.05);
+}
+
+.table-row-hover {
+  transition: all 0.2s ease;
 }
 
 .table-row-hover:hover {
-  background-color: #f8f9fa;
+  background: linear-gradient(135deg, rgba(253, 152, 34, 0.05) 0%, rgba(230, 137, 30, 0.05) 100%);
+  transform: scale(1.01);
 }
 
 .search-bar {
-  max-width: 400px;
+  max-width: 500px;
+}
+
+.input-group .form-control {
+  border: 2px solid #e2e8f0;
+  border-radius: 12px 0 0 12px;
+  padding: 0.75rem 1rem;
+  transition: all 0.3s ease;
+}
+
+.input-group .form-control:focus {
+  border-color: #fd9822;
+  box-shadow: 0 0 0 0.2rem rgba(253, 152, 34, 0.25);
+}
+
+.input-group .btn {
+  border-radius: 0 12px 12px 0;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  border: 2px solid #fd9822;
+}
+
+.btn-outline-primary {
+  color: #0e2f45;
+  border-color: #0e2f45;
+}
+
+.btn-outline-primary:hover {
+  background: #0e2f45;
+  color: white;
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #fd9822 0%, #e6891e 100%);
+  border: none;
+  box-shadow: 0 4px 12px rgba(253, 152, 34, 0.3);
+  border-radius: 12px;
+  padding: 0.5rem 1.5rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-success:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(253, 152, 34, 0.4);
+}
+
+.btn-light {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  border-radius: 12px;
+  padding: 0.5rem 1rem;
+  transition: all 0.3s ease;
+}
+
+.btn-light:hover {
+  background: rgba(255, 255, 255, 0.3);
+  color: white;
 }
 
 .badge {
   font-size: 0.85em;
-  padding: 5px 8px;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
 }
 
 .btn-group-sm > .btn {
-  padding: 0.25rem 0.5rem;
-  font-size: 0.765625rem;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.85rem;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.alert-info {
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  border: 1px solid #3b82f6;
+  color: #1e40af;
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+}
+
+@media (max-width: 1024px) {
+  .content-container {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .main-card {
+    margin: 1.5rem;
+  }
 }
 
 @media (max-width: 768px) {
   .content-container {
-    padding: 15px;
+    padding: 0;
+  }
+
+  .main-card {
+    margin: 1rem;
+  }
+
+  .card-header {
+    padding: 1.5rem;
+  }
+
+  .card-body {
+    padding: 1.5rem;
   }
 
   .btn-group {
@@ -386,6 +538,10 @@ export default defineComponent({
   .btn-group > .btn {
     margin-bottom: 5px;
     width: 100%;
+  }
+
+  .table-responsive {
+    overflow-x: auto;
   }
 }
 </style>

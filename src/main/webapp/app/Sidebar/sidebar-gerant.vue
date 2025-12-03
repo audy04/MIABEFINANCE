@@ -110,13 +110,13 @@
               </div>
               <span class="menu-text">Toutes les tontines</span>
             </router-link>
-            <router-link to="/tontine/new" class="menu-item highlight">
+            <!-- <router-link to="/tontine/new" class="menu-item highlight">
               <div class="submenu-icon">
                 <div class="dot highlight"></div>
               </div>
               <span class="menu-text">Créer une tontine</span>
               <i class="bi bi-plus-circle"></i>
-            </router-link>
+            </router-link>-->
           </div>
         </transition>
       </div>
@@ -142,13 +142,13 @@
               <span class="menu-text">Suppressions</span>
               <span v-if="demandesSuppressionCount > 0" class="notification-badge warning">{{ demandesSuppressionCount }}</span>
             </router-link>
-            <router-link to="/demande-adhesion" class="menu-item">
+            <!-- <router-link to="/demande-adhesion" class="menu-item">
               <div class="submenu-icon">
                 <div class="dot"></div>
               </div>
               <span class="menu-text">Adhésions</span>
               <span v-if="demandesAdhesionCount > 0" class="notification-badge warning">{{ demandesAdhesionCount }}</span>
-            </router-link>
+            </router-link>-->
           </div>
         </transition>
       </div>
@@ -239,7 +239,7 @@
     <div class="sidebar-footer">
       <div class="user-card">
         <div class="user-avatar">
-          <i class="bi bi-shield-check"></i>
+          <i class="bi bi-person-circle"></i>
         </div>
         <div class="user-info">
           <span class="user-name">{{ currentUser }}</span>
@@ -299,7 +299,7 @@ onMounted(() => {
 <style scoped>
 .sidebar-gerant {
   width: 300px;
-  min-height: 100vh;
+  height: 100vh;
   background: linear-gradient(135deg, #0e2f45 0%, #1a4d6d 50%, #0e2f45 100%);
   color: white;
   display: flex;
@@ -310,7 +310,7 @@ onMounted(() => {
   position: fixed;
   left: 0;
   top: 0;
-  overflow-y: auto;
+  overflow: hidden;
   z-index: 1000;
   font-family: 'Segoe UI', system-ui, sans-serif;
 }
@@ -687,21 +687,25 @@ onMounted(() => {
 }
 
 /* Scrollbar */
-.sidebar-gerant::-webkit-scrollbar {
+.sidebar-gerant::-webkit-scrollbar,
+.sidebar-menu::-webkit-scrollbar {
   width: 6px;
 }
 
-.sidebar-gerant::-webkit-scrollbar-track {
+.sidebar-gerant::-webkit-scrollbar-track,
+.sidebar-menu::-webkit-scrollbar-track {
   background: rgba(0, 0, 0, 0.2);
   border-radius: 3px;
 }
 
-.sidebar-gerant::-webkit-scrollbar-thumb {
+.sidebar-gerant::-webkit-scrollbar-thumb,
+.sidebar-menu::-webkit-scrollbar-thumb {
   background: linear-gradient(135deg, #fd9822 0%, #e6891e 100%);
   border-radius: 3px;
 }
 
-.sidebar-gerant::-webkit-scrollbar-thumb:hover {
+.sidebar-gerant::-webkit-scrollbar-thumb:hover,
+.sidebar-menu::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(135deg, #e6891e 0%, #fd9822 100%);
 }
 

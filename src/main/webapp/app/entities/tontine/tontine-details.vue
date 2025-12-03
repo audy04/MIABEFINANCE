@@ -1,7 +1,8 @@
 <template>
   <div class="page-container">
     <SidebarClient v-if="isClient" />
-    <SidebarAgent v-else />
+    <SidebarGerant v-else-if="isGerant" />
+    <SidebarAgent v-else-if="isAgent" />
     <div class="content-container">
       <div v-if="tontine" class="tontine-details-container">
         <!-- Header Principal -->

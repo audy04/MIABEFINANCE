@@ -330,39 +330,54 @@ export default defineComponent({
 .page-layout {
   display: flex;
   min-height: 100vh;
-  background-color: #f5f8fa;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  position: relative;
 }
 
 .sidebar {
-  flex: 0 0 250px;
-  background-color: #2c3e50;
-  color: white;
-  height: 100vh;
-  position: sticky;
+  width: 300px;
+  position: fixed;
+  left: 0;
   top: 0;
-  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
-  z-index: 100;
+  height: 100vh;
+  z-index: 1000;
 }
 
 .main-content {
   flex: 1;
-  padding: 2rem;
+  margin-left: 300px;
+  padding: 0;
+  min-height: 100vh;
+  width: calc(100% - 300px);
   overflow-y: auto;
 }
 
 .agence-list-container {
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
   width: 100%;
+  padding: 2rem 2.5rem;
 }
 
 /* Header Styles */
 .list-header {
   margin-bottom: 2rem;
-  background-color: white;
-  padding: 1.5rem;
-  border-radius: 10px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  background: linear-gradient(135deg, #0e2f45 0%, #1a4d6d 100%);
+  padding: 2rem 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.list-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(253, 152, 34, 0.1) 0%, transparent 70%);
 }
 
 .header-content {
@@ -371,16 +386,25 @@ export default defineComponent({
   align-items: center;
   flex-wrap: wrap;
   gap: 1rem;
+  position: relative;
+  z-index: 2;
 }
 
 .page-title {
-  font-size: 1.8rem;
-  font-weight: 600;
-  color: #2c3e50;
+  font-size: 2rem;
+  font-weight: 700;
+  color: white;
   margin: 0;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 1rem;
+}
+
+.page-title i {
+  background: linear-gradient(135deg, #fd9822 0%, #e6891e 100%);
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(253, 152, 34, 0.3);
 }
 
 .header-actions {
@@ -393,64 +417,70 @@ export default defineComponent({
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.75rem 1.25rem;
-  border-radius: 8px;
-  font-weight: 500;
-  transition: all 0.2s ease;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
   border: none;
   cursor: pointer;
 }
 
 .btn-refresh {
-  background-color: #f8f9fa;
-  color: #3498db;
-  border: 1px solid #3498db;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .btn-refresh:hover:not(:disabled) {
-  background-color: #e3f2fd;
-  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .btn-refresh:disabled {
-  opacity: 0.7;
+  opacity: 0.6;
   cursor: not-allowed;
 }
 
 .btn-create {
-  background-color: #3498db;
+  background: linear-gradient(135deg, #fd9822 0%, #e6891e 100%);
   color: white;
-  box-shadow: 0 2px 5px rgba(52, 152, 219, 0.2);
+  box-shadow: 0 4px 12px rgba(253, 152, 34, 0.3);
 }
 
 .btn-create:hover {
-  background-color: #2980b9;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(253, 152, 34, 0.4);
 }
 
 /* Search Section */
 .search-section {
   margin-bottom: 2rem;
   background-color: white;
-  padding: 1.5rem;
-  border-radius: 10px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .search-box {
   display: flex;
-  max-width: 600px;
+  max-width: 700px;
   margin: 0 auto;
-  border-radius: 8px;
+  border-radius: 12px;
   overflow: hidden;
-  background-color: #3498db;
+  border: 2px solid #e2e8f0;
   transition: all 0.3s;
+}
+
+.search-box:focus-within {
+  border-color: #fd9822;
+  box-shadow: 0 0 0 0.2rem rgba(253, 152, 34, 0.25);
 }
 
 .search-input {
   flex: 1;
-  padding: 0.75rem 1rem;
+  padding: 1rem 1.25rem;
   border: none;
   font-size: 1rem;
   outline: none;
@@ -458,19 +488,21 @@ export default defineComponent({
 }
 
 .search-btn {
-  padding: 0 1.25rem;
+  padding: 0 1.5rem;
   border: none;
-  background-color: #3498db;
+  background: linear-gradient(135deg, #0e2f45 0%, #1a4d6d 100%);
   color: white;
   cursor: pointer;
-  transition: background-color 0.3s;
+  transition: all 0.3s ease;
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  font-weight: 600;
 }
 
 .search-btn:hover {
-  background-color: #2980b9;
+  background: linear-gradient(135deg, #1a4d6d 0%, #0e2f45 100%);
+  transform: translateX(-2px);
 }
 
 .search-text {
@@ -478,47 +510,52 @@ export default defineComponent({
 }
 
 .clear-btn {
-  padding: 0 1rem;
+  padding: 0 1.25rem;
   border: none;
-  background-color: #e74c3c;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
   color: white;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: all 0.3s ease;
 }
 
 .clear-btn:hover {
-  background-color: #c0392b;
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  transform: translateX(-2px);
 }
 
 /* Empty State */
 .empty-state {
   text-align: center;
-  padding: 3rem;
-  background-color: white;
-  border-radius: 10px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-  color: #7f8c8d;
+  padding: 4rem 3rem;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 2px dashed #cbd5e1;
   margin-bottom: 2rem;
 }
 
 .empty-state i {
-  font-size: 3rem;
-  margin-bottom: 1rem;
-  color: #bdc3c7;
+  font-size: 4rem;
+  margin-bottom: 1.5rem;
+  color: #94a3b8;
 }
 
 .empty-state p {
   font-size: 1.2rem;
-  margin: 0 0 1.5rem 0;
+  margin: 0 0 2rem 0;
+  color: #64748b;
+  font-weight: 500;
 }
 
 /* Table Styles */
 .agence-table-container {
   background-color: white;
-  border-radius: 10px;
-  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.05);
   overflow: hidden;
   margin-bottom: 2rem;
 }
@@ -529,106 +566,139 @@ export default defineComponent({
 }
 
 .agence-table th {
-  background-color: #f8f9fa;
-  color: #2c3e50;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  color: #0e2f45;
   font-weight: 600;
   text-align: left;
-  padding: 1rem;
+  padding: 1.25rem 1rem;
   cursor: pointer;
-  transition: background-color 0.2s;
-  border-bottom: 2px solid #e9ecef;
+  transition: all 0.3s ease;
+  border: none;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  user-select: none;
 }
 
 .agence-table th:hover {
-  background-color: #f1f5f9;
+  background: linear-gradient(135deg, rgba(14, 47, 69, 0.05) 0%, rgba(14, 47, 69, 0.08) 100%);
+  color: #fd9822;
 }
 
 .agence-table th.active {
-  background-color: #e3f2fd;
-  color: #3498db;
+  background: linear-gradient(135deg, rgba(253, 152, 34, 0.1) 0%, rgba(253, 152, 34, 0.15) 100%);
+  color: #fd9822;
 }
 
 .th-content {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  font-weight: 600;
 }
 
 .agence-table td {
-  padding: 1rem;
-  border-top: 1px solid #f1f1f1;
+  padding: 1.25rem 1rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
   vertical-align: middle;
-  transition: background-color 0.2s;
+  transition: all 0.2s ease;
+  color: #334155;
+}
+
+.agence-row {
+  transition: all 0.2s ease;
 }
 
 .agence-row:hover {
-  background-color: #f8fafc;
+  background: linear-gradient(135deg, rgba(253, 152, 34, 0.03) 0%, rgba(230, 137, 30, 0.03) 100%);
+  transform: scale(1.002);
 }
 
 .agence-name {
-  font-weight: 500;
-  color: #2c3e50;
+  font-weight: 600;
+  color: #0e2f45;
 }
 
 .code-agence {
-  font-family: 'Courier New', monospace;
-  background-color: #f3f4f6;
-  padding: 0.25rem 0.5rem;
-  border-radius: 4px;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  color: #1e40af;
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
   display: inline-block;
   font-size: 0.9em;
+  font-weight: 600;
+  border: 1px solid #93c5fd;
 }
 
 /* Action Buttons */
 .actions-cell {
-  width: 180px;
+  width: 200px;
+  text-align: right;
+}
+
+.actions-header {
+  text-align: center;
 }
 
 .action-buttons {
   display: flex;
   gap: 0.5rem;
   justify-content: flex-end;
+  flex-wrap: wrap;
 }
 
 .btn-action {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 0.8rem;
-  border-radius: 20px;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
   border: none;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.3s ease;
   color: white;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 600;
   white-space: nowrap;
 }
 
+.btn-text {
+  display: none;
+}
+
+.btn-action i {
+  font-size: 0.9rem;
+}
+
 .btn-view {
-  background-color: #3498db;
+  background: linear-gradient(135deg, #0e2f45 0%, #1a4d6d 100%);
+  box-shadow: 0 2px 8px rgba(14, 47, 69, 0.2);
 }
 
 .btn-view:hover {
-  background-color: #2980b9;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(14, 47, 69, 0.3);
 }
 
 .btn-edit {
-  background-color: #f39c12;
+  background: linear-gradient(135deg, #fd9822 0%, #e6891e 100%);
+  box-shadow: 0 2px 8px rgba(253, 152, 34, 0.2);
 }
 
 .btn-edit:hover {
-  background-color: #e67e22;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(253, 152, 34, 0.3);
 }
 
 .btn-delete {
-  background-color: #e74c3c;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.2);
 }
 
 .btn-delete:hover {
-  background-color: #c0392b;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
 }
 
 .btn-text {
@@ -640,13 +710,19 @@ export default defineComponent({
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
+  gap: 1.5rem;
   margin-top: 2rem;
+  padding: 1.5rem;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .pagination-info {
-  color: #7f8c8d;
-  font-size: 0.9rem;
+  color: #64748b;
+  font-size: 0.95rem;
+  font-weight: 500;
 }
 
 /* Modal Styles */
@@ -702,25 +778,34 @@ export default defineComponent({
 }
 
 /* Responsive Adjustments */
-@media (max-width: 992px) {
-  .page-layout {
-    flex-direction: column;
-  }
-
-  .sidebar {
-    width: 100%;
-    height: auto;
-    position: static;
-  }
-
+@media (max-width: 1024px) {
   .main-content {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .agence-list-container {
     padding: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .agence-list-container {
+    padding: 1rem;
+  }
+
+  .list-header {
+    padding: 1.5rem;
+    border-radius: 12px;
   }
 
   .header-content {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  .page-title {
+    font-size: 1.5rem;
   }
 
   .header-actions {
@@ -734,33 +819,75 @@ export default defineComponent({
     justify-content: center;
   }
 
-  .agence-table {
-    display: block;
+  .search-section {
+    padding: 1.5rem;
+  }
+
+  .search-box {
+    flex-direction: column;
+    max-width: 100%;
+  }
+
+  .search-btn,
+  .clear-btn {
+    padding: 0.75rem;
+  }
+
+  .table-responsive {
     overflow-x: auto;
-    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .agence-table {
+    min-width: 800px;
+  }
+
+  .btn-text {
+    display: none;
   }
 
   .action-buttons {
-    justify-content: center;
+    gap: 0.3rem;
   }
-}
 
-@media (max-width: 768px) {
+  .btn-action {
+    padding: 0.5rem;
+  }
+
+  .pagination-section {
+    padding: 1rem;
+  }
+
   .btn-text,
   .search-text {
     display: none;
   }
 
-  .btn-action {
+  .btn-action i {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .agence-list-container {
     padding: 0.5rem;
-    border-radius: 50%;
-    width: 36px;
-    height: 36px;
-    justify-content: center;
   }
 
-  .search-btn {
-    padding: 0 0.75rem;
+  .list-header,
+  .search-section,
+  .empty-state,
+  .agence-table-container,
+  .pagination-section {
+    border-radius: 12px;
+  }
+
+  .page-title {
+    font-size: 1.2rem;
+  }
+
+  .page-title i {
+    padding: 0.75rem;
+    font-size: 1rem;
   }
 }
 

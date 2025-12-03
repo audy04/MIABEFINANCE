@@ -1,6 +1,8 @@
 <template>
   <div class="page-layout">
-    <SidebarClient />
+    <SidebarClient v-if="isClient" />
+    <SidebarGerant v-else-if="isGerant" />
+    <SidebarAgent v-else-if="isAgent" />
     <div class="main-content">
       <div class="historique-paiements-container">
         <div class="card">
@@ -156,12 +158,16 @@
 <script lang="ts">
 import { defineComponent, ref, computed, onMounted } from 'vue';
 import SidebarClient from '@/Sidebar/sidebar-client.vue';
+import SidebarGerant from '@/Sidebar/sidebar-gerant.vue';
+import SidebarAgent from '@/Sidebar/sidebar-agent.vue';
 import axios from 'axios';
 
 export default defineComponent({
   name: 'HistoriquePaiements',
   components: {
     SidebarClient,
+    SidebarGerant,
+    SidebarAgent,
   },
   setup() {
     const paiements = ref([]);
@@ -170,6 +176,9 @@ export default defineComponent({
     const filtreStatut = ref('');
     const paiementSelectionne = ref(null);
     const afficherColonneClient = ref(false);
+    const isClient = ref(false);
+    const isGerant = ref(false);
+    const isAgent = ref(false);
 
     const paiementsFiltres = computed(() => {
       let results = paiements.value;
@@ -195,9 +204,14 @@ export default defineComponent({
       try {
         chargement.value = true;
 
-        // Vérifier le rôle de l'utilisateur pour afficher ou non la colonne Client
+        // Vérifier le rôle de l'utilisateur pour afficher ou non la colonne Client et le bon sidebar
         const accountResponse = await axios.get('/api/account');
         const authorities = accountResponse.data.authorities || [];
+
+        isClient.value = authorities.includes('ROLE_CLIENT');
+        isGerant.value = authorities.includes('ROLE_GERANT');
+        isAgent.value = authorities.includes('ROLE_AGENT');
+
         afficherColonneClient.value = authorities.includes('ROLE_AGENT') || authorities.includes('ROLE_GERANT');
 
         // Utilise le endpoint filtré automatiquement selon le rôle (CLIENT, AGENT, GERANT)
@@ -292,6 +306,9 @@ export default defineComponent({
       paiementSelectionne,
       paiementsFiltres,
       afficherColonneClient,
+      isClient,
+      isGerant,
+      isAgent,
       verifierStatut,
       afficherDetails,
       fermerDetails,

@@ -418,14 +418,15 @@ export default defineComponent({
 .page-layout {
   display: flex;
   min-height: 100vh;
-  background-color: #e4ecf5;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
 }
-
-/* Sidebar styles are defined in the SidebarAgent component */
 
 .main-content {
   flex: 1;
+  margin-left: 300px;
   padding: 2rem;
+  min-height: 100vh;
+  width: calc(100% - 300px);
   overflow-y: auto;
 }
 
@@ -442,7 +443,7 @@ export default defineComponent({
 }
 
 .card-header {
-  background: linear-gradient(135deg, #3498db, #2980b9);
+  background: linear-gradient(135deg, #0e2f45 0%, #1a4d6d 50%, #0e2f45 100%);
   color: white;
   padding: 1.5rem;
 }
@@ -649,19 +650,18 @@ export default defineComponent({
   animation-delay: 0.8s;
 }
 
-@media (max-width: 768px) {
-  .page-layout {
-    flex-direction: column;
-  }
-
-  .sidebar {
+@media (max-width: 1024px) {
+  .main-content {
+    margin-left: 0;
     width: 100%;
-    height: 150px;
-    position: relative;
   }
+}
 
+@media (max-width: 768px) {
   .main-content {
     padding: 1rem;
+    margin-left: 0;
+    width: 100%;
   }
 
   .form-grid {

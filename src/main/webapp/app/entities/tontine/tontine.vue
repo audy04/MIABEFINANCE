@@ -1,6 +1,8 @@
 <template>
   <div class="page-container">
-    <SidebarAgent />
+    <SidebarClient v-if="isClient" />
+    <SidebarGerant v-else-if="isGerant" />
+    <SidebarAgent v-else-if="isAgent" />
     <div class="content-container">
       <!-- Header Principal -->
       <div class="page-header">
@@ -293,17 +295,26 @@ import TontineService from './tontine.service';
 import { type ITontine } from '@/shared/model/tontine.model';
 import { useAlertService } from '@/shared/alert/alert.service';
 import SidebarAgent from '@/Sidebar/sidebar-agent.vue';
+import SidebarGerant from '@/Sidebar/sidebar-gerant.vue';
+import SidebarClient from '@/Sidebar/sidebar-client.vue';
 import { useStore } from '@/store';
 
 export default defineComponent({
   components: {
     SidebarAgent,
+    SidebarGerant,
+    SidebarClient,
   },
   setup() {
     const { t: t$ } = useI18n();
     const tontineService = inject('tontineService', () => new TontineService());
     const alertService = inject('alertService', () => useAlertService(), true);
     const store = useStore();
+
+    // Vérifier si l'utilisateur est un client
+    const isClient = computed(() => {
+      return store.account?.authorities?.includes('ROLE_CLIENT') || false;
+    });
 
     // Vérifier si l'utilisateur est un gérant (seuls les gérants peuvent supprimer)
     const isGerant = computed(() => {
@@ -491,6 +502,7 @@ export default defineComponent({
       changeOrder,
       formatCurrency,
       formatDate,
+      isClient,
       isGerant,
       isAgent,
       deleteRequestId,

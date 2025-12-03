@@ -151,3 +151,18 @@ Desktop.ini
 ######################
 coverage/
 .nyc_output/
+
+######################
+# Environment files
+######################
+.env
+.env.prod
+.env.local
+.env.*.local
+
+######################
+# Production secrets
+######################
+*.p12
+*.jks
+keystore.*

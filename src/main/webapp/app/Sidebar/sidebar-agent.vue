@@ -266,7 +266,7 @@ onMounted(() => {
 <style scoped>
 .sidebar-agent {
   width: 300px;
-  min-height: 100vh;
+  height: 100vh;
   background: linear-gradient(135deg, #0e2f45 0%, #1a4d6d 50%, #0e2f45 100%);
   color: white;
   display: flex;
@@ -277,7 +277,7 @@ onMounted(() => {
   position: fixed;
   left: 0;
   top: 0;
-  overflow-y: auto;
+  overflow: hidden;
   z-index: 1000;
   font-family: 'Segoe UI', system-ui, sans-serif;
 }
@@ -637,21 +637,25 @@ onMounted(() => {
 }
 
 /* Scrollbar */
-.sidebar-agent::-webkit-scrollbar {
+.sidebar-agent::-webkit-scrollbar,
+.sidebar-menu::-webkit-scrollbar {
   width: 6px;
 }
 
-.sidebar-agent::-webkit-scrollbar-track {
+.sidebar-agent::-webkit-scrollbar-track,
+.sidebar-menu::-webkit-scrollbar-track {
   background: rgba(0, 0, 0, 0.2);
   border-radius: 3px;
 }
 
-.sidebar-agent::-webkit-scrollbar-thumb {
+.sidebar-agent::-webkit-scrollbar-thumb,
+.sidebar-menu::-webkit-scrollbar-thumb {
   background: linear-gradient(135deg, #fd9822 0%, #e6891e 100%);
   border-radius: 3px;
 }
 
-.sidebar-agent::-webkit-scrollbar-thumb:hover {
+.sidebar-agent::-webkit-scrollbar-thumb:hover,
+.sidebar-menu::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(135deg, #e6891e 0%, #fd9822 100%);
 }
 

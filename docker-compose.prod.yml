@@ -1,0 +1,89 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgresql:
+    image: postgres:14-alpine
+    container_name: miabefinance-postgresql
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER:-miabefinance}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB:-miabefinance}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - '5432:5432'
+    networks:
+      - miabefinance-network
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U miabefinance']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # Elasticsearch
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.11.0
+    container_name: miabefinance-elasticsearch
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - 'ES_JAVA_OPTS=-Xms512m -Xmx512m'
+    volumes:
+      - elasticsearch_data:/usr/share/elasticsearch/data
+    ports:
+      - '9200:9200'
+      - '9300:9300'
+    networks:
+      - miabefinance-network
+    healthcheck:
+      test: ['CMD-SHELL', 'curl -f http://localhost:9200/_cluster/health || exit 1']
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    restart: unless-stopped
+
+  # MIABEFINANCE Application
+  miabefinance:
+    image: miabefinance:latest
+    container_name: miabefinance-app
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgresql:5432/miabefinance
+      - SPRING_DATASOURCE_USERNAME=${SPRING_DATASOURCE_USERNAME:-miabefinance}
+      - SPRING_DATASOURCE_PASSWORD=${SPRING_DATASOURCE_PASSWORD}
+      - ELASTICSEARCH_URIS=http://elasticsearch:9200
+      - JHIPSTER_SECURITY_AUTHENTICATION_JWT_BASE64_SECRET=${JHIPSTER_SECURITY_AUTHENTICATION_JWT_BASE64_SECRET}
+      - FEDAPAY_PUBLIC_KEY=${FEDAPAY_PUBLIC_KEY}
+      - FEDAPAY_PRIVATE_KEY=${FEDAPAY_PRIVATE_KEY}
+      - FEDAPAY_ENVIRONMENT=${FEDAPAY_ENVIRONMENT:-live}
+      - FEDAPAY_CALLBACK_URL=${FEDAPAY_CALLBACK_URL}
+      - FEDAPAY_RETURN_URL=${FEDAPAY_RETURN_URL}
+      - JAVA_OPTS=-Xmx512m -Xms256m
+    ports:
+      - '8080:8080'
+    networks:
+      - miabefinance-network
+    depends_on:
+      postgresql:
+        condition: service_healthy
+      elasticsearch:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:8080/management/health']
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+    driver: local
+  elasticsearch_data:
+    driver: local
+
+networks:
+  miabefinance-network:
+    driver: bridge

@@ -227,7 +227,7 @@ export default {
       path: 'tontine/:tontineId/view',
       name: 'TontineView',
       component: TontineDetails,
-      meta: { authorities: [Authority.CLIENT, Authority.GERANT] },
+      meta: { authorities: [Authority.CLIENT, Authority.GERANT, Authority.AGENT] },
     },
     {
       path: 'mes-tontines',
