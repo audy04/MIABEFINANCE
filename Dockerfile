@@ -25,9 +25,14 @@ RUN ./mvnw clean package -Pprod -DskipTests -Dmodernizer.skip=true
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 COPY --from=build /app/target/*.jar app.jar
+COPY docker-entrypoint.sh /docker-entrypoint.sh
+
+# Make the entrypoint script executable
+RUN chmod +x /docker-entrypoint.sh
 
 # Expose port (Render will use $PORT environment variable)
 EXPOSE 8080
 
-# Run the application
-ENTRYPOINT ["java", "-Xmx512m", "-Xms256m", "-Dserver.port=${PORT:-8080}", "-Dspring.profiles.active=prod", "-jar", "app.jar"]
+# Use the entrypoint script
+ENTRYPOINT ["/docker-entrypoint.sh"]
+CMD ["java", "-Xmx512m", "-Xms256m", "-Dserver.port=${PORT:-8080}", "-Dspring.profiles.active=prod", "-jar", "app.jar"]
