@@ -1,11 +1,23 @@
 # Build stage
 FROM maven:3.9.9-eclipse-temurin-21-alpine AS build
 WORKDIR /app
+
+# Copy Maven wrapper and dependencies
 COPY pom.xml .
 COPY mvnw .
 COPY .mvn .mvn
+
+# Copy frontend configuration files
+COPY package.json .
+COPY package-lock.json .
+COPY tsconfig*.json ./
+COPY vite.config.mts .
+
+# Copy sonar and source code
 COPY sonar-project.properties .
 COPY src src
+
+# Build the application
 RUN chmod +x ./mvnw
 RUN ./mvnw clean package -Pprod -DskipTests
 
