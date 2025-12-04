@@ -108,5 +108,6 @@ public class ClientServiceImpl implements ClientService {
     @Transactional(readOnly = true)
     public Page<ClientDTO> search(String query, Pageable pageable) {
         LOG.debug("Request to search for a page of Clients for query {}", query);
+        return Page.empty(pageable);
     }
 }

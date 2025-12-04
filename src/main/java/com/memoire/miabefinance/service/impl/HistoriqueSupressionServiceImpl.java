@@ -98,6 +98,7 @@ public class HistoriqueSupressionServiceImpl implements HistoriqueSupressionServ
     @Transactional(readOnly = true)
     public Page<HistoriqueSupressionDTO> search(String query, Pageable pageable) {
         LOG.debug("Request to search for a page of HistoriqueSupressions for query {}", query);
+        return Page.empty(pageable);
     }
 
     @Override

@@ -92,5 +92,6 @@ public class AgentServiceImpl implements AgentService {
     @Transactional(readOnly = true)
     public Page<AgentDTO> search(String query, Pageable pageable) {
         LOG.debug("Request to search for a page of Agents for query {}", query);
+        return Page.empty(pageable);
     }
 }

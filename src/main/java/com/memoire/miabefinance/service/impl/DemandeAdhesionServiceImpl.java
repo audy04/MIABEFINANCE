@@ -86,5 +86,6 @@ public class DemandeAdhesionServiceImpl implements DemandeAdhesionService {
     @Transactional(readOnly = true)
     public Page<DemandeAdhesionDTO> search(String query, Pageable pageable) {
         LOG.debug("Request to search for a page of DemandeAdhesions for query {}", query);
+        return Page.empty(pageable);
     }
 }

@@ -88,6 +88,7 @@ public class TontineServiceImpl implements TontineService {
     @Transactional(readOnly = true)
     public Page<TontineDTO> search(String query, Pageable pageable) {
         LOG.debug("Request to search for a page of Tontines for query {}", query);
+        return Page.empty(pageable);
     }
 
     @Override

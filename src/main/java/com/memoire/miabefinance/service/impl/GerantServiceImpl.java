@@ -92,5 +92,6 @@ public class GerantServiceImpl implements GerantService {
     @Transactional(readOnly = true)
     public Page<GerantDTO> search(String query, Pageable pageable) {
         LOG.debug("Request to search for a page of Gerants for query {}", query);
+        return Page.empty(pageable);
     }
 }

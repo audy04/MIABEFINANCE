@@ -86,5 +86,6 @@ public class TransactionServiceImpl implements TransactionService {
     @Transactional(readOnly = true)
     public Page<TransactionDTO> search(String query, Pageable pageable) {
         LOG.debug("Request to search for a page of Transactions for query {}", query);
+        return Page.empty(pageable);
     }
 }

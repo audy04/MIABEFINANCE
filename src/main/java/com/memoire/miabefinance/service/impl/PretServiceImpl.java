@@ -86,5 +86,6 @@ public class PretServiceImpl implements PretService {
     @Transactional(readOnly = true)
     public Page<PretDTO> search(String query, Pageable pageable) {
         LOG.debug("Request to search for a page of Prets for query {}", query);
+        return Page.empty(pageable);
     }
 }
