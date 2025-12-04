@@ -10,8 +10,12 @@ if [ -n "$DATABASE_URL" ]; then
   CLEANED_URL="${DATABASE_URL#postgres://}"
   CLEANED_URL="${CLEANED_URL#postgresql://}"
 
-  # Build JDBC URL
-  JDBC_URL="jdbc:postgresql://${CLEANED_URL}"
+  # Remove credentials (username:password@) from the URL
+  # Extract everything after the @ symbol
+  HOST_AND_DB="${CLEANED_URL#*@}"
+
+  # Build JDBC URL without credentials (they're provided via separate env vars)
+  JDBC_URL="jdbc:postgresql://${HOST_AND_DB}"
 
   # Add SSL parameter
   case "$JDBC_URL" in
