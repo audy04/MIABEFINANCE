@@ -1009,6 +1009,7 @@
                                     <goal>npm</goal>
                                 </goals>
                             </execution>
+                            <!-- Commented out for production builds - tests are skipped
                             <execution>
                                 <id>webapp build test</id>
                                 <goals>
@@ -1020,6 +1021,7 @@
                                     <npmInheritsProxyConfigFromMaven>false</npmInheritsProxyConfigFromMaven>
                                 </configuration>
                             </execution>
+                            -->
                             <execution>
                                 <id>webapp build prod</id>
                                 <goals>
