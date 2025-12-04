@@ -1,6 +1,9 @@
 package com.memoire.miabefinance.web.rest;
 
 import com.memoire.miabefinance.service.GerantDashboardService;
+import com.memoire.miabefinance.service.dto.AgenceDTO;
+import com.memoire.miabefinance.service.dto.AgentDTO;
+import com.memoire.miabefinance.service.dto.ClientDTO;
 import com.memoire.miabefinance.service.dto.TontineDTO;
 import java.util.List;
 import org.slf4j.Logger;
@@ -12,9 +15,11 @@ import tech.jhipster.web.util.HeaderUtil;
 
 /**
  * REST controller for Gerant Dashboard operations.
+ * NOTE: Les endpoints principaux sont dans GerantDashboardCompleteResource.
+ * Ce contrôleur contient uniquement des endpoints spécifiques non dupliqués.
  */
 @RestController
-@RequestMapping("/api/gerant")
+@RequestMapping("/api/gerant-legacy")
 public class GerantDashboardResource {
 
     private static final Logger LOG = LoggerFactory.getLogger(GerantDashboardResource.class);
@@ -29,32 +34,13 @@ public class GerantDashboardResource {
     }
 
     /**
-     * {@code GET  /gerant/tontines/vue-ensemble} : Get all tontines with their details (vue d'ensemble).
-     *
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of tontines in body.
-     */
-    @GetMapping("/tontines/vue-ensemble")
-    public ResponseEntity<List<TontineDTO>> getAllTontinesVueEnsemble() {
-        LOG.debug("REST request to get all tontines for Gerant vue d'ensemble");
-        List<TontineDTO> tontines = gerantDashboardService.getAllTontinesVueEnsemble();
-        return ResponseEntity.ok().body(tontines);
-    }
-
-    /*
-     * NOTE: L'endpoint getAllDemandesSuppression a été supprimé.
-     * Utiliser les nouveaux endpoints:
-     * - GET /api/tontines/demandes-suppression-en-attente
-     * - GET /api/tontines/historique-suppression
-     * - GET /api/demande-adhesions/demandes-suppression-en-attente
-     * - GET /api/demande-adhesions/historique-suppression
-     */
-
-    /**
-     * {@code GET  /gerant/tontines/with-pending-deletion} : Get IDs of tontines with pending deletion requests.
+     * {@code GET  /gerant-legacy/tontines/with-pending-deletion} : Get IDs of tontines with pending deletion requests.
+     * NOTE: Deprecated - use GerantDashboardCompleteResource endpoints instead.
      *
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of tontine IDs in body.
      */
     @GetMapping("/tontines/with-pending-deletion")
+    @Deprecated
     public ResponseEntity<List<Long>> getTontinesAvecDemandeSuppressionEnAttente() {
         LOG.debug("REST request to get tontines with pending deletion requests");
         List<Long> tontineIds = gerantDashboardService.getTontinesAvecDemandeSuppressionEnAttente();

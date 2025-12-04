@@ -1,8 +1,17 @@
 package com.memoire.miabefinance.service;
 
 import com.memoire.miabefinance.domain.Tontine;
+import com.memoire.miabefinance.repository.AgenceRepository;
+import com.memoire.miabefinance.repository.AgentRepository;
+import com.memoire.miabefinance.repository.ClientRepository;
 import com.memoire.miabefinance.repository.TontineRepository;
+import com.memoire.miabefinance.service.dto.AgenceDTO;
+import com.memoire.miabefinance.service.dto.AgentDTO;
+import com.memoire.miabefinance.service.dto.ClientDTO;
 import com.memoire.miabefinance.service.dto.TontineDTO;
+import com.memoire.miabefinance.service.mapper.AgenceMapper;
+import com.memoire.miabefinance.service.mapper.AgentMapper;
+import com.memoire.miabefinance.service.mapper.ClientMapper;
 import com.memoire.miabefinance.service.mapper.TontineMapper;
 import java.time.LocalDate;
 import java.util.List;
@@ -24,10 +33,31 @@ public class GerantDashboardService {
 
     private final TontineRepository tontineRepository;
     private final TontineMapper tontineMapper;
+    private final AgentRepository agentRepository;
+    private final AgentMapper agentMapper;
+    private final ClientRepository clientRepository;
+    private final ClientMapper clientMapper;
+    private final AgenceRepository agenceRepository;
+    private final AgenceMapper agenceMapper;
 
-    public GerantDashboardService(TontineRepository tontineRepository, TontineMapper tontineMapper) {
+    public GerantDashboardService(
+        TontineRepository tontineRepository,
+        TontineMapper tontineMapper,
+        AgentRepository agentRepository,
+        AgentMapper agentMapper,
+        ClientRepository clientRepository,
+        ClientMapper clientMapper,
+        AgenceRepository agenceRepository,
+        AgenceMapper agenceMapper
+    ) {
         this.tontineRepository = tontineRepository;
         this.tontineMapper = tontineMapper;
+        this.agentRepository = agentRepository;
+        this.agentMapper = agentMapper;
+        this.clientRepository = clientRepository;
+        this.clientMapper = clientMapper;
+        this.agenceRepository = agenceRepository;
+        this.agenceMapper = agenceMapper;
     }
 
     /**
@@ -85,5 +115,38 @@ public class GerantDashboardService {
             .filter(t -> Boolean.TRUE.equals(t.getDemandeSuppressionEnvoyee()) && t.getSuppressionApprouvee() == null)
             .map(Tontine::getId)
             .collect(Collectors.toList());
+    }
+
+    /**
+     * Get all agents.
+     *
+     * @return la liste de tous les agents
+     */
+    @Transactional(readOnly = true)
+    public List<AgentDTO> getAllAgents() {
+        LOG.debug("Request to get all agents for Gerant dashboard");
+        return agentMapper.toDto(agentRepository.findAll());
+    }
+
+    /**
+     * Get all clients.
+     *
+     * @return la liste de tous les clients
+     */
+    @Transactional(readOnly = true)
+    public List<ClientDTO> getAllClients() {
+        LOG.debug("Request to get all clients for Gerant dashboard");
+        return clientMapper.toDto(clientRepository.findAll());
+    }
+
+    /**
+     * Get all agences.
+     *
+     * @return la liste de toutes les agences
+     */
+    @Transactional(readOnly = true)
+    public List<AgenceDTO> getAllAgences() {
+        LOG.debug("Request to get all agences for Gerant dashboard");
+        return agenceMapper.toDto(agenceRepository.findAll());
     }
 }
