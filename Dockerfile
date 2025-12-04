@@ -19,7 +19,7 @@ COPY src src
 
 # Build the application
 RUN chmod +x ./mvnw
-RUN ./mvnw clean package -Pprod -DskipTests -Dmodernizer.skip=true
+RUN ./mvnw clean package -Pprod -DskipTests -DskipITs -Dmodernizer.skip=true
 
 # Run stage
 FROM eclipse-temurin:21-jre-alpine
