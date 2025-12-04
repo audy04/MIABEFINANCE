@@ -1,6 +1,5 @@
 package com.memoire.miabefinance.web.rest;
 
-import com.memoire.miabefinance.repository.search.UserSearchRepository;
 import com.memoire.miabefinance.service.UserService;
 import com.memoire.miabefinance.service.dto.UserDTO;
 import java.util.*;
@@ -28,11 +27,9 @@ public class PublicUserResource {
     private static final Logger LOG = LoggerFactory.getLogger(PublicUserResource.class);
 
     private final UserService userService;
-    private final UserSearchRepository userSearchRepository;
 
-    public PublicUserResource(UserSearchRepository userSearchRepository, UserService userService) {
+    public PublicUserResource(UserService userService) {
         this.userService = userService;
-        this.userSearchRepository = userSearchRepository;
     }
 
     /**
@@ -65,6 +62,6 @@ public class PublicUserResource {
      */
     @GetMapping("/users/_search/{query}")
     public List<UserDTO> search(@PathVariable("query") String query) {
-        return StreamSupport.stream(userSearchRepository.search(query).spliterator(), false).map(UserDTO::new).toList();
+        return List.of();
     }
 }
