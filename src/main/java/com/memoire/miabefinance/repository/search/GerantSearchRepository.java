@@ -31,6 +31,10 @@ interface GerantSearchRepositoryInternal {
 
     @Async
     void deleteFromIndexById(Long id);
+
+    void delete(Gerant entity);
+
+    Iterable<Gerant> findAll();
 }
 
 @Component
@@ -66,5 +70,15 @@ class GerantSearchRepositoryInternalImpl implements GerantSearchRepositoryIntern
     @Override
     public void deleteFromIndexById(Long id) {
         elasticsearchTemplate.delete(String.valueOf(id), Gerant.class);
+    }
+
+    @Override
+    public void delete(Gerant entity) {
+        elasticsearchTemplate.delete(entity);
+    }
+
+    @Override
+    public Iterable<Gerant> findAll() {
+        return elasticsearchTemplate.search(NativeQuery.builder().build(), Gerant.class).map(SearchHit::getContent).toList();
     }
 }

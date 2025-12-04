@@ -31,6 +31,10 @@ interface HistoriqueSupressionSearchRepositoryInternal {
 
     @Async
     void deleteFromIndexById(Long id);
+
+    void delete(HistoriqueSupression entity);
+
+    Iterable<HistoriqueSupression> findAll();
 }
 
 @Component
@@ -69,5 +73,15 @@ class HistoriqueSupressionSearchRepositoryInternalImpl implements HistoriqueSupr
     @Override
     public void deleteFromIndexById(Long id) {
         elasticsearchTemplate.delete(String.valueOf(id), HistoriqueSupression.class);
+    }
+
+    @Override
+    public void delete(HistoriqueSupression entity) {
+        elasticsearchTemplate.delete(entity);
+    }
+
+    @Override
+    public Iterable<HistoriqueSupression> findAll() {
+        return elasticsearchTemplate.search(NativeQuery.builder().build(), HistoriqueSupression.class).map(SearchHit::getContent).toList();
     }
 }

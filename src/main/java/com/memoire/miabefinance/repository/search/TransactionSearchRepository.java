@@ -31,6 +31,10 @@ interface TransactionSearchRepositoryInternal {
 
     @Async
     void deleteFromIndexById(Long id);
+
+    void delete(Transaction entity);
+
+    Iterable<Transaction> findAll();
 }
 
 @Component
@@ -66,5 +70,15 @@ class TransactionSearchRepositoryInternalImpl implements TransactionSearchReposi
     @Override
     public void deleteFromIndexById(Long id) {
         elasticsearchTemplate.delete(String.valueOf(id), Transaction.class);
+    }
+
+    @Override
+    public void delete(Transaction entity) {
+        elasticsearchTemplate.delete(entity);
+    }
+
+    @Override
+    public Iterable<Transaction> findAll() {
+        return elasticsearchTemplate.search(NativeQuery.builder().build(), Transaction.class).map(SearchHit::getContent).toList();
     }
 }

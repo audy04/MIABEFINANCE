@@ -31,6 +31,10 @@ interface PretSearchRepositoryInternal {
 
     @Async
     void deleteFromIndexById(Long id);
+
+    void delete(Pret entity);
+
+    Iterable<Pret> findAll();
 }
 
 @Component
@@ -66,5 +70,15 @@ class PretSearchRepositoryInternalImpl implements PretSearchRepositoryInternal {
     @Override
     public void deleteFromIndexById(Long id) {
         elasticsearchTemplate.delete(String.valueOf(id), Pret.class);
+    }
+
+    @Override
+    public void delete(Pret entity) {
+        elasticsearchTemplate.delete(entity);
+    }
+
+    @Override
+    public Iterable<Pret> findAll() {
+        return elasticsearchTemplate.search(NativeQuery.builder().build(), Pret.class).map(SearchHit::getContent).toList();
     }
 }

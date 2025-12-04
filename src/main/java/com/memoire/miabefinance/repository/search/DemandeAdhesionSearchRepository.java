@@ -31,6 +31,10 @@ interface DemandeAdhesionSearchRepositoryInternal {
 
     @Async
     void deleteFromIndexById(Long id);
+
+    void delete(DemandeAdhesion entity);
+
+    Iterable<DemandeAdhesion> findAll();
 }
 
 @Component
@@ -66,5 +70,15 @@ class DemandeAdhesionSearchRepositoryInternalImpl implements DemandeAdhesionSear
     @Override
     public void deleteFromIndexById(Long id) {
         elasticsearchTemplate.delete(String.valueOf(id), DemandeAdhesion.class);
+    }
+
+    @Override
+    public void delete(DemandeAdhesion entity) {
+        elasticsearchTemplate.delete(entity);
+    }
+
+    @Override
+    public Iterable<DemandeAdhesion> findAll() {
+        return elasticsearchTemplate.search(NativeQuery.builder().build(), DemandeAdhesion.class).map(SearchHit::getContent).toList();
     }
 }

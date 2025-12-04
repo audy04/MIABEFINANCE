@@ -31,6 +31,10 @@ interface AgentSearchRepositoryInternal {
 
     @Async
     void deleteFromIndexById(Long id);
+
+    void delete(Agent entity);
+
+    Iterable<Agent> findAll();
 }
 
 @Component
@@ -66,5 +70,15 @@ class AgentSearchRepositoryInternalImpl implements AgentSearchRepositoryInternal
     @Override
     public void deleteFromIndexById(Long id) {
         elasticsearchTemplate.delete(String.valueOf(id), Agent.class);
+    }
+
+    @Override
+    public void delete(Agent entity) {
+        elasticsearchTemplate.delete(entity);
+    }
+
+    @Override
+    public Iterable<Agent> findAll() {
+        return elasticsearchTemplate.search(NativeQuery.builder().build(), Agent.class).map(SearchHit::getContent).toList();
     }
 }

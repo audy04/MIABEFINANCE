@@ -31,6 +31,10 @@ interface ClientSearchRepositoryInternal {
 
     @Async
     void deleteFromIndexById(Long id);
+
+    void delete(Client entity);
+
+    Iterable<Client> findAll();
 }
 
 @Component
@@ -66,5 +70,15 @@ class ClientSearchRepositoryInternalImpl implements ClientSearchRepositoryIntern
     @Override
     public void deleteFromIndexById(Long id) {
         elasticsearchTemplate.delete(String.valueOf(id), Client.class);
+    }
+
+    @Override
+    public void delete(Client entity) {
+        elasticsearchTemplate.delete(entity);
+    }
+
+    @Override
+    public Iterable<Client> findAll() {
+        return elasticsearchTemplate.search(NativeQuery.builder().build(), Client.class).map(SearchHit::getContent).toList();
     }
 }

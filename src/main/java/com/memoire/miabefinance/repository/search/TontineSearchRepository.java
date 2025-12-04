@@ -31,6 +31,10 @@ interface TontineSearchRepositoryInternal {
 
     @Async
     void deleteFromIndexById(Long id);
+
+    void delete(Tontine entity);
+
+    Iterable<Tontine> findAll();
 }
 
 @Component
@@ -66,5 +70,15 @@ class TontineSearchRepositoryInternalImpl implements TontineSearchRepositoryInte
     @Override
     public void deleteFromIndexById(Long id) {
         elasticsearchTemplate.delete(String.valueOf(id), Tontine.class);
+    }
+
+    @Override
+    public void delete(Tontine entity) {
+        elasticsearchTemplate.delete(entity);
+    }
+
+    @Override
+    public Iterable<Tontine> findAll() {
+        return elasticsearchTemplate.search(NativeQuery.builder().build(), Tontine.class).map(SearchHit::getContent).toList();
     }
 }

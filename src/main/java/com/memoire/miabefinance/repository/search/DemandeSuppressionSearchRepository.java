@@ -31,6 +31,10 @@ interface DemandeSuppressionSearchRepositoryInternal {
 
     @Async
     void deleteFromIndexById(Long id);
+
+    void delete(DemandeSuppression entity);
+
+    Iterable<DemandeSuppression> findAll();
 }
 
 @Component
@@ -66,5 +70,15 @@ class DemandeSuppressionSearchRepositoryInternalImpl implements DemandeSuppressi
     @Override
     public void deleteFromIndexById(Long id) {
         elasticsearchTemplate.delete(String.valueOf(id), DemandeSuppression.class);
+    }
+
+    @Override
+    public void delete(DemandeSuppression entity) {
+        elasticsearchTemplate.delete(entity);
+    }
+
+    @Override
+    public Iterable<DemandeSuppression> findAll() {
+        return elasticsearchTemplate.search(NativeQuery.builder().build(), DemandeSuppression.class).map(SearchHit::getContent).toList();
     }
 }

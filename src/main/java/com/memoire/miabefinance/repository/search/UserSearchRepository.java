@@ -27,6 +27,10 @@ interface UserSearchRepositoryInternal {
     @Async
     @Transactional
     void deleteFromIndex(User entity);
+
+    void delete(User entity);
+
+    Iterable<User> findAll();
 }
 
 @Component
@@ -55,5 +59,15 @@ class UserSearchRepositoryInternalImpl implements UserSearchRepositoryInternal {
     @Override
     public void deleteFromIndex(User entity) {
         elasticsearchTemplate.delete(entity);
+    }
+
+    @Override
+    public void delete(User entity) {
+        elasticsearchTemplate.delete(entity);
+    }
+
+    @Override
+    public Iterable<User> findAll() {
+        return elasticsearchTemplate.search(NativeQuery.builder().build(), User.class).map(SearchHit::getContent).stream().toList();
     }
 }

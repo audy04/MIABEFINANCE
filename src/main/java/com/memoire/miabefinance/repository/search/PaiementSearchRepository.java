@@ -27,6 +27,10 @@ interface PaiementSearchRepositoryInternal {
 
     @Async
     void deleteFromIndexById(Long id);
+
+    void delete(Paiement entity);
+
+    Iterable<Paiement> findAll();
 }
 
 @Component
@@ -80,5 +84,15 @@ class PaiementSearchRepositoryInternalImpl implements PaiementSearchRepositoryIn
     @Override
     public void deleteFromIndexById(Long id) {
         elasticsearchTemplate.delete(String.valueOf(id), Paiement.class);
+    }
+
+    @Override
+    public void delete(Paiement entity) {
+        elasticsearchTemplate.delete(entity);
+    }
+
+    @Override
+    public Iterable<Paiement> findAll() {
+        return elasticsearchTemplate.search(NativeQuery.builder().build(), Paiement.class).map(SearchHit::getContent).stream().toList();
     }
 }
