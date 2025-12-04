@@ -4,6 +4,7 @@ import co.elastic.clients.elasticsearch._types.query_dsl.QueryStringQuery;
 import com.memoire.miabefinance.domain.Agent;
 import com.memoire.miabefinance.repository.AgentRepository;
 import java.util.List;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
@@ -14,6 +15,7 @@ import org.springframework.data.elasticsearch.core.SearchHits;
 import org.springframework.data.elasticsearch.core.query.Query;
 import org.springframework.data.elasticsearch.repository.ElasticsearchRepository;
 import org.springframework.scheduling.annotation.Async;
+import org.springframework.stereotype.Component;
 
 /**
  * Spring Data Elasticsearch repository for the {@link Agent} entity.
@@ -32,6 +34,8 @@ interface AgentSearchRepositoryInternal {
     void deleteFromIndexById(Long id);
 }
 
+@Component
+@ConditionalOnProperty(name = "spring.data.elasticsearch.repositories.enabled", havingValue = "true", matchIfMissing = true)
 class AgentSearchRepositoryInternalImpl implements AgentSearchRepositoryInternal {
 
     private final ElasticsearchTemplate elasticsearchTemplate;

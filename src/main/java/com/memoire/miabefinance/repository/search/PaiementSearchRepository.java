@@ -4,12 +4,14 @@ import co.elastic.clients.elasticsearch._types.query_dsl.QueryStringQuery;
 import com.memoire.miabefinance.domain.Paiement;
 import com.memoire.miabefinance.repository.PaiementRepository;
 import java.util.stream.Stream;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.data.elasticsearch.client.elc.ElasticsearchTemplate;
 import org.springframework.data.elasticsearch.client.elc.NativeQuery;
 import org.springframework.data.elasticsearch.core.SearchHit;
 import org.springframework.data.elasticsearch.core.query.Query;
 import org.springframework.data.elasticsearch.repository.ElasticsearchRepository;
 import org.springframework.scheduling.annotation.Async;
+import org.springframework.stereotype.Component;
 
 /**
  * Spring Data Elasticsearch repository for the {@link Paiement} entity.
@@ -28,6 +30,8 @@ interface PaiementSearchRepositoryInternal {
     void deleteFromIndexById(Long id);
 }
 
+@Component
+@ConditionalOnProperty(name = "spring.data.elasticsearch.repositories.enabled", havingValue = "true", matchIfMissing = true)
 class PaiementSearchRepositoryInternalImpl implements PaiementSearchRepositoryInternal {
 
     private final ElasticsearchTemplate elasticsearchTemplate;
