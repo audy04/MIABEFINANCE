@@ -3,7 +3,6 @@ package com.memoire.miabefinance.service;
 import com.memoire.miabefinance.domain.*; // for static metamodels
 import com.memoire.miabefinance.domain.Gerant;
 import com.memoire.miabefinance.repository.GerantRepository;
-import com.memoire.miabefinance.repository.search.GerantSearchRepository;
 import com.memoire.miabefinance.service.criteria.GerantCriteria;
 import com.memoire.miabefinance.service.dto.GerantDTO;
 import com.memoire.miabefinance.service.mapper.GerantMapper;
@@ -33,12 +32,9 @@ public class GerantQueryService extends QueryService<Gerant> {
 
     private final GerantMapper gerantMapper;
 
-    private final GerantSearchRepository gerantSearchRepository;
-
-    public GerantQueryService(GerantRepository gerantRepository, GerantMapper gerantMapper, GerantSearchRepository gerantSearchRepository) {
+    public GerantQueryService(GerantRepository gerantRepository, GerantMapper gerantMapper) {
         this.gerantRepository = gerantRepository;
         this.gerantMapper = gerantMapper;
-        this.gerantSearchRepository = gerantSearchRepository;
     }
 
     /**

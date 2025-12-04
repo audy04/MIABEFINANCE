@@ -3,7 +3,6 @@ package com.memoire.miabefinance.service;
 import com.memoire.miabefinance.domain.*; // for static metamodels
 import com.memoire.miabefinance.domain.Client;
 import com.memoire.miabefinance.repository.ClientRepository;
-import com.memoire.miabefinance.repository.search.ClientSearchRepository;
 import com.memoire.miabefinance.service.criteria.ClientCriteria;
 import com.memoire.miabefinance.service.dto.ClientDTO;
 import com.memoire.miabefinance.service.mapper.ClientMapper;
@@ -33,12 +32,9 @@ public class ClientQueryService extends QueryService<Client> {
 
     private final ClientMapper clientMapper;
 
-    private final ClientSearchRepository clientSearchRepository;
-
-    public ClientQueryService(ClientRepository clientRepository, ClientMapper clientMapper, ClientSearchRepository clientSearchRepository) {
+    public ClientQueryService(ClientRepository clientRepository, ClientMapper clientMapper) {
         this.clientRepository = clientRepository;
         this.clientMapper = clientMapper;
-        this.clientSearchRepository = clientSearchRepository;
     }
 
     /**

@@ -3,7 +3,6 @@ package com.memoire.miabefinance.service;
 import com.memoire.miabefinance.domain.*; // for static metamodels
 import com.memoire.miabefinance.domain.Agence;
 import com.memoire.miabefinance.repository.AgenceRepository;
-import com.memoire.miabefinance.repository.search.AgenceSearchRepository;
 import com.memoire.miabefinance.service.criteria.AgenceCriteria;
 import com.memoire.miabefinance.service.dto.AgenceDTO;
 import com.memoire.miabefinance.service.mapper.AgenceMapper;
@@ -33,12 +32,9 @@ public class AgenceQueryService extends QueryService<Agence> {
 
     private final AgenceMapper agenceMapper;
 
-    private final AgenceSearchRepository agenceSearchRepository;
-
-    public AgenceQueryService(AgenceRepository agenceRepository, AgenceMapper agenceMapper, AgenceSearchRepository agenceSearchRepository) {
+    public AgenceQueryService(AgenceRepository agenceRepository, AgenceMapper agenceMapper) {
         this.agenceRepository = agenceRepository;
         this.agenceMapper = agenceMapper;
-        this.agenceSearchRepository = agenceSearchRepository;
     }
 
     /**

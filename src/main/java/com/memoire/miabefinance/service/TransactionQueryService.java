@@ -3,7 +3,6 @@ package com.memoire.miabefinance.service;
 import com.memoire.miabefinance.domain.*; // for static metamodels
 import com.memoire.miabefinance.domain.Transaction;
 import com.memoire.miabefinance.repository.TransactionRepository;
-import com.memoire.miabefinance.repository.search.TransactionSearchRepository;
 import com.memoire.miabefinance.service.criteria.TransactionCriteria;
 import com.memoire.miabefinance.service.dto.TransactionDTO;
 import com.memoire.miabefinance.service.mapper.TransactionMapper;
@@ -33,16 +32,9 @@ public class TransactionQueryService extends QueryService<Transaction> {
 
     private final TransactionMapper transactionMapper;
 
-    private final TransactionSearchRepository transactionSearchRepository;
-
-    public TransactionQueryService(
-        TransactionRepository transactionRepository,
-        TransactionMapper transactionMapper,
-        TransactionSearchRepository transactionSearchRepository
-    ) {
+    public TransactionQueryService(TransactionRepository transactionRepository, TransactionMapper transactionMapper) {
         this.transactionRepository = transactionRepository;
         this.transactionMapper = transactionMapper;
-        this.transactionSearchRepository = transactionSearchRepository;
     }
 
     /**

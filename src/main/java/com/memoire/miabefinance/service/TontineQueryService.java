@@ -3,7 +3,6 @@ package com.memoire.miabefinance.service;
 import com.memoire.miabefinance.domain.*; // for static metamodels
 import com.memoire.miabefinance.domain.Tontine;
 import com.memoire.miabefinance.repository.TontineRepository;
-import com.memoire.miabefinance.repository.search.TontineSearchRepository;
 import com.memoire.miabefinance.service.criteria.TontineCriteria;
 import com.memoire.miabefinance.service.dto.TontineDTO;
 import com.memoire.miabefinance.service.mapper.TontineMapper;
@@ -33,16 +32,9 @@ public class TontineQueryService extends QueryService<Tontine> {
 
     private final TontineMapper tontineMapper;
 
-    private final TontineSearchRepository tontineSearchRepository;
-
-    public TontineQueryService(
-        TontineRepository tontineRepository,
-        TontineMapper tontineMapper,
-        TontineSearchRepository tontineSearchRepository
-    ) {
+    public TontineQueryService(TontineRepository tontineRepository, TontineMapper tontineMapper) {
         this.tontineRepository = tontineRepository;
         this.tontineMapper = tontineMapper;
-        this.tontineSearchRepository = tontineSearchRepository;
     }
 
     /**

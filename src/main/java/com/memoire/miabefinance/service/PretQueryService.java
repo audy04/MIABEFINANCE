@@ -3,7 +3,6 @@ package com.memoire.miabefinance.service;
 import com.memoire.miabefinance.domain.*; // for static metamodels
 import com.memoire.miabefinance.domain.Pret;
 import com.memoire.miabefinance.repository.PretRepository;
-import com.memoire.miabefinance.repository.search.PretSearchRepository;
 import com.memoire.miabefinance.service.criteria.PretCriteria;
 import com.memoire.miabefinance.service.dto.PretDTO;
 import com.memoire.miabefinance.service.mapper.PretMapper;
@@ -33,12 +32,9 @@ public class PretQueryService extends QueryService<Pret> {
 
     private final PretMapper pretMapper;
 
-    private final PretSearchRepository pretSearchRepository;
-
-    public PretQueryService(PretRepository pretRepository, PretMapper pretMapper, PretSearchRepository pretSearchRepository) {
+    public PretQueryService(PretRepository pretRepository, PretMapper pretMapper) {
         this.pretRepository = pretRepository;
         this.pretMapper = pretMapper;
-        this.pretSearchRepository = pretSearchRepository;
     }
 
     /**

@@ -3,7 +3,6 @@ package com.memoire.miabefinance.service;
 import com.memoire.miabefinance.domain.*; // for static metamodels
 import com.memoire.miabefinance.domain.DemandeAdhesion;
 import com.memoire.miabefinance.repository.DemandeAdhesionRepository;
-import com.memoire.miabefinance.repository.search.DemandeAdhesionSearchRepository;
 import com.memoire.miabefinance.service.criteria.DemandeAdhesionCriteria;
 import com.memoire.miabefinance.service.dto.DemandeAdhesionDTO;
 import com.memoire.miabefinance.service.mapper.DemandeAdhesionMapper;
@@ -33,16 +32,9 @@ public class DemandeAdhesionQueryService extends QueryService<DemandeAdhesion> {
 
     private final DemandeAdhesionMapper demandeAdhesionMapper;
 
-    private final DemandeAdhesionSearchRepository demandeAdhesionSearchRepository;
-
-    public DemandeAdhesionQueryService(
-        DemandeAdhesionRepository demandeAdhesionRepository,
-        DemandeAdhesionMapper demandeAdhesionMapper,
-        DemandeAdhesionSearchRepository demandeAdhesionSearchRepository
-    ) {
+    public DemandeAdhesionQueryService(DemandeAdhesionRepository demandeAdhesionRepository, DemandeAdhesionMapper demandeAdhesionMapper) {
         this.demandeAdhesionRepository = demandeAdhesionRepository;
         this.demandeAdhesionMapper = demandeAdhesionMapper;
-        this.demandeAdhesionSearchRepository = demandeAdhesionSearchRepository;
     }
 
     /**
