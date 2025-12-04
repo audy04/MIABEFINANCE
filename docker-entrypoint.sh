@@ -14,6 +14,19 @@ if [ -n "$DATABASE_URL" ]; then
   # Extract everything after the @ symbol
   HOST_AND_DB="${CLEANED_URL#*@}"
 
+  # Ensure port is present - add :5432 if missing
+  case "$HOST_AND_DB" in
+    *:*/*)
+      # Already has port
+      ;;
+    */*)
+      # Missing port, add it before the /
+      HOST_AND_DB="${HOST_AND_DB%%/*}:5432/${HOST_AND_DB#*/}"
+      ;;
+  esac
+
+  echo "HOST_AND_DB after port check: $HOST_AND_DB"
+
   # Build JDBC URL without credentials (they're provided via separate env vars)
   JDBC_URL="jdbc:postgresql://${HOST_AND_DB}"
 
