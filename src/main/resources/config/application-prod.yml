@@ -17,7 +17,9 @@ logging:
   level:
     ROOT: INFO
     tech.jhipster: INFO
-    com.memoire.miabefinance: INFO
+    com.memoire.miabefinance: DEBUG
+    org.springframework.security: DEBUG
+    org.springframework.web: DEBUG
 
 management:
   prometheus:
