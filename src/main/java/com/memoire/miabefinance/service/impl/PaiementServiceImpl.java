@@ -118,6 +118,7 @@ public class PaiementServiceImpl implements PaiementService {
     @Transactional(readOnly = true)
     public List<PaiementDTO> search(String query) {
         log.debug("Request to search Paiements for query {}", query);
+        return List.of();
     }
 
     @Override
