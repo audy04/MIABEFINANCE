@@ -35,4 +35,4 @@ EXPOSE 8080
 
 # Use the entrypoint script
 ENTRYPOINT ["/docker-entrypoint.sh"]
-CMD ["java", "-Xmx512m", "-Xms256m", "-Dserver.port=${PORT:-8080}", "-Dspring.profiles.active=prod", "-jar", "app.jar"]
+CMD ["sh", "-c", "java -Xmx512m -Xms256m -Dserver.port=${PORT:-8080} -Dspring.profiles.active=prod -jar app.jar"]
