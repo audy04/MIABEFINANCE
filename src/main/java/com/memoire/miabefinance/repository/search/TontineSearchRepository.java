@@ -38,7 +38,7 @@ interface TontineSearchRepositoryInternal {
 }
 
 @Component
-@ConditionalOnProperty(name = "spring.data.elasticsearch.repositories.enabled", havingValue = "true", matchIfMissing = true)
+@ConditionalOnProperty(name = "spring.data.elasticsearch.repositories.enabled", havingValue = "true", matchIfMissing = false)
 class TontineSearchRepositoryInternalImpl implements TontineSearchRepositoryInternal {
 
     private final ElasticsearchTemplate elasticsearchTemplate;

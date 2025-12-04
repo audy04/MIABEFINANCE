@@ -38,7 +38,7 @@ interface GerantSearchRepositoryInternal {
 }
 
 @Component
-@ConditionalOnProperty(name = "spring.data.elasticsearch.repositories.enabled", havingValue = "true", matchIfMissing = true)
+@ConditionalOnProperty(name = "spring.data.elasticsearch.repositories.enabled", havingValue = "true", matchIfMissing = false)
 class GerantSearchRepositoryInternalImpl implements GerantSearchRepositoryInternal {
 
     private final ElasticsearchTemplate elasticsearchTemplate;

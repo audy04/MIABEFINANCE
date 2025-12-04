@@ -38,7 +38,7 @@ interface TransactionSearchRepositoryInternal {
 }
 
 @Component
-@ConditionalOnProperty(name = "spring.data.elasticsearch.repositories.enabled", havingValue = "true", matchIfMissing = true)
+@ConditionalOnProperty(name = "spring.data.elasticsearch.repositories.enabled", havingValue = "true", matchIfMissing = false)
 class TransactionSearchRepositoryInternalImpl implements TransactionSearchRepositoryInternal {
 
     private final ElasticsearchTemplate elasticsearchTemplate;

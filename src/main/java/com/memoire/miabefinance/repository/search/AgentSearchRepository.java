@@ -38,7 +38,7 @@ interface AgentSearchRepositoryInternal {
 }
 
 @Component
-@ConditionalOnProperty(name = "spring.data.elasticsearch.repositories.enabled", havingValue = "true", matchIfMissing = true)
+@ConditionalOnProperty(name = "spring.data.elasticsearch.repositories.enabled", havingValue = "true", matchIfMissing = false)
 class AgentSearchRepositoryInternalImpl implements AgentSearchRepositoryInternal {
 
     private final ElasticsearchTemplate elasticsearchTemplate;
