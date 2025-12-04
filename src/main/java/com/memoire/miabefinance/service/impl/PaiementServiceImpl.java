@@ -9,7 +9,6 @@ import com.memoire.miabefinance.domain.enumeration.StatutPaiement;
 import com.memoire.miabefinance.domain.enumeration.TransactionType;
 import com.memoire.miabefinance.repository.ClientRepository;
 import com.memoire.miabefinance.repository.PaiementRepository;
-import com.memoire.miabefinance.repository.search.PaiementSearchRepository;
 import com.memoire.miabefinance.service.FedaPayService;
 import com.memoire.miabefinance.service.PaiementService;
 import com.memoire.miabefinance.service.TransactionService;
@@ -41,7 +40,6 @@ public class PaiementServiceImpl implements PaiementService {
 
     private final PaiementRepository paiementRepository;
     private final PaiementMapper paiementMapper;
-    private final PaiementSearchRepository paiementSearchRepository;
     private final FedaPayService fedaPayService;
     private final ObjectMapper objectMapper;
     private final ClientRepository clientRepository;
@@ -50,7 +48,6 @@ public class PaiementServiceImpl implements PaiementService {
     public PaiementServiceImpl(
         PaiementRepository paiementRepository,
         PaiementMapper paiementMapper,
-        PaiementSearchRepository paiementSearchRepository,
         FedaPayService fedaPayService,
         ObjectMapper objectMapper,
         ClientRepository clientRepository,
@@ -58,7 +55,6 @@ public class PaiementServiceImpl implements PaiementService {
     ) {
         this.paiementRepository = paiementRepository;
         this.paiementMapper = paiementMapper;
-        this.paiementSearchRepository = paiementSearchRepository;
         this.fedaPayService = fedaPayService;
         this.objectMapper = objectMapper;
         this.clientRepository = clientRepository;
@@ -70,7 +66,6 @@ public class PaiementServiceImpl implements PaiementService {
         log.debug("Request to save Paiement : {}", paiementDTO);
         Paiement paiement = paiementMapper.toEntity(paiementDTO);
         paiement = paiementRepository.save(paiement);
-        paiementSearchRepository.index(paiement);
         return paiementMapper.toDto(paiement);
     }
 
@@ -79,7 +74,6 @@ public class PaiementServiceImpl implements PaiementService {
         log.debug("Request to update Paiement : {}", paiementDTO);
         Paiement paiement = paiementMapper.toEntity(paiementDTO);
         paiement = paiementRepository.save(paiement);
-        paiementSearchRepository.index(paiement);
         return paiementMapper.toDto(paiement);
     }
 
@@ -95,7 +89,6 @@ public class PaiementServiceImpl implements PaiementService {
             })
             .map(paiementRepository::save)
             .map(savedPaiement -> {
-                paiementSearchRepository.index(savedPaiement);
                 return savedPaiement;
             })
             .map(paiementMapper::toDto);
@@ -119,14 +112,12 @@ public class PaiementServiceImpl implements PaiementService {
     public void delete(Long id) {
         log.debug("Request to delete Paiement : {}", id);
         paiementRepository.deleteById(id);
-        paiementSearchRepository.deleteFromIndexById(id);
     }
 
     @Override
     @Transactional(readOnly = true)
     public List<PaiementDTO> search(String query) {
         log.debug("Request to search Paiements for query {}", query);
-        return paiementSearchRepository.search(query).map(paiementMapper::toDto).collect(Collectors.toList());
     }
 
     @Override
@@ -218,7 +209,6 @@ public class PaiementServiceImpl implements PaiementService {
 
             paiement = paiementMapper.toEntity(paiementDTO);
             paiement = paiementRepository.save(paiement);
-            paiementSearchRepository.index(paiement);
 
             log.info("Payment initiated successfully with FedaPay transaction ID: {}", fedaPayResponse.get("transaction_id"));
             return paiementDTO;
@@ -228,7 +218,6 @@ public class PaiementServiceImpl implements PaiementService {
             paiement.setStatut(StatutPaiement.ECHOUE);
             paiement.setMessageErreur(e.getMessage());
             paiement = paiementRepository.save(paiement);
-            paiementSearchRepository.index(paiement);
 
             throw new RuntimeException("Erreur lors de l'initiation du paiement: " + e.getMessage(), e);
         }
@@ -283,7 +272,6 @@ public class PaiementServiceImpl implements PaiementService {
             }
 
             paiement = paiementRepository.save(paiement);
-            paiementSearchRepository.index(paiement);
 
             log.info("Payment status updated for transaction {}: {}", transactionId, paiement.getStatut());
             return paiementMapper.toDto(paiement);

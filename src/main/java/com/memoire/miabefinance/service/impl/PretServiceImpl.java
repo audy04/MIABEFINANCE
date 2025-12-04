@@ -2,7 +2,6 @@ package com.memoire.miabefinance.service.impl;
 
 import com.memoire.miabefinance.domain.Pret;
 import com.memoire.miabefinance.repository.PretRepository;
-import com.memoire.miabefinance.repository.search.PretSearchRepository;
 import com.memoire.miabefinance.service.PretService;
 import com.memoire.miabefinance.service.dto.PretDTO;
 import com.memoire.miabefinance.service.mapper.PretMapper;
@@ -27,12 +26,9 @@ public class PretServiceImpl implements PretService {
 
     private final PretMapper pretMapper;
 
-    private final PretSearchRepository pretSearchRepository;
-
     public PretServiceImpl(PretRepository pretRepository, PretMapper pretMapper, PretSearchRepository pretSearchRepository) {
         this.pretRepository = pretRepository;
         this.pretMapper = pretMapper;
-        this.pretSearchRepository = pretSearchRepository;
     }
 
     @Override
@@ -40,7 +36,6 @@ public class PretServiceImpl implements PretService {
         LOG.debug("Request to save Pret : {}", pretDTO);
         Pret pret = pretMapper.toEntity(pretDTO);
         pret = pretRepository.save(pret);
-        pretSearchRepository.index(pret);
         return pretMapper.toDto(pret);
     }
 
@@ -49,7 +44,6 @@ public class PretServiceImpl implements PretService {
         LOG.debug("Request to update Pret : {}", pretDTO);
         Pret pret = pretMapper.toEntity(pretDTO);
         pret = pretRepository.save(pret);
-        pretSearchRepository.index(pret);
         return pretMapper.toDto(pret);
     }
 
@@ -66,7 +60,6 @@ public class PretServiceImpl implements PretService {
             })
             .map(pretRepository::save)
             .map(savedPret -> {
-                pretSearchRepository.index(savedPret);
                 return savedPret;
             })
             .map(pretMapper::toDto);
@@ -87,13 +80,11 @@ public class PretServiceImpl implements PretService {
     public void delete(Long id) {
         LOG.debug("Request to delete Pret : {}", id);
         pretRepository.deleteById(id);
-        pretSearchRepository.deleteFromIndexById(id);
     }
 
     @Override
     @Transactional(readOnly = true)
     public Page<PretDTO> search(String query, Pageable pageable) {
         LOG.debug("Request to search for a page of Prets for query {}", query);
-        return pretSearchRepository.search(query, pageable).map(pretMapper::toDto);
     }
 }

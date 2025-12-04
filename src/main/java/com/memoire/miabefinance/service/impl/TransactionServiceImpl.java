@@ -2,7 +2,6 @@ package com.memoire.miabefinance.service.impl;
 
 import com.memoire.miabefinance.domain.Transaction;
 import com.memoire.miabefinance.repository.TransactionRepository;
-import com.memoire.miabefinance.repository.search.TransactionSearchRepository;
 import com.memoire.miabefinance.service.TransactionService;
 import com.memoire.miabefinance.service.dto.TransactionDTO;
 import com.memoire.miabefinance.service.mapper.TransactionMapper;
@@ -27,8 +26,6 @@ public class TransactionServiceImpl implements TransactionService {
 
     private final TransactionMapper transactionMapper;
 
-    private final TransactionSearchRepository transactionSearchRepository;
-
     public TransactionServiceImpl(
         TransactionRepository transactionRepository,
         TransactionMapper transactionMapper,
@@ -36,7 +33,6 @@ public class TransactionServiceImpl implements TransactionService {
     ) {
         this.transactionRepository = transactionRepository;
         this.transactionMapper = transactionMapper;
-        this.transactionSearchRepository = transactionSearchRepository;
     }
 
     @Override
@@ -44,7 +40,6 @@ public class TransactionServiceImpl implements TransactionService {
         LOG.debug("Request to save Transaction : {}", transactionDTO);
         Transaction transaction = transactionMapper.toEntity(transactionDTO);
         transaction = transactionRepository.save(transaction);
-        transactionSearchRepository.index(transaction);
         return transactionMapper.toDto(transaction);
     }
 
@@ -53,7 +48,6 @@ public class TransactionServiceImpl implements TransactionService {
         LOG.debug("Request to update Transaction : {}", transactionDTO);
         Transaction transaction = transactionMapper.toEntity(transactionDTO);
         transaction = transactionRepository.save(transaction);
-        transactionSearchRepository.index(transaction);
         return transactionMapper.toDto(transaction);
     }
 
@@ -70,7 +64,6 @@ public class TransactionServiceImpl implements TransactionService {
             })
             .map(transactionRepository::save)
             .map(savedTransaction -> {
-                transactionSearchRepository.index(savedTransaction);
                 return savedTransaction;
             })
             .map(transactionMapper::toDto);
@@ -91,13 +84,11 @@ public class TransactionServiceImpl implements TransactionService {
     public void delete(Long id) {
         LOG.debug("Request to delete Transaction : {}", id);
         transactionRepository.deleteById(id);
-        transactionSearchRepository.deleteFromIndexById(id);
     }
 
     @Override
     @Transactional(readOnly = true)
     public Page<TransactionDTO> search(String query, Pageable pageable) {
         LOG.debug("Request to search for a page of Transactions for query {}", query);
-        return transactionSearchRepository.search(query, pageable).map(transactionMapper::toDto);
     }
 }

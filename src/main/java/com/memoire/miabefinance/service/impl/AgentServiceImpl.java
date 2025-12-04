@@ -3,7 +3,6 @@ package com.memoire.miabefinance.service.impl;
 import com.memoire.miabefinance.domain.Agent;
 import com.memoire.miabefinance.repository.AgentRepository;
 import com.memoire.miabefinance.repository.UserRepository;
-import com.memoire.miabefinance.repository.search.AgentSearchRepository;
 import com.memoire.miabefinance.service.AgentService;
 import com.memoire.miabefinance.service.dto.AgentDTO;
 import com.memoire.miabefinance.service.mapper.AgentMapper;
@@ -28,19 +27,11 @@ public class AgentServiceImpl implements AgentService {
 
     private final AgentMapper agentMapper;
 
-    private final AgentSearchRepository agentSearchRepository;
-
     private final UserRepository userRepository;
 
-    public AgentServiceImpl(
-        AgentRepository agentRepository,
-        AgentMapper agentMapper,
-        AgentSearchRepository agentSearchRepository,
-        UserRepository userRepository
-    ) {
+    public AgentServiceImpl(AgentRepository agentRepository, AgentMapper agentMapper, UserRepository userRepository) {
         this.agentRepository = agentRepository;
         this.agentMapper = agentMapper;
-        this.agentSearchRepository = agentSearchRepository;
         this.userRepository = userRepository;
     }
 
@@ -51,7 +42,6 @@ public class AgentServiceImpl implements AgentService {
         Long userId = agent.getUser().getId();
         userRepository.findById(userId).ifPresent(agent::user);
         agent = agentRepository.save(agent);
-        agentSearchRepository.index(agent);
         return agentMapper.toDto(agent);
     }
 
@@ -60,7 +50,6 @@ public class AgentServiceImpl implements AgentService {
         LOG.debug("Request to update Agent : {}", agentDTO);
         Agent agent = agentMapper.toEntity(agentDTO);
         agent = agentRepository.save(agent);
-        agentSearchRepository.index(agent);
         return agentMapper.toDto(agent);
     }
 
@@ -77,7 +66,6 @@ public class AgentServiceImpl implements AgentService {
             })
             .map(agentRepository::save)
             .map(savedAgent -> {
-                agentSearchRepository.index(savedAgent);
                 return savedAgent;
             })
             .map(agentMapper::toDto);
@@ -98,13 +86,11 @@ public class AgentServiceImpl implements AgentService {
     public void delete(Long id) {
         LOG.debug("Request to delete Agent : {}", id);
         agentRepository.deleteById(id);
-        agentSearchRepository.deleteFromIndexById(id);
     }
 
     @Override
     @Transactional(readOnly = true)
     public Page<AgentDTO> search(String query, Pageable pageable) {
         LOG.debug("Request to search for a page of Agents for query {}", query);
-        return agentSearchRepository.search(query, pageable).map(agentMapper::toDto);
     }
 }

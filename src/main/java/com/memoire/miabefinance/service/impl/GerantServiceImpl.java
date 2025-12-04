@@ -3,7 +3,6 @@ package com.memoire.miabefinance.service.impl;
 import com.memoire.miabefinance.domain.Gerant;
 import com.memoire.miabefinance.repository.GerantRepository;
 import com.memoire.miabefinance.repository.UserRepository;
-import com.memoire.miabefinance.repository.search.GerantSearchRepository;
 import com.memoire.miabefinance.service.GerantService;
 import com.memoire.miabefinance.service.dto.GerantDTO;
 import com.memoire.miabefinance.service.mapper.GerantMapper;
@@ -28,19 +27,11 @@ public class GerantServiceImpl implements GerantService {
 
     private final GerantMapper gerantMapper;
 
-    private final GerantSearchRepository gerantSearchRepository;
-
     private final UserRepository userRepository;
 
-    public GerantServiceImpl(
-        GerantRepository gerantRepository,
-        GerantMapper gerantMapper,
-        GerantSearchRepository gerantSearchRepository,
-        UserRepository userRepository
-    ) {
+    public GerantServiceImpl(GerantRepository gerantRepository, GerantMapper gerantMapper, UserRepository userRepository) {
         this.gerantRepository = gerantRepository;
         this.gerantMapper = gerantMapper;
-        this.gerantSearchRepository = gerantSearchRepository;
         this.userRepository = userRepository;
     }
 
@@ -51,7 +42,6 @@ public class GerantServiceImpl implements GerantService {
         Long userId = gerant.getUser().getId();
         userRepository.findById(userId).ifPresent(gerant::user);
         gerant = gerantRepository.save(gerant);
-        gerantSearchRepository.index(gerant);
         return gerantMapper.toDto(gerant);
     }
 
@@ -60,7 +50,6 @@ public class GerantServiceImpl implements GerantService {
         LOG.debug("Request to update Gerant : {}", gerantDTO);
         Gerant gerant = gerantMapper.toEntity(gerantDTO);
         gerant = gerantRepository.save(gerant);
-        gerantSearchRepository.index(gerant);
         return gerantMapper.toDto(gerant);
     }
 
@@ -77,7 +66,6 @@ public class GerantServiceImpl implements GerantService {
             })
             .map(gerantRepository::save)
             .map(savedGerant -> {
-                gerantSearchRepository.index(savedGerant);
                 return savedGerant;
             })
             .map(gerantMapper::toDto);
@@ -98,13 +86,11 @@ public class GerantServiceImpl implements GerantService {
     public void delete(Long id) {
         LOG.debug("Request to delete Gerant : {}", id);
         gerantRepository.deleteById(id);
-        gerantSearchRepository.deleteFromIndexById(id);
     }
 
     @Override
     @Transactional(readOnly = true)
     public Page<GerantDTO> search(String query, Pageable pageable) {
         LOG.debug("Request to search for a page of Gerants for query {}", query);
-        return gerantSearchRepository.search(query, pageable).map(gerantMapper::toDto);
     }
 }

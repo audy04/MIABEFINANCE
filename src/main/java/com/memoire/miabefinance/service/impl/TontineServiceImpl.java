@@ -2,7 +2,6 @@ package com.memoire.miabefinance.service.impl;
 
 import com.memoire.miabefinance.domain.Tontine;
 import com.memoire.miabefinance.repository.TontineRepository;
-import com.memoire.miabefinance.repository.search.TontineSearchRepository;
 import com.memoire.miabefinance.service.TontineService;
 import com.memoire.miabefinance.service.dto.TontineDTO;
 import com.memoire.miabefinance.service.mapper.TontineMapper;
@@ -29,8 +28,6 @@ public class TontineServiceImpl implements TontineService {
 
     private final TontineMapper tontineMapper;
 
-    private final TontineSearchRepository tontineSearchRepository;
-
     public TontineServiceImpl(
         TontineRepository tontineRepository,
         TontineMapper tontineMapper,
@@ -38,7 +35,6 @@ public class TontineServiceImpl implements TontineService {
     ) {
         this.tontineRepository = tontineRepository;
         this.tontineMapper = tontineMapper;
-        this.tontineSearchRepository = tontineSearchRepository;
     }
 
     @Override
@@ -46,7 +42,6 @@ public class TontineServiceImpl implements TontineService {
         LOG.debug("Request to save Tontine : {}", tontineDTO);
         Tontine tontine = tontineMapper.toEntity(tontineDTO);
         tontine = tontineRepository.save(tontine);
-        tontineSearchRepository.index(tontine);
         return tontineMapper.toDto(tontine);
     }
 
@@ -55,7 +50,6 @@ public class TontineServiceImpl implements TontineService {
         LOG.debug("Request to update Tontine : {}", tontineDTO);
         Tontine tontine = tontineMapper.toEntity(tontineDTO);
         tontine = tontineRepository.save(tontine);
-        tontineSearchRepository.index(tontine);
         return tontineMapper.toDto(tontine);
     }
 
@@ -72,7 +66,6 @@ public class TontineServiceImpl implements TontineService {
             })
             .map(tontineRepository::save)
             .map(savedTontine -> {
-                tontineSearchRepository.index(savedTontine);
                 return savedTontine;
             })
             .map(tontineMapper::toDto);
@@ -93,14 +86,12 @@ public class TontineServiceImpl implements TontineService {
     public void delete(Long id) {
         LOG.debug("Request to delete Tontine : {}", id);
         tontineRepository.deleteById(id);
-        tontineSearchRepository.deleteFromIndexById(id);
     }
 
     @Override
     @Transactional(readOnly = true)
     public Page<TontineDTO> search(String query, Pageable pageable) {
         LOG.debug("Request to search for a page of Tontines for query {}", query);
-        return tontineSearchRepository.search(query, pageable).map(tontineMapper::toDto);
     }
 
     @Override

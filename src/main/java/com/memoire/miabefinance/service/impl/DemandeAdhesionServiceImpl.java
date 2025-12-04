@@ -2,7 +2,6 @@ package com.memoire.miabefinance.service.impl;
 
 import com.memoire.miabefinance.domain.DemandeAdhesion;
 import com.memoire.miabefinance.repository.DemandeAdhesionRepository;
-import com.memoire.miabefinance.repository.search.DemandeAdhesionSearchRepository;
 import com.memoire.miabefinance.service.DemandeAdhesionService;
 import com.memoire.miabefinance.service.dto.DemandeAdhesionDTO;
 import com.memoire.miabefinance.service.mapper.DemandeAdhesionMapper;
@@ -27,8 +26,6 @@ public class DemandeAdhesionServiceImpl implements DemandeAdhesionService {
 
     private final DemandeAdhesionMapper demandeAdhesionMapper;
 
-    private final DemandeAdhesionSearchRepository demandeAdhesionSearchRepository;
-
     public DemandeAdhesionServiceImpl(
         DemandeAdhesionRepository demandeAdhesionRepository,
         DemandeAdhesionMapper demandeAdhesionMapper,
@@ -36,7 +33,6 @@ public class DemandeAdhesionServiceImpl implements DemandeAdhesionService {
     ) {
         this.demandeAdhesionRepository = demandeAdhesionRepository;
         this.demandeAdhesionMapper = demandeAdhesionMapper;
-        this.demandeAdhesionSearchRepository = demandeAdhesionSearchRepository;
     }
 
     @Override
@@ -44,7 +40,6 @@ public class DemandeAdhesionServiceImpl implements DemandeAdhesionService {
         LOG.debug("Request to save DemandeAdhesion : {}", demandeAdhesionDTO);
         DemandeAdhesion demandeAdhesion = demandeAdhesionMapper.toEntity(demandeAdhesionDTO);
         demandeAdhesion = demandeAdhesionRepository.save(demandeAdhesion);
-        demandeAdhesionSearchRepository.index(demandeAdhesion);
         return demandeAdhesionMapper.toDto(demandeAdhesion);
     }
 
@@ -53,7 +48,6 @@ public class DemandeAdhesionServiceImpl implements DemandeAdhesionService {
         LOG.debug("Request to update DemandeAdhesion : {}", demandeAdhesionDTO);
         DemandeAdhesion demandeAdhesion = demandeAdhesionMapper.toEntity(demandeAdhesionDTO);
         demandeAdhesion = demandeAdhesionRepository.save(demandeAdhesion);
-        demandeAdhesionSearchRepository.index(demandeAdhesion);
         return demandeAdhesionMapper.toDto(demandeAdhesion);
     }
 
@@ -70,7 +64,6 @@ public class DemandeAdhesionServiceImpl implements DemandeAdhesionService {
             })
             .map(demandeAdhesionRepository::save)
             .map(savedDemandeAdhesion -> {
-                demandeAdhesionSearchRepository.index(savedDemandeAdhesion);
                 return savedDemandeAdhesion;
             })
             .map(demandeAdhesionMapper::toDto);
@@ -91,13 +84,11 @@ public class DemandeAdhesionServiceImpl implements DemandeAdhesionService {
     public void delete(Long id) {
         LOG.debug("Request to delete DemandeAdhesion : {}", id);
         demandeAdhesionRepository.deleteById(id);
-        demandeAdhesionSearchRepository.deleteFromIndexById(id);
     }
 
     @Override
     @Transactional(readOnly = true)
     public Page<DemandeAdhesionDTO> search(String query, Pageable pageable) {
         LOG.debug("Request to search for a page of DemandeAdhesions for query {}", query);
-        return demandeAdhesionSearchRepository.search(query, pageable).map(demandeAdhesionMapper::toDto);
     }
 }

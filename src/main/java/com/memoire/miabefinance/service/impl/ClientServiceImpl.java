@@ -5,7 +5,6 @@ import com.memoire.miabefinance.domain.Client;
 import com.memoire.miabefinance.domain.User;
 import com.memoire.miabefinance.repository.ClientRepository;
 import com.memoire.miabefinance.repository.UserRepository;
-import com.memoire.miabefinance.repository.search.ClientSearchRepository;
 import com.memoire.miabefinance.security.AuthoritiesConstants;
 import com.memoire.miabefinance.service.ClientService;
 import com.memoire.miabefinance.service.dto.ClientDTO;
@@ -27,18 +26,11 @@ public class ClientServiceImpl implements ClientService {
 
     private final ClientRepository clientRepository;
     private final ClientMapper clientMapper;
-    private final ClientSearchRepository clientSearchRepository;
     private final UserRepository userRepository;
 
-    public ClientServiceImpl(
-        ClientRepository clientRepository,
-        ClientMapper clientMapper,
-        ClientSearchRepository clientSearchRepository,
-        UserRepository userRepository
-    ) {
+    public ClientServiceImpl(ClientRepository clientRepository, ClientMapper clientMapper, UserRepository userRepository) {
         this.clientRepository = clientRepository;
         this.clientMapper = clientMapper;
-        this.clientSearchRepository = clientSearchRepository;
         this.userRepository = userRepository;
     }
 
@@ -67,7 +59,6 @@ public class ClientServiceImpl implements ClientService {
             });
 
         Client savedClient = clientRepository.save(client);
-        clientSearchRepository.index(savedClient);
         return clientMapper.toDto(savedClient);
     }
 
@@ -76,7 +67,6 @@ public class ClientServiceImpl implements ClientService {
         LOG.debug("Request to update Client : {}", clientDTO);
         Client client = clientMapper.toEntity(clientDTO);
         client = clientRepository.save(client);
-        clientSearchRepository.index(client);
         return clientMapper.toDto(client);
     }
 
@@ -92,7 +82,6 @@ public class ClientServiceImpl implements ClientService {
             })
             .map(clientRepository::save)
             .map(savedClient -> {
-                clientSearchRepository.index(savedClient);
                 return savedClient;
             })
             .map(clientMapper::toDto);
@@ -113,13 +102,11 @@ public class ClientServiceImpl implements ClientService {
     public void delete(Long id) {
         LOG.debug("Request to delete Client : {}", id);
         clientRepository.deleteById(id);
-        clientSearchRepository.deleteFromIndexById(id);
     }
 
     @Override
     @Transactional(readOnly = true)
     public Page<ClientDTO> search(String query, Pageable pageable) {
         LOG.debug("Request to search for a page of Clients for query {}", query);
-        return clientSearchRepository.search(query, pageable).map(clientMapper::toDto);
     }
 }

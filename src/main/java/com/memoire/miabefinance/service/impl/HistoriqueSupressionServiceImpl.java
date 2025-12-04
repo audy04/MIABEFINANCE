@@ -2,7 +2,6 @@ package com.memoire.miabefinance.service.impl;
 
 import com.memoire.miabefinance.domain.HistoriqueSupression;
 import com.memoire.miabefinance.repository.HistoriqueSupressionRepository;
-import com.memoire.miabefinance.repository.search.HistoriqueSupressionSearchRepository;
 import com.memoire.miabefinance.service.HistoriqueSupressionService;
 import com.memoire.miabefinance.service.dto.HistoriqueSupressionDTO;
 import com.memoire.miabefinance.service.mapper.HistoriqueSupressionMapper;
@@ -29,8 +28,6 @@ public class HistoriqueSupressionServiceImpl implements HistoriqueSupressionServ
 
     private final HistoriqueSupressionMapper historiqueSupressionMapper;
 
-    private final HistoriqueSupressionSearchRepository historiqueSupressionSearchRepository;
-
     public HistoriqueSupressionServiceImpl(
         HistoriqueSupressionRepository historiqueSupressionRepository,
         HistoriqueSupressionMapper historiqueSupressionMapper,
@@ -38,7 +35,6 @@ public class HistoriqueSupressionServiceImpl implements HistoriqueSupressionServ
     ) {
         this.historiqueSupressionRepository = historiqueSupressionRepository;
         this.historiqueSupressionMapper = historiqueSupressionMapper;
-        this.historiqueSupressionSearchRepository = historiqueSupressionSearchRepository;
     }
 
     @Override
@@ -46,7 +42,6 @@ public class HistoriqueSupressionServiceImpl implements HistoriqueSupressionServ
         LOG.debug("Request to save HistoriqueSupression : {}", historiqueSupressionDTO);
         HistoriqueSupression historiqueSupression = historiqueSupressionMapper.toEntity(historiqueSupressionDTO);
         historiqueSupression = historiqueSupressionRepository.save(historiqueSupression);
-        historiqueSupressionSearchRepository.index(historiqueSupression);
         return historiqueSupressionMapper.toDto(historiqueSupression);
     }
 
@@ -55,7 +50,6 @@ public class HistoriqueSupressionServiceImpl implements HistoriqueSupressionServ
         LOG.debug("Request to update HistoriqueSupression : {}", historiqueSupressionDTO);
         HistoriqueSupression historiqueSupression = historiqueSupressionMapper.toEntity(historiqueSupressionDTO);
         historiqueSupression = historiqueSupressionRepository.save(historiqueSupression);
-        historiqueSupressionSearchRepository.index(historiqueSupression);
         return historiqueSupressionMapper.toDto(historiqueSupression);
     }
 
@@ -71,7 +65,6 @@ public class HistoriqueSupressionServiceImpl implements HistoriqueSupressionServ
             })
             .map(historiqueSupressionRepository::save)
             .map(savedHistoriqueSupression -> {
-                historiqueSupressionSearchRepository.index(savedHistoriqueSupression);
                 return savedHistoriqueSupression;
             })
             .map(historiqueSupressionMapper::toDto);
@@ -100,14 +93,12 @@ public class HistoriqueSupressionServiceImpl implements HistoriqueSupressionServ
     public void delete(Long id) {
         LOG.debug("Request to delete HistoriqueSupression : {}", id);
         historiqueSupressionRepository.deleteById(id);
-        historiqueSupressionSearchRepository.deleteFromIndexById(id);
     }
 
     @Override
     @Transactional(readOnly = true)
     public Page<HistoriqueSupressionDTO> search(String query, Pageable pageable) {
         LOG.debug("Request to search for a page of HistoriqueSupressions for query {}", query);
-        return historiqueSupressionSearchRepository.search(query, pageable).map(historiqueSupressionMapper::toDto);
     }
 
     @Override
