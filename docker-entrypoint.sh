@@ -4,10 +4,14 @@ echo "=== Database Configuration Debug ==="
 echo "DATABASE_URL: $DATABASE_URL"
 echo "SPRING_DATASOURCE_USERNAME: $SPRING_DATASOURCE_USERNAME"
 
-# Convert postgres:// to jdbc:postgresql:// and add SSL
+# Convert postgres:// or postgresql:// to jdbc:postgresql:// and add SSL
 if [ -n "$DATABASE_URL" ]; then
-  # Use shell parameter expansion to replace postgres:// with jdbc:postgresql://
-  JDBC_URL="jdbc:postgresql://${DATABASE_URL#postgres://}"
+  # Remove both postgres:// and postgresql:// prefixes
+  CLEANED_URL="${DATABASE_URL#postgres://}"
+  CLEANED_URL="${CLEANED_URL#postgresql://}"
+
+  # Build JDBC URL
+  JDBC_URL="jdbc:postgresql://${CLEANED_URL}"
 
   # Add SSL parameter
   case "$JDBC_URL" in
