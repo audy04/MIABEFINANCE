@@ -30,8 +30,7 @@ public class HistoriqueSupressionServiceImpl implements HistoriqueSupressionServ
 
     public HistoriqueSupressionServiceImpl(
         HistoriqueSupressionRepository historiqueSupressionRepository,
-        HistoriqueSupressionMapper historiqueSupressionMapper,
-        HistoriqueSupressionSearchRepository historiqueSupressionSearchRepository
+        HistoriqueSupressionMapper historiqueSupressionMapper
     ) {
         this.historiqueSupressionRepository = historiqueSupressionRepository;
         this.historiqueSupressionMapper = historiqueSupressionMapper;

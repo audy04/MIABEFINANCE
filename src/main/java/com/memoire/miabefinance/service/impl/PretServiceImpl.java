@@ -26,7 +26,7 @@ public class PretServiceImpl implements PretService {
 
     private final PretMapper pretMapper;
 
-    public PretServiceImpl(PretRepository pretRepository, PretMapper pretMapper, PretSearchRepository pretSearchRepository) {
+    public PretServiceImpl(PretRepository pretRepository, PretMapper pretMapper) {
         this.pretRepository = pretRepository;
         this.pretMapper = pretMapper;
     }

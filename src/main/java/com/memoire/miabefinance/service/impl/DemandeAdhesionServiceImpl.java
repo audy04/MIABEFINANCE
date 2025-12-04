@@ -26,11 +26,7 @@ public class DemandeAdhesionServiceImpl implements DemandeAdhesionService {
 
     private final DemandeAdhesionMapper demandeAdhesionMapper;
 
-    public DemandeAdhesionServiceImpl(
-        DemandeAdhesionRepository demandeAdhesionRepository,
-        DemandeAdhesionMapper demandeAdhesionMapper,
-        DemandeAdhesionSearchRepository demandeAdhesionSearchRepository
-    ) {
+    public DemandeAdhesionServiceImpl(DemandeAdhesionRepository demandeAdhesionRepository, DemandeAdhesionMapper demandeAdhesionMapper) {
         this.demandeAdhesionRepository = demandeAdhesionRepository;
         this.demandeAdhesionMapper = demandeAdhesionMapper;
     }

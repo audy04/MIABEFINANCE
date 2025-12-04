@@ -26,11 +26,7 @@ public class TransactionServiceImpl implements TransactionService {
 
     private final TransactionMapper transactionMapper;
 
-    public TransactionServiceImpl(
-        TransactionRepository transactionRepository,
-        TransactionMapper transactionMapper,
-        TransactionSearchRepository transactionSearchRepository
-    ) {
+    public TransactionServiceImpl(TransactionRepository transactionRepository, TransactionMapper transactionMapper) {
         this.transactionRepository = transactionRepository;
         this.transactionMapper = transactionMapper;
     }

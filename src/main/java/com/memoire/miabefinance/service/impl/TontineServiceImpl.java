@@ -28,11 +28,7 @@ public class TontineServiceImpl implements TontineService {
 
     private final TontineMapper tontineMapper;
 
-    public TontineServiceImpl(
-        TontineRepository tontineRepository,
-        TontineMapper tontineMapper,
-        TontineSearchRepository tontineSearchRepository
-    ) {
+    public TontineServiceImpl(TontineRepository tontineRepository, TontineMapper tontineMapper) {
         this.tontineRepository = tontineRepository;
         this.tontineMapper = tontineMapper;
     }
