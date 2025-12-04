@@ -14,6 +14,25 @@ if [ -n "$DATABASE_URL" ]; then
   # Extract everything after the @ symbol
   HOST_AND_DB="${CLEANED_URL#*@}"
 
+  # If hostname doesn't contain a dot (short hostname), add the Render suffix
+  # This handles cross-region database connections
+  case "$HOST_AND_DB" in
+    *.*:*/*|*.*/*)
+      # Already has full hostname with domain
+      echo "Using full hostname from DATABASE_URL"
+      ;;
+    *)
+      # Short hostname - need to add region suffix
+      # Extract just the hostname part before any /
+      DB_HOST="${HOST_AND_DB%%/*}"
+      DB_NAME="${HOST_AND_DB#*/}"
+
+      # Add the frankfurt-postgres.render.com suffix
+      HOST_AND_DB="${DB_HOST}.frankfurt-postgres.render.com/${DB_NAME}"
+      echo "Converted short hostname to full: $HOST_AND_DB"
+      ;;
+  esac
+
   # Ensure port is present - add :5432 if missing
   case "$HOST_AND_DB" in
     *:*/*)
