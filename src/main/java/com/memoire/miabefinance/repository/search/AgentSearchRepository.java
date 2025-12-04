@@ -13,14 +13,13 @@ import org.springframework.data.elasticsearch.client.elc.NativeQuery;
 import org.springframework.data.elasticsearch.core.SearchHit;
 import org.springframework.data.elasticsearch.core.SearchHits;
 import org.springframework.data.elasticsearch.core.query.Query;
-import org.springframework.data.elasticsearch.repository.ElasticsearchRepository;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
 
 /**
  * Spring Data Elasticsearch repository for the {@link Agent} entity.
  */
-public interface AgentSearchRepository extends ElasticsearchRepository<Agent, Long>, AgentSearchRepositoryInternal {}
+public interface AgentSearchRepository extends AgentSearchRepositoryInternal {}
 
 interface AgentSearchRepositoryInternal {
     Page<Agent> search(String query, Pageable pageable);

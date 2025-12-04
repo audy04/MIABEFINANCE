@@ -13,15 +13,13 @@ import org.springframework.data.elasticsearch.client.elc.NativeQuery;
 import org.springframework.data.elasticsearch.core.SearchHit;
 import org.springframework.data.elasticsearch.core.SearchHits;
 import org.springframework.data.elasticsearch.core.query.Query;
-import org.springframework.data.elasticsearch.repository.ElasticsearchRepository;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
 
 /**
  * Spring Data Elasticsearch repository for the {@link HistoriqueSupression} entity.
  */
-public interface HistoriqueSupressionSearchRepository
-    extends ElasticsearchRepository<HistoriqueSupression, Long>, HistoriqueSupressionSearchRepositoryInternal {}
+public interface HistoriqueSupressionSearchRepository extends HistoriqueSupressionSearchRepositoryInternal {}
 
 interface HistoriqueSupressionSearchRepositoryInternal {
     Page<HistoriqueSupression> search(String query, Pageable pageable);
