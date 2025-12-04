@@ -17,6 +17,8 @@
                                  referencedTableName="jhi_user"
                                  />
 
+        <!-- Constraints for rel_client__tontines removed - table dropped in migration 20251119100000 -->
+        <!--
         <addForeignKeyConstraint baseColumnNames="client_id"
                                  baseTableName="rel_client__tontines"
                                  constraintName="fk_rel_client__tontines__client_id"
@@ -30,6 +32,7 @@
                                  referencedColumnNames="id"
                                  referencedTableName="tontine"
                                  />
+        -->
 
         <addForeignKeyConstraint baseColumnNames="agent_id"
                                  baseTableName="client"

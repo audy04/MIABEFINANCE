@@ -8,10 +8,13 @@
         Migration pour fusionner les deux tables de relation Client-Tontine.
         Avant : rel_client__tontines ET rel_tontine__clients (doublon)
         Après : rel_tontine__clients (unique table)
+
+        NOTE: This migration is now disabled as rel_client__tontines is never created.
+        The table creation has been commented out in 20250713185907_added_entity_Client.xml
     -->
 
+    <!--
     <changeSet id="20251119100000-1" author="jhipster">
-        <!-- Migrer les données de rel_client__tontines vers rel_tontine__clients -->
         <sql>
             INSERT INTO rel_tontine__clients (tontine_id, clients_id)
             SELECT tontines_id, client_id
@@ -25,8 +28,8 @@
     </changeSet>
 
     <changeSet id="20251119100000-2" author="jhipster">
-        <!-- Supprimer l'ancienne table rel_client__tontines -->
         <dropTable tableName="rel_client__tontines"/>
     </changeSet>
+    -->
 
 </databaseChangeLog>

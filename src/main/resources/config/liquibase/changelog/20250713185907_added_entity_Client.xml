@@ -39,6 +39,8 @@
         </createTable>
     </changeSet>
 
+    <!-- Table rel_client__tontines removed - replaced by rel_tontine__clients in migration 20251119100000 -->
+    <!--
     <changeSet id="20250713185907-1-relations" author="jhipster">
 
         <createTable tableName="rel_client__tontines">
@@ -52,6 +54,7 @@
 
         <addPrimaryKey columnNames="client_id, tontines_id" tableName="rel_client__tontines"/>
     </changeSet>
+    -->
 
     <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
 
