@@ -42,6 +42,7 @@
     <include file="config/liquibase/changelog/20251123100000_add_montant_periodique_tontine.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20251126132326_added_entity_Paiement.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20251202000000_modify_transaction_nullable_columns.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20251204000000_fix_sequence_generator.xml" relativeToChangelogFile="false"/>
     <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
     <include file="config/liquibase/changelog/20250713185907_added_entity_constraints_Client.xml" relativeToChangelogFile="false"/>
     <include file="config/liquibase/changelog/20250713220128_added_entity_constraints_Transaction.xml" relativeToChangelogFile="false"/>
