@@ -204,8 +204,8 @@ public class FedaPayService {
      * Retourne l'URL de base selon l'environnement
      */
     private String getBaseUrl() {
-        return "sandbox".equals(applicationProperties.getFedapay().getEnvironment())
-            ? "https://sandbox-api.fedapay.com"
+        return "live".equals(applicationProperties.getFedapay().getEnvironment())
+            ? "https://live-api.fedapay.com"
             : "https://api.fedapay.com";
     }
 }

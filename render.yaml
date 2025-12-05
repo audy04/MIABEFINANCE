@@ -26,7 +26,7 @@ services:
       - key: SPRING_AUTOCONFIGURE_EXCLUDE
         value: org.springframework.boot.autoconfigure.data.elasticsearch.ElasticsearchDataAutoConfiguration,org.springframework.boot.autoconfigure.elasticsearch.ElasticsearchRestClientAutoConfiguration
       - key: FEDAPAY_ENVIRONMENT
-        value: sandbox
+        value: live
 
 databases:
   - name: miabefinance-db

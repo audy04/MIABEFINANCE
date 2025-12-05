@@ -43,7 +43,7 @@ public class ApplicationProperties {
 
         private String publicKey;
         private String privateKey;
-        private String environment = "sandbox";
+        private String environment = "live";
         private String callbackUrl;
         private String returnUrl;
 

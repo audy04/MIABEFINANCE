@@ -230,8 +230,8 @@ jhipster:
 
 application:
   fedapay:
-    public-key: pk_sandbox_YOUR_PUBLIC_KEY # Remplacer par votre clé publique FedaPay
-    private-key: sk_sandbox_YOUR_PRIVATE_KEY # Remplacer par votre clé privée FedaPay
-    environment: sandbox # sandbox ou live
+    public-key: pk_live_3S-ckcWCyl2BUjyewgOoyxDg # Remplacer par votre clé publique FedaPay
+    private-key: sk_live_UlZ_6iu80my6-6YTZ9UK6ouL # Remplacer par votre clé privée FedaPay
+    environment: live # sandbox ou live
     callback-url: http://localhost:8080/api/paiements/webhook
     return-url: http://localhost:9000/#/dashboard-client
