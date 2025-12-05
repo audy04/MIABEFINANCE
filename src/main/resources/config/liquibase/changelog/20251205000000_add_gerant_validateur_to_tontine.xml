@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <!--
+        Ajout de la colonne gerant_validateur_id à la table tontine.
+        Cette colonne référence le gérant qui a validé la suppression d'une tontine.
+    -->
+    <changeSet id="20251205000000-1" author="claude">
+        <addColumn tableName="tontine">
+            <column name="gerant_validateur_id" type="bigint">
+                <constraints nullable="true" />
+            </column>
+        </addColumn>
+
+        <addForeignKeyConstraint baseColumnNames="gerant_validateur_id"
+                                 baseTableName="tontine"
+                                 constraintName="fk_tontine__gerant_validateur_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="gerant"/>
+    </changeSet>
+
+</databaseChangeLog>
