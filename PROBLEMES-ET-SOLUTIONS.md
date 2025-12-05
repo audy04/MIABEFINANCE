@@ -34,9 +34,46 @@ Ce document liste les problèmes identifiés lors de la création d'entités et 
 
 ---
 
+### 2. ✅ Erreur d'authentification FedaPay (401 Unauthorized)
+
+**Problème :**
+
+- Lors de l'initialisation d'une transaction de paiement, l'API FedaPay retournait une erreur 401
+- Message d'erreur : `"Erreur d'authentification."`
+- Les transactions de paiement ne pouvaient pas être créées
+
+**Cause racine :**
+
+- Les clés API FedaPay n'étaient pas configurées correctement
+- L'application utilisait des valeurs de placeholder (`pk_sandbox_YOUR_PUBLIC_KEY` et `sk_sandbox_YOUR_PRIVATE_KEY`)
+- En production sur Render, aucune variable d'environnement n'était définie pour les clés API
+
+**Solution implémentée :**
+
+- Ajout de la configuration FedaPay dans `application-prod.yml` avec support des variables d'environnement
+- Les clés peuvent maintenant être configurées via des variables d'environnement sur Render :
+  - `FEDAPAY_PUBLIC_KEY` : Clé publique FedaPay
+  - `FEDAPAY_PRIVATE_KEY` : Clé privée FedaPay
+  - `FEDAPAY_ENVIRONMENT` : Environnement (sandbox ou live)
+  - `FEDAPAY_CALLBACK_URL` : URL de webhook
+  - `FEDAPAY_RETURN_URL` : URL de retour après paiement
+
+**Instructions pour l'utilisateur :**
+
+1. Créez un compte FedaPay sandbox sur https://sandbox.fedapay.com/
+2. Obtenez vos clés API depuis le dashboard FedaPay
+3. Configurez les variables d'environnement sur Render (voir `CONFIGURATION-FEDAPAY.md`)
+4. Redémarrez l'application sur Render
+5. Testez un paiement avec les numéros de test FedaPay
+
+**Documentation détaillée :**
+Consultez le fichier `CONFIGURATION-FEDAPAY.md` pour le guide complet de configuration.
+
+---
+
 ## ⚠️ Problèmes identifiés nécessitant une action
 
-### 2. Calendrier (Datepicker) ne s'affiche pas lors de la création d'agent
+### 3. Calendrier (Datepicker) ne s'affiche pas lors de la création d'agent
 
 **Problème :**
 Le composant `<b-form-datepicker>` de Bootstrap-Vue ne s'affiche pas correctement.
@@ -80,7 +117,7 @@ npm install @vuepic/vue-datepicker
 - Dépendance supplémentaire
 - Nécessite configuration et style
 
-### 3. Liste des gérants vide lors de la création d'agence
+### 4. Liste des gérants vide lors de la création d'agence
 
 **Problème :**
 Lors de la création d'une agence, aucun gérant n'apparaît dans la liste déroulante.
@@ -183,7 +220,7 @@ Créez un guide pour les administrateurs expliquant :
 
 ### Changements de code effectués
 
-**Fichiers modifiés (commit eaf0bb0) :**
+**Création automatique d'utilisateur pour agents (commit eaf0bb0) :**
 
 1. `src/main/java/com/memoire/miabefinance/service/impl/AgentServiceImpl.java`
 
@@ -200,6 +237,20 @@ Créez un guide pour les administrateurs expliquant :
 
 3. `src/main/webapp/app/entities/agent/agent-update.component.ts`
    - Champ `user` rendu optionnel dans validation
+
+**Configuration FedaPay (commit actuel) :**
+
+1. `src/main/resources/config/application-prod.yml`
+
+   - Ajout configuration FedaPay avec variables d'environnement
+   - Support des clés API via FEDAPAY_PUBLIC_KEY et FEDAPAY_PRIVATE_KEY
+   - Configuration des URLs de callback et retour
+
+2. `CONFIGURATION-FEDAPAY.md`
+   - Guide complet pour obtenir les clés API FedaPay
+   - Instructions de configuration sur Render
+   - Procédures de test et dépannage
+   - Guide de passage en production
 
 ### Compatibilité
 
@@ -221,11 +272,13 @@ Pour un projet Vue 3, utiliser des composants UI modernes comme :
 
 ## 🔄 Prochaines étapes suggérées
 
-1. [ ] Créer un gérant par défaut en production
-2. [ ] Tester la création d'agent et vérifier le compte auto-créé
-3. [ ] Décider de la stratégie date picker (natif ou lib tierce)
-4. [ ] Créer une documentation utilisateur
-5. [ ] Ajouter une fonctionnalité "changer mot de passe" pour les agents
+1. [ ] **URGENT** : Configurer les clés API FedaPay sur Render (voir CONFIGURATION-FEDAPAY.md)
+2. [ ] Créer un gérant par défaut en production
+3. [ ] Tester la création d'agent et vérifier le compte auto-créé
+4. [ ] Tester un paiement FedaPay avec les numéros de test
+5. [ ] Décider de la stratégie date picker (natif ou lib tierce)
+6. [ ] Créer une documentation utilisateur
+7. [ ] Ajouter une fonctionnalité "changer mot de passe" pour les agents
 
 ---
 
