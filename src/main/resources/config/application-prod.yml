@@ -86,7 +86,7 @@ server:
 
 # ===================================================================
 # JHipster specific properties
-#
+#Y
 # Full reference is available at: https://www.jhipster.tech/common-application-properties/
 # ===================================================================
 
@@ -132,8 +132,8 @@ jhipster:
 
 application:
   fedapay:
-    public-key: ${FEDAPAY_PUBLIC_KEY:pk_sandbox_YOUR_PUBLIC_KEY}
-    private-key: ${FEDAPAY_PRIVATE_KEY:sk_sandbox_YOUR_PRIVATE_KEY}
-    environment: ${FEDAPAY_ENVIRONMENT:sandbox}
+    public-key: ${FEDAPAY_PUBLIC_KEY:pk_live_3S-ckcWCyl2BUjyewgOoyxDg}
+    private-key: ${FEDAPAY_PRIVATE_KEY:sk_live_UlZ_6iu80my6-6YTZ9UK6ouL}
+    environment: ${FEDAPAY_ENVIRONMENT:live}
     callback-url: ${FEDAPAY_CALLBACK_URL:https://miabefinance.onrender.com/api/paiements/webhook}
     return-url: ${FEDAPAY_RETURN_URL:https://miabefinance.onrender.com/#/dashboard-client}
