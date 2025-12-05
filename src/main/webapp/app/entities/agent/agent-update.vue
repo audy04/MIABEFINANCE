@@ -218,28 +218,23 @@
                   </div>
                 </div>
 
-                <!-- User Field -->
-                <div class="form-group">
-                  <div class="select-wrapper">
-                    <label class="select-label" v-text="t$('miabefinanceApp.agent.user')"></label>
-                    <select
-                      class="form-select"
-                      id="agent-user"
-                      data-cy="user"
-                      :class="{ 'is-valid': !v$.user.$invalid, 'is-invalid': v$.user.$invalid }"
-                      v-model="agent.user"
-                      required
-                      @blur="v$.user.$touch()"
-                    >
-                      <option value="" disabled selected>Sélectionnez un utilisateur</option>
-                      <option v-for="userOption in users" :key="userOption.id" :value="userOption">
-                        {{ userOption.login }}
-                      </option>
-                    </select>
-                    <i class="fas fa-chevron-down select-arrow"></i>
-                    <div class="invalid-feedback" v-if="v$.user.$anyDirty && v$.user.$invalid">
-                      <small v-for="error of v$.user.$errors" :key="error.$uid">{{ error.$message }}</small>
-                    </div>
+                <!-- User Field (auto-créé lors de la création d'un agent) -->
+                <div class="form-group" v-if="agent.id">
+                  <div class="info-message">
+                    <i class="fas fa-info-circle"></i>
+                    <p>
+                      <strong>Compte utilisateur:</strong>
+                      {{ agent.user?.login || 'Compte créé automatiquement' }}
+                    </p>
+                  </div>
+                </div>
+                <div class="form-group" v-else>
+                  <div class="info-message">
+                    <i class="fas fa-magic"></i>
+                    <p>
+                      <strong>Note:</strong> Un compte utilisateur sera créé automatiquement avec le rôle AGENT et le mot de passe par
+                      défaut "agent123"
+                    </p>
                   </div>
                 </div>
 
@@ -567,6 +562,28 @@
     margin-left: 0;
     width: 100%;
   }
+}
+
+.info-message {
+  background-color: #e7f3ff;
+  border-left: 4px solid #3498db;
+  padding: 1rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: start;
+  gap: 0.75rem;
+}
+
+.info-message i {
+  color: #3498db;
+  font-size: 1.25rem;
+  margin-top: 0.25rem;
+}
+
+.info-message p {
+  margin: 0;
+  color: #2c3e50;
+  font-size: 0.9rem;
 }
 
 @media (max-width: 768px) {

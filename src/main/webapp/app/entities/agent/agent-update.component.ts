@@ -95,9 +95,7 @@ export default defineComponent({
       dateNaissance: {
         required: validations.required(t$('entity.validation.required').toString()),
       },
-      user: {
-        required: validations.required(t$('entity.validation.required').toString()),
-      },
+      user: {}, // Optionnel - sera créé automatiquement
       agence: {
         required: validations.required(t$('entity.validation.required').toString()),
       },

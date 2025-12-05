@@ -1,16 +1,23 @@
 package com.memoire.miabefinance.service.impl;
 
 import com.memoire.miabefinance.domain.Agent;
+import com.memoire.miabefinance.domain.Authority;
+import com.memoire.miabefinance.domain.User;
 import com.memoire.miabefinance.repository.AgentRepository;
+import com.memoire.miabefinance.repository.AuthorityRepository;
 import com.memoire.miabefinance.repository.UserRepository;
+import com.memoire.miabefinance.security.AuthoritiesConstants;
 import com.memoire.miabefinance.service.AgentService;
 import com.memoire.miabefinance.service.dto.AgentDTO;
 import com.memoire.miabefinance.service.mapper.AgentMapper;
+import java.util.HashSet;
 import java.util.Optional;
+import java.util.Set;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -29,18 +36,69 @@ public class AgentServiceImpl implements AgentService {
 
     private final UserRepository userRepository;
 
-    public AgentServiceImpl(AgentRepository agentRepository, AgentMapper agentMapper, UserRepository userRepository) {
+    private final PasswordEncoder passwordEncoder;
+
+    private final AuthorityRepository authorityRepository;
+
+    public AgentServiceImpl(
+        AgentRepository agentRepository,
+        AgentMapper agentMapper,
+        UserRepository userRepository,
+        PasswordEncoder passwordEncoder,
+        AuthorityRepository authorityRepository
+    ) {
         this.agentRepository = agentRepository;
         this.agentMapper = agentMapper;
         this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
+        this.authorityRepository = authorityRepository;
     }
 
     @Override
     public AgentDTO save(AgentDTO agentDTO) {
         LOG.debug("Request to save Agent : {}", agentDTO);
         Agent agent = agentMapper.toEntity(agentDTO);
-        Long userId = agent.getUser().getId();
-        userRepository.findById(userId).ifPresent(agent::user);
+
+        // Créer automatiquement un utilisateur pour l'agent s'il n'en a pas
+        if (agent.getUser() == null || agent.getUser().getId() == null) {
+            LOG.debug("Creating new user for Agent");
+
+            // Créer le login à partir de l'email ou du nom
+            String login = agent.getEmail() != null
+                ? agent.getEmail().split("@")[0]
+                : (agent.getNom() + "_" + agent.getPrenoms()).toLowerCase().replaceAll("\\s+", "");
+
+            // Vérifier si le login existe déjà, si oui ajouter un suffixe
+            String finalLogin = login;
+            int suffix = 1;
+            while (userRepository.findOneByLogin(finalLogin.toLowerCase()).isPresent()) {
+                finalLogin = login + suffix;
+                suffix++;
+            }
+
+            User newUser = new User();
+            newUser.setLogin(finalLogin.toLowerCase());
+            newUser.setPassword(passwordEncoder.encode("agent123")); // Mot de passe par défaut
+            newUser.setFirstName(agent.getPrenoms());
+            newUser.setLastName(agent.getNom());
+            newUser.setEmail(agent.getEmail());
+            newUser.setActivated(true);
+            newUser.setLangKey("fr");
+
+            // Assigner le rôle ROLE_AGENT
+            Set<Authority> authorities = new HashSet<>();
+            authorityRepository.findById(AuthoritiesConstants.AGENT).ifPresent(authorities::add);
+            newUser.setAuthorities(authorities);
+
+            newUser = userRepository.save(newUser);
+            agent.setUser(newUser);
+
+            LOG.info("Created new user for Agent with login: {}", finalLogin);
+        } else {
+            Long userId = agent.getUser().getId();
+            userRepository.findById(userId).ifPresent(agent::user);
+        }
+
         agent = agentRepository.save(agent);
         return agentMapper.toDto(agent);
     }
