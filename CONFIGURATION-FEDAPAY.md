@@ -106,6 +106,45 @@ services:
 
 ---
 
+## 🔄 Configuration du retour après paiement
+
+### URL de retour (return_url)
+
+Après avoir effectué un paiement sur FedaPay, le client est automatiquement redirigé vers votre application.
+
+**Configuration actuelle :**
+
+```yaml
+return-url: https://miabefinance.onrender.com/#/dashboard-client
+```
+
+Le client sera redirigé vers son **dashboard** après le paiement (réussi ou échoué).
+
+### Personnaliser l'URL de retour
+
+Si vous voulez rediriger vers une autre page :
+
+1. **Vers la page de confirmation de paiement :**
+
+   ```
+   FEDAPAY_RETURN_URL=https://miabefinance.onrender.com/#/paiement-succes
+   ```
+
+2. **Vers les tontines du client :**
+
+   ```
+   FEDAPAY_RETURN_URL=https://miabefinance.onrender.com/#/tontine
+   ```
+
+3. **Vers le tableau de bord (actuel) :**
+   ```
+   FEDAPAY_RETURN_URL=https://miabefinance.onrender.com/#/dashboard-client
+   ```
+
+**Note :** Le `return_url` est utilisé pour rediriger l'utilisateur dans son navigateur. Le `callback_url` (webhook) est utilisé pour notifier votre serveur du statut du paiement et mettre à jour la base de données.
+
+---
+
 ## 🧪 Étape 3 : Tester la configuration
 
 ### 1. Vérifier que l'application a redémarré
@@ -151,20 +190,44 @@ Transaction FedaPay créée avec succès: 12345
 
 ## 🔒 Sécurité des clés API
 
+### 🚨 CRITIQUE : Ne JAMAIS mettre les clés dans application.yml ou application-prod.yml
+
+**❌ MAUVAIS (NE JAMAIS FAIRE) :**
+
+```yaml
+application:
+  fedapay:
+    public-key: pk_live_VotreVraieCle
+    private-key: sk_live_VotreVraieCle
+```
+
+**✅ CORRECT :**
+
+```yaml
+application:
+  fedapay:
+    public-key: ${FEDAPAY_PUBLIC_KEY:pk_sandbox_YOUR_PUBLIC_KEY}
+    private-key: ${FEDAPAY_PRIVATE_KEY:sk_sandbox_YOUR_PRIVATE_KEY}
+```
+
+Les clés doivent **UNIQUEMENT** être dans les **variables d'environnement** sur Render, JAMAIS dans les fichiers de code !
+
 ### ✅ Bonnes pratiques
 
-- **Ne jamais committer les clés dans Git**
-- **Ne jamais partager les clés privées** (sk\_...)
-- **Utiliser des variables d'environnement** pour toutes les clés
+- **Ne JAMAIS committer les clés dans Git**
+- **Ne JAMAIS écrire les clés dans les fichiers .yml ou .properties**
+- **Ne JAMAIS partager les clés privées** (sk\_...) par email, chat, ou n'importe quel moyen
+- **TOUJOURS utiliser des variables d'environnement** configurées sur Render
 - **Utiliser sandbox en développement**, live en production uniquement
-- **Régénérer les clés** si elles sont exposées
+- **Révoquer IMMÉDIATEMENT les clés** si elles sont exposées
 
 ### ❌ Mauvaises pratiques
 
-- ❌ Écrire les clés directement dans `application.yml`
-- ❌ Partager les clés par email ou chat
+- ❌ Écrire les clés directement dans `application.yml` ou `application-prod.yml`
+- ❌ Partager les clés par email, chat, ou message
 - ❌ Utiliser les clés live en développement
 - ❌ Committer un fichier `.env` avec les clés
+- ❌ Mettre les clés dans des variables par défaut (la partie après `:` dans `${VAR:default}`)
 
 ---
 

@@ -58,15 +58,8 @@ public class FedaPayService {
             requestBody.put("customer", customer);
             requestBody.put("callback_url", applicationProperties.getFedapay().getCallbackUrl()); // Webhook serveur-à-serveur
 
-            // URL de retour pour l'utilisateur après paiement - redirection vers la page de détails de la tontine
-            if (applicationProperties.getFedapay().getReturnUrl() != null && paiementDTO.getTontineId() != null) {
-                // Rediriger vers la page de détails de la tontine après paiement
-                String returnUrl = applicationProperties
-                    .getFedapay()
-                    .getReturnUrl()
-                    .replace("/paiement-succes", "/tontine/" + paiementDTO.getTontineId() + "/view");
-                requestBody.put("return_url", returnUrl);
-            } else if (applicationProperties.getFedapay().getReturnUrl() != null) {
+            // URL de retour pour l'utilisateur après paiement - redirection vers le dashboard client
+            if (applicationProperties.getFedapay().getReturnUrl() != null) {
                 requestBody.put("return_url", applicationProperties.getFedapay().getReturnUrl());
             }
 

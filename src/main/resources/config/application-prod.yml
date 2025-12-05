@@ -136,4 +136,4 @@ application:
     private-key: ${FEDAPAY_PRIVATE_KEY:sk_sandbox_YOUR_PRIVATE_KEY}
     environment: ${FEDAPAY_ENVIRONMENT:sandbox}
     callback-url: ${FEDAPAY_CALLBACK_URL:https://miabefinance.onrender.com/api/paiements/webhook}
-    return-url: ${FEDAPAY_RETURN_URL:https://miabefinance.onrender.com/#/paiement-succes}
+    return-url: ${FEDAPAY_RETURN_URL:https://miabefinance.onrender.com/#/dashboard-client}
