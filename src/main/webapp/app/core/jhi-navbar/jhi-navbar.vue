@@ -3,7 +3,6 @@
     <b-navbar-brand class="logo" b-link to="/">
       <span class="logo-img"></span>
       <span v-text="t$('global.title')" class="navbar-title"></span>
-      <span class="navbar-version">{{ version }}</span>
     </b-navbar-brand>
 
     <b-navbar-toggle
@@ -189,18 +188,8 @@
 }
 
 /* ==========================================================================
-    Version et titre
+    Titre
     ========================================================================== */
-.navbar-version {
-  font-size: 0.65em;
-  background-color: #e6891e;
-  color: white;
-  padding: 2px 6px;
-  border-radius: 12px;
-  margin-left: 8px;
-  font-weight: 600;
-}
-
 .navbar-title {
   display: inline-block;
   font-weight: 700;

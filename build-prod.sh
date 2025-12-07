@@ -122,16 +122,16 @@ show_instructions() {
     echo ""
 
     if [ "$BUILD_TYPE" == "jar" ]; then
-        info "Le fichier JAR est disponible dans: target/miabefinance-0.0.1-SNAPSHOT.jar"
+        info "Le fichier JAR est disponible dans: target/miabefinance-1.0.0.jar"
         echo ""
         echo "Pour démarrer l'application:"
-        echo "  java -jar target/miabefinance-0.0.1-SNAPSHOT.jar --spring.profiles.active=prod"
+        echo "  java -jar target/miabefinance-1.0.0.jar --spring.profiles.active=prod"
         echo ""
         echo "Avec variables d'environnement:"
         echo "  SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/miabefinance \\"
         echo "  SPRING_DATASOURCE_USERNAME=miabefinance \\"
         echo "  SPRING_DATASOURCE_PASSWORD=votre_mot_de_passe \\"
-        echo "  java -jar target/miabefinance-0.0.1-SNAPSHOT.jar --spring.profiles.active=prod"
+        echo "  java -jar target/miabefinance-1.0.0.jar --spring.profiles.active=prod"
     else
         info "L'image Docker a été créée: miabefinance:latest"
         echo ""
