@@ -130,10 +130,10 @@
     Variables de couleurs
     ========================================================================== */
 .custom-navbar {
-  background: linear-gradient(135deg, #0e2f45 0%, #1a4d6d 50%) !important;
+  background: linear-gradient(135deg, #1f3a4d 0%, #35607a 50%) !important;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   padding: 0.5rem 1rem;
-  border-bottom: 3px solid #e6891e;
+  border-bottom: 3px solid #d08a3c;
 }
 
 /* ==========================================================================
@@ -172,7 +172,7 @@
   background: url('/content/images/logo-miabefinance.jpg') no-repeat center center;
   background-size: contain;
   width: 100%;
-  filter: drop-shadow(0 0 0.1rem #e6891e) brightness(1.1);
+  filter: drop-shadow(0 0 0.1rem #d08a3c) brightness(1.1);
   margin: 0 10px 0 5px;
   border-radius: 8px;
 }
@@ -181,7 +181,7 @@
     Items de navigation
     ========================================================================== */
 .nav-item-custom .nav-link {
-  color: #e3f2fd !important;
+  color: #e8edf1 !important;
   padding: 12px 20px !important;
   margin: 0 4px;
   border-radius: 8px;
@@ -190,15 +190,15 @@
 }
 
 .nav-item-custom .nav-link:hover {
-  background-color: rgba(255, 107, 53, 0.15) !important;
+  background-color: rgba(208, 138, 60, 0.15) !important;
   color: #ffffff !important;
   transform: translateY(-2px);
 }
 
 .nav-item-custom .nav-link.router-link-active {
-  background-color: #e6891e !important;
+  background-color: #d08a3c !important;
   color: white !important;
-  box-shadow: 0 4px 8px rgba(255, 107, 53, 0.3);
+  box-shadow: 0 4px 8px rgba(208, 138, 60, 0.3);
 }
 
 .nav-link-content {
@@ -209,14 +209,14 @@
 
 .nav-icon {
   font-size: 1rem;
-  color: #ffa726;
+  color: #d08a3c;
 }
 
 /* ==========================================================================
     Dropdowns
     ========================================================================== */
 .nav-dropdown-custom .dropdown-toggle {
-  color: #e3f2fd !important;
+  color: #e8edf1 !important;
   padding: 12px 20px !important;
   margin: 0 4px;
   border-radius: 8px;
@@ -226,15 +226,15 @@
 }
 
 .nav-dropdown-custom .dropdown-toggle:hover {
-  background-color: rgba(255, 107, 53, 0.15) !important;
+  background-color: rgba(208, 138, 60, 0.15) !important;
   color: #ffffff !important;
   transform: translateY(-2px);
 }
 
 .nav-dropdown-custom.show .dropdown-toggle {
-  background-color: #e6891e !important;
+  background-color: #d08a3c !important;
   color: white !important;
-  box-shadow: 0 4px 8px rgba(255, 107, 53, 0.3);
+  box-shadow: 0 4px 8px rgba(208, 138, 60, 0.3);
 }
 
 /* ==========================================================================
@@ -245,32 +245,32 @@
   align-items: center;
   gap: 10px;
   padding: 12px 20px !important;
-  color: #2a5298 !important;
+  color: #35607a !important;
   transition: all 0.2s ease;
   font-weight: 500;
   border-left: 3px solid transparent;
 }
 
 .dropdown-item-custom:hover {
-  background-color: #e3f2fd !important;
-  color: #e6891e !important;
-  border-left-color: #e6891e;
+  background-color: #e8edf1 !important;
+  color: #d08a3c !important;
+  border-left-color: #d08a3c;
   transform: translateX(4px);
 }
 
 .dropdown-item-custom.active {
-  background-color: #e6891e !important;
+  background-color: #d08a3c !important;
   color: white !important;
-  border-left-color: #0b1c3c;
+  border-left-color: #1f3a4d;
 }
 
 .dropdown-icon {
-  color: #2a5298;
+  color: #35607a;
   width: 16px;
 }
 
 .dropdown-item-custom:hover .dropdown-icon {
-  color: #e6891e;
+  color: #d08a3c;
 }
 
 .dropdown-item-custom.active .dropdown-icon {
@@ -338,11 +338,11 @@
 }
 
 .jh-navbar-toggler:hover {
-  background-color: rgba(255, 107, 53, 0.2);
+  background-color: rgba(208, 138, 60, 0.2);
 }
 
 .jh-navbar-toggler:focus {
-  outline: 2px solid #e6891e;
+  outline: 2px solid #d08a3c;
   outline-offset: 2px;
 }
 </style>

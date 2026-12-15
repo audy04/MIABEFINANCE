@@ -61,24 +61,6 @@
                   <router-link to="/login" class="btn btn-orange btn-lg px-5 py-3 me-3"> Commencer maintenant </router-link>
                   <router-link to="/register" class="btn btn-outline-light btn-lg px-5 py-3"> S'inscrire gratuitement </router-link>
                 </div>
-                <div class="hero-stats mt-5 animate__animated animate__fadeIn animate__delay-3s">
-                  <div class="d-flex justify-content-center gap-5 flex-wrap">
-                    <div class="stat-item">
-                      <div class="stat-number">100+</div>
-                      <div class="stat-label">Clients actifs</div>
-                    </div>
-                    <div class="stat-divider"></div>
-                    <div class="stat-item">
-                      <div class="stat-number">24/7</div>
-                      <div class="stat-label">Service disponible</div>
-                    </div>
-                    <div class="stat-divider"></div>
-                    <div class="stat-item">
-                      <div class="stat-number">99.9%</div>
-                      <div class="stat-label">Satisfaction</div>
-                    </div>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
@@ -206,7 +188,7 @@ export default defineComponent({
     return {
       teamMembers: [
         {
-          name: 'Pawou P. BATANA',
+          name: 'Koffi Mensah',
           position: 'Co-Fondateur, Directeur Général',
           photo: '/content/images/slide.jpg',
           badge: 'Fondateur',
@@ -214,7 +196,7 @@ export default defineComponent({
           expertise: ['Leadership', 'Finance', 'Stratégie'],
         },
         {
-          name: 'Panawé BATANADO',
+          name: 'Ama Agbeko',
           position: 'Co-Fondateur, Conseiller DG',
           photo: '/content/images/slide_deux.jpg',
           badge: 'Expert',
@@ -222,7 +204,7 @@ export default defineComponent({
           expertise: ['Conseil', 'Management', 'Développement'],
         },
         {
-          name: 'Ferdinand Alou P. BATANA',
+          name: 'Yao Amegah',
           position: 'Directeur Innovation et SI',
           photo: '/content/images/slide_deux.jpg',
           badge: 'Innovation',
@@ -230,7 +212,7 @@ export default defineComponent({
           expertise: ['Technologie', 'Innovation', 'SI'],
         },
         {
-          name: 'Paul SEDJRO',
+          name: 'Akossiwa Lawson',
           position: 'Adjoint Directeur Académique',
           photo: '/content/images/slide_deux.jpg',
           badge: 'Académique',
@@ -300,27 +282,27 @@ export default defineComponent({
     Couleurs principales
     ========================================================================== */
 .blue-gradient {
-  background: linear-gradient(135deg, #0a1929 0%, #1e3c72 100%);
+  background: linear-gradient(135deg, #1f3a4d 0%, #35607a 100%);
 }
 
 .blue-gradient-light {
-  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  background: linear-gradient(135deg, #35607a 0%, #4a7590 100%);
 }
 
 .blue-gradient-dark {
-  background: linear-gradient(135deg, #0a1929 0%, #14213d 100%);
+  background: linear-gradient(135deg, #1f3a4d 0%, #172c3a 100%);
 }
 
 .orange-gradient {
-  background: linear-gradient(135deg, #e6891e 0%, #ff8c42 100%);
+  background: #d08a3c;
 }
 
 .orange-gradient-light {
-  background: linear-gradient(135deg, #e6891e 0%, #ff8c42 100%);
+  background: #d08a3c;
 }
 
 .orange-gradient-dark {
-  background: linear-gradient(135deg, #e6891e 0%, #ff8c42 100%);
+  background: #d08a3c;
 }
 
 /* ==========================================================================
@@ -351,7 +333,7 @@ export default defineComponent({
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(135deg, rgba(10, 25, 41, 0.85) 0%, rgba(30, 60, 114, 0.85) 100%);
+  background: linear-gradient(135deg, rgba(31, 58, 77, 0.85) 0%, rgba(53, 96, 122, 0.85) 100%);
   z-index: 1;
   display: flex;
   align-items: center;
@@ -364,12 +346,12 @@ export default defineComponent({
   background: rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(15px);
   border-radius: 24px;
-  border: 1px solid rgba(255, 107, 53, 0.2);
+  border: 1px solid rgba(208, 138, 60, 0.2);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
 }
 
 .orange-gradient-text {
-  background: linear-gradient(135deg, #e6891e 0%, #ff8c42 100%);
+  background: #d08a3c;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -388,43 +370,6 @@ export default defineComponent({
   gap: 1rem;
   justify-content: center;
   flex-wrap: wrap;
-}
-
-.hero-stats {
-  background: rgba(30, 60, 114, 0.4);
-  backdrop-filter: blur(10px);
-  border-radius: 20px;
-  padding: 2rem;
-  margin-top: 3rem;
-  border: 1px solid rgba(255, 107, 53, 0.2);
-}
-
-.stat-item {
-  text-align: center;
-}
-
-.stat-number {
-  font-size: 2.5rem;
-  font-weight: 800;
-  background: linear-gradient(135deg, #e6891e 0%, #ff8c42 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  line-height: 1;
-}
-
-.stat-label {
-  font-size: 1rem;
-  color: rgba(255, 255, 255, 0.9);
-  margin-top: 0.5rem;
-  font-weight: 500;
-}
-
-.stat-divider {
-  width: 1px;
-  background: rgba(255, 107, 53, 0.4);
-  height: 50px;
-  align-self: center;
 }
 
 /* ==========================================================================
@@ -446,7 +391,7 @@ export default defineComponent({
 }
 
 .carousel-indicators button.active {
-  background: linear-gradient(135deg, #e6891e 0%, #ff8c42 100%);
+  background: #d08a3c;
   transform: scale(1.3);
   border-color: white;
 }
@@ -455,29 +400,26 @@ export default defineComponent({
 .carousel-control-next {
   width: 70px;
   height: 70px;
-  background: rgba(30, 60, 114, 0.7);
+  background: rgba(53, 96, 122, 0.7);
   backdrop-filter: blur(5px);
   border-radius: 50%;
   top: 50%;
   transform: translateY(-50%);
   margin: 0 30px;
-  border: 2px solid rgba(255, 107, 53, 0.3);
+  border: 2px solid rgba(208, 138, 60, 0.3);
   transition: all 0.3s ease;
 }
 
 .carousel-control-prev:hover,
 .carousel-control-next:hover {
-  background: linear-gradient(135deg, #e6891e 0%, #ff8c42 100%);
+  background: #d08a3c;
   transform: translateY(-50%) scale(1.1);
   border-color: rgba(255, 255, 255, 0.5);
 }
 
 .carousel-caption h2 {
   font-size: 4rem;
-  background: linear-gradient(135deg, #ffffff 0%, #ffd9c8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: #ffffff;
   text-shadow: none;
   font-weight: 800;
   letter-spacing: 1px;
@@ -492,7 +434,7 @@ export default defineComponent({
 }
 
 .features-section {
-  background: linear-gradient(135deg, #f8faff 0%, #ffffff 100%);
+  background: linear-gradient(135deg, #f5f8fa 0%, #ffffff 100%);
 }
 
 .section-header {
@@ -500,12 +442,12 @@ export default defineComponent({
 }
 
 .blue-text {
-  color: #1e3c72;
+  color: #35607a;
   position: relative;
 }
 
 .orange-text {
-  color: #e6891e;
+  color: #d08a3c;
   position: relative;
 }
 
@@ -522,11 +464,11 @@ export default defineComponent({
 }
 
 .blue-text::after {
-  background: rgba(30, 60, 114, 0.2);
+  background: rgba(53, 96, 122, 0.2);
 }
 
 .orange-text::after {
-  background: rgba(255, 107, 53, 0.2);
+  background: rgba(208, 138, 60, 0.2);
 }
 
 .section-divider {
@@ -536,12 +478,12 @@ export default defineComponent({
   transform: translateX(-50%);
   width: 120px;
   height: 5px;
-  background: linear-gradient(90deg, #1e3c72, #1e3c72);
+  background: #35607a;
   border-radius: 3px;
 }
 
 .team-section .section-divider {
-  background: linear-gradient(90deg, #e6891e, #e6891e);
+  background: #d08a3c;
 }
 
 .feature-card {
@@ -550,24 +492,24 @@ export default defineComponent({
   position: relative;
   overflow: hidden;
   background: white;
-  box-shadow: 0 10px 30px rgba(30, 60, 114, 0.08);
+  box-shadow: 0 10px 30px rgba(53, 96, 122, 0.08);
 }
 
 .feature-card-blue {
-  border-top: 5px solid #1e3c72;
+  border-top: 5px solid #35607a;
 }
 
 .feature-card-orange {
-  border-top: 5px solid#e6891e;
+  border-top: 5px solid #d08a3c;
 }
 
 .feature-card-blue-dark {
-  border-top: 5px solid #0a1929;
+  border-top: 5px solid #1f3a4d;
 }
 
 .feature-card:hover {
   transform: translateY(-20px);
-  box-shadow: 0 30px 60px rgba(30, 60, 114, 0.15) !important;
+  box-shadow: 0 30px 60px rgba(53, 96, 122, 0.15) !important;
 }
 
 .icon-circle {
@@ -584,29 +526,29 @@ export default defineComponent({
 }
 
 .icon-circle-blue {
-  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  background: linear-gradient(135deg, #35607a 0%, #4a7590 100%);
 }
 
 .icon-circle-orange {
-  background: linear-gradient(135deg, #e6891e 0%, #ff8c42 100%);
+  background: #d08a3c;
 }
 
 .icon-circle-blue-dark {
-  background: linear-gradient(135deg, #0a1929 0%, #14213d 100%);
+  background: linear-gradient(135deg, #1f3a4d 0%, #172c3a 100%);
 }
 
 .feature-card:hover .icon-circle-blue {
-  background: linear-gradient(135deg, #0a1929 0%, #1e3c72 100%);
+  background: linear-gradient(135deg, #1f3a4d 0%, #35607a 100%);
   transform: rotate(15deg) scale(1.1);
 }
 
 .feature-card:hover .icon-circle-orange {
-  background: linear-gradient(135deg, #e6891e 0%, #ff8c42 100%);
+  background: #d08a3c;
   transform: rotate(15deg) scale(1.1);
 }
 
 .feature-card:hover .icon-circle-blue-dark {
-  background: linear-gradient(135deg, #070f1a 0%, #0a1929 100%);
+  background: linear-gradient(135deg, #172c3a 0%, #1f3a4d 100%);
   transform: rotate(15deg) scale(1.1);
 }
 
@@ -621,18 +563,18 @@ export default defineComponent({
 }
 
 .badge-blue {
-  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  background: linear-gradient(135deg, #35607a 0%, #4a7590 100%);
 }
 
 .badge-orange {
-  background: linear-gradient(135deg, #e6891e 0%, #ff8c42 100%);
+  background: #d08a3c;
 }
 
 /* ==========================================================================
     Team Section
     ========================================================================== */
 .team-section {
-  background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #eef3f6 100%);
   position: relative;
 }
 
@@ -650,7 +592,7 @@ export default defineComponent({
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   background: white;
   border: none;
-  border-top: 5px solid#e6891e;
+  border-top: 5px solid #d08a3c;
 }
 
 .team-card-inner {
@@ -660,8 +602,8 @@ export default defineComponent({
 
 .team-card:hover {
   transform: translateY(-15px) scale(1.03);
-  box-shadow: 0 40px 80px rgba(255, 107, 53, 0.15) !important;
-  border-top-color: #cc5500;
+  box-shadow: 0 40px 80px rgba(208, 138, 60, 0.15) !important;
+  border-top-color: #b37330;
 }
 
 .team-card-overlay {
@@ -670,7 +612,7 @@ export default defineComponent({
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(135deg, rgba(255, 107, 53, 0.03), rgba(255, 107, 53, 0.01));
+  background: linear-gradient(135deg, rgba(208, 138, 60, 0.03), rgba(208, 138, 60, 0.01));
   opacity: 0;
   transition: opacity 0.3s ease;
   z-index: 1;
@@ -691,7 +633,7 @@ export default defineComponent({
   margin: 0 auto;
   border-radius: 50%;
   padding: 5px;
-  background: linear-gradient(135deg, #e6891e 0%, #ff8c42 100%);
+  background: #d08a3c;
   position: relative;
 }
 
@@ -717,17 +659,17 @@ export default defineComponent({
 }
 
 .badge-orange {
-  background: linear-gradient(135deg, #e6891e 0%, #ff8c42 100%);
+  background: #d08a3c;
 }
 
 .badge-blue {
-  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  background: linear-gradient(135deg, #35607a 0%, #4a7590 100%);
 }
 
 .social-links {
   opacity: 0;
   transition: all 0.4s ease;
-  background: linear-gradient(135deg, rgba(255, 107, 53, 0.95), rgba(255, 107, 53, 0.95));
+  background: linear-gradient(135deg, rgba(208, 138, 60, 0.95), rgba(179, 115, 48, 0.95));
   border-radius: 50%;
   transform: scale(0.8);
 }
@@ -745,7 +687,7 @@ export default defineComponent({
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #e6891e;
+  color: #d08a3c;
   text-decoration: none;
   transition: all 0.3s ease;
   margin: 0 6px;
@@ -753,13 +695,13 @@ export default defineComponent({
 }
 
 .social-link:hover {
-  background: #1e3c72;
+  background: #35607a;
   color: white;
   transform: translateY(-5px) scale(1.1);
 }
 
 .position-text {
-  color: #1e3c72;
+  color: #35607a;
   font-weight: 600;
   font-size: 1rem;
 }
@@ -772,25 +714,25 @@ export default defineComponent({
 }
 
 .expertise-tag {
-  background: linear-gradient(135deg, #f0f7ff, #e6f0ff);
-  color: #1e3c72;
+  background: linear-gradient(135deg, #eef3f6, #e4ecf1);
+  color: #35607a;
   padding: 0.4rem 1rem;
   border-radius: 20px;
   font-size: 0.8rem;
   font-weight: 600;
-  border: 2px solid rgba(30, 60, 114, 0.1);
+  border: 2px solid rgba(53, 96, 122, 0.1);
 }
 
 /* ==========================================================================
     CTA Section
     ========================================================================== */
 .cta-section {
-  background: linear-gradient(135deg, #0a1929 0%, #1e3c72 100%);
+  background: linear-gradient(135deg, #1f3a4d 0%, #35607a 100%);
 }
 
 .cta-card {
-  background: linear-gradient(135deg, rgba(10, 25, 41, 0.95), rgba(30, 60, 114, 0.95));
-  border: 3px solid rgba(255, 107, 53, 0.3);
+  background: linear-gradient(135deg, rgba(31, 58, 77, 0.95), rgba(53, 96, 122, 0.95));
+  border: 3px solid rgba(208, 138, 60, 0.3);
   position: relative;
   overflow: hidden;
 }
@@ -802,15 +744,15 @@ export default defineComponent({
   right: 0;
   bottom: 0;
   background:
-    radial-gradient(circle at 20% 80%, rgba(255, 107, 53, 0.1) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(30, 60, 114, 0.1) 0%, transparent 50%);
+    radial-gradient(circle at 20% 80%, rgba(208, 138, 60, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(53, 96, 122, 0.1) 0%, transparent 50%);
 }
 
 /* ==========================================================================
     Buttons
     ========================================================================== */
 .btn-orange {
-  background: linear-gradient(135deg, #e6891e 0%, #ff8c42 100%);
+  background: #d08a3c;
   border: none;
   padding: 1.2rem 3rem;
   font-weight: 700;
@@ -820,7 +762,7 @@ export default defineComponent({
   position: relative;
   overflow: hidden;
   color: white;
-  box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+  box-shadow: 0 10px 30px rgba(208, 138, 60, 0.3);
 }
 
 .btn-orange::before {
@@ -840,8 +782,8 @@ export default defineComponent({
 
 .btn-orange:hover {
   transform: translateY(-5px);
-  box-shadow: 0 20px 40px rgba(255, 107, 53, 0.5);
-  background: linear-gradient(135deg, #e6891e 0%, #e6891e 100%);
+  box-shadow: 0 20px 40px rgba(208, 138, 60, 0.5);
+  background: #b37330;
 }
 
 .btn-outline-light {
@@ -856,14 +798,14 @@ export default defineComponent({
 
 .btn-outline-light:hover {
   background: white;
-  color: #1e3c72;
+  color: #35607a;
   transform: translateY(-5px);
   box-shadow: 0 20px 40px rgba(255, 255, 255, 0.2);
 }
 
 .btn-orange-outline {
-  border: 3px solid#e6891e;
-  color: #e6891e;
+  border: 3px solid #d08a3c;
+  color: #d08a3c;
   border-radius: 50px;
   padding: 1.2rem 3rem;
   font-weight: 700;
@@ -872,16 +814,16 @@ export default defineComponent({
 }
 
 .btn-orange-outline:hover {
-  background: linear-gradient(135deg, #e6891e 0%, #e6891e 100%);
+  background: #b37330;
   color: white;
   transform: translateY(-5px);
-  box-shadow: 0 20px 40px rgba(255, 107, 53, 0.3);
+  box-shadow: 0 20px 40px rgba(208, 138, 60, 0.3);
   border-color: transparent;
 }
 
 .btn-light {
   background: white;
-  color: #1e3c72;
+  color: #35607a;
   border: none;
   border-radius: 50px;
   padding: 1.2rem 3rem;
@@ -891,8 +833,8 @@ export default defineComponent({
 }
 
 .btn-light:hover {
-  background: #f8faff;
-  color: #1e3c72;
+  background: #f5f8fa;
+  color: #35607a;
   transform: translateY(-5px);
   box-shadow: 0 20px 40px rgba(255, 255, 255, 0.3);
 }
@@ -926,19 +868,6 @@ export default defineComponent({
     width: 100%;
     max-width: 300px;
     margin-bottom: 1rem;
-  }
-
-  .hero-stats {
-    padding: 1.5rem;
-  }
-
-  .hero-stats .d-flex {
-    flex-direction: column;
-    gap: 2rem;
-  }
-
-  .stat-divider {
-    display: none;
   }
 
   .carousel-caption h2 {
@@ -1007,10 +936,6 @@ export default defineComponent({
     font-size: 1.1rem;
   }
 
-  .stat-number {
-    font-size: 2rem;
-  }
-
   .carousel-caption h2 {
     font-size: 1.5rem;
   }
@@ -1028,11 +953,11 @@ export default defineComponent({
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, #1e3c72 0%, #1e3c72 100%);
+  background: #35607a;
   border-radius: 6px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(135deg, #0a1929 0%, #0a1929 100%);
+  background: #1f3a4d;
 }
 </style>
