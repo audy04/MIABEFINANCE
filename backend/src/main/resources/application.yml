@@ -1,0 +1,147 @@
+# =====================================================================
+# MiabeFinance : configuration commune
+# Les secrets ne sont jamais écrits ici : ils viennent des variables
+# d'environnement (voir .env.example à la racine du projet).
+# =====================================================================
+spring:
+  application:
+    name: miabefinance
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/miabefinance}
+    username: ${SPRING_DATASOURCE_USERNAME:miabefinance}
+    password: ${SPRING_DATASOURCE_PASSWORD:miabefinance}
+    hikari:
+      maximum-pool-size: 5
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy
+        implicit-strategy: org.springframework.boot.orm.jpa.hibernate.SpringImplicitNamingStrategy
+    properties:
+      hibernate.jdbc.time_zone: UTC
+      hibernate.timezone.default_storage: NORMALIZE
+      hibernate.type.preferred_instant_jdbc_type: TIMESTAMP
+      hibernate.jdbc.batch_size: 25
+      hibernate.order_inserts: true
+      hibernate.order_updates: true
+      hibernate.query.fail_on_pagination_over_collection_fetch: true
+      hibernate.query.in_clause_parameter_padding: true
+  flyway:
+    # Base existante créée par Liquibase : on la prend telle quelle comme version 1
+    baseline-on-migrate: true
+    baseline-version: 1
+    baseline-description: Schema existant (Liquibase)
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:25}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: ${MAIL_SMTP_AUTH:false}
+      mail.smtp.starttls.enable: ${MAIL_STARTTLS:false}
+  messages:
+    basename: i18n/messages
+  mvc:
+    problemdetails:
+      enabled: true
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          authority-prefix: ''
+          authorities-claim-name: auth
+  task:
+    execution:
+      thread-name-prefix: miabefinance-task-
+      pool:
+        core-size: 2
+        max-size: 10
+        queue-capacity: 1000
+    scheduling:
+      thread-name-prefix: miabefinance-scheduling-
+      pool:
+        size: 2
+  thymeleaf:
+    mode: HTML
+
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+  forward-headers-strategy: native
+  compression:
+    enabled: true
+    mime-types: text/html,text/xml,text/plain,text/css,application/javascript,application/json,image/svg+xml
+    min-response-size: 1024
+
+management:
+  endpoints:
+    web:
+      base-path: /management
+      exposure:
+        include: health, info
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+  health:
+    mail:
+      enabled: false
+
+application:
+  client-app-name: miabefinanceApp
+  security:
+    content-security-policy: "default-src 'self'; frame-src 'self' data:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdn.fedapay.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; connect-src 'self'"
+    jwt:
+      # Ancien nom de variable conservé pour la compatibilité avec Render
+      base64-secret: ${JWT_BASE64_SECRET:${JHIPSTER_SECURITY_AUTHENTICATION_JWT_BASE64_SECRET:}}
+      token-validity-in-seconds: 86400
+      token-validity-in-seconds-for-remember-me: 2592000
+  mail:
+    from: ${MAIL_FROM:miabefinance@localhost}
+    base-url: ${APP_BASE_URL:http://localhost:8080}
+  fedapay:
+    public-key: ${FEDAPAY_PUBLIC_KEY:}
+    private-key: ${FEDAPAY_PRIVATE_KEY:}
+    environment: ${FEDAPAY_ENVIRONMENT:sandbox}
+    callback-url: ${FEDAPAY_CALLBACK_URL:http://localhost:8080/api/paiements/webhook}
+    return-url: ${FEDAPAY_RETURN_URL:http://localhost:9000/#/dashboard-client}
+
+logging:
+  level:
+    ROOT: INFO
+    com.memoire.miabefinance: INFO
+
+---
+# Développement : frontend servi par Vite sur le port 9000
+spring:
+  config:
+    activate:
+      on-profile: dev
+  jackson:
+    serialization:
+      indent-output: true
+application:
+  cors:
+    allowed-origins: http://localhost:9000,http://127.0.0.1:9000
+    allowed-methods: '*'
+    allowed-headers: '*'
+    exposed-headers: Authorization,Link,X-Total-Count,X-miabefinanceApp-alert,X-miabefinanceApp-error,X-miabefinanceApp-params
+    allow-credentials: true
+    max-age: 1800
+logging:
+  level:
+    com.memoire.miabefinance: DEBUG
+
+---
+# Production (Render) : le frontend compilé est servi par Spring Boot
+spring:
+  config:
+    activate:
+      on-profile: prod
+  thymeleaf:
+    cache: true

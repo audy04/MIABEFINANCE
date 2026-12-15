@@ -1,0 +1,16 @@
+// Bootstrap 4 avec le thème Flatly (Bootswatch)
+@import 'bootswatch/dist/flatly/variables';
+@import 'bootstrap/scss/bootstrap';
+@import 'bootswatch/dist/flatly/bootswatch';
+
+/* Lien actif dans la barre de navigation */
+nav li.router-link-active .navbar-dropdown-menu {
+  color: $navbar-dark-active-color;
+}
+
+/* Pagination « pills » (ancien style bootstrap-vue) */
+.b-pagination-pills .page-item .page-link {
+  border-radius: 50rem !important;
+  margin-left: 0.25rem;
+  line-height: 1;
+}

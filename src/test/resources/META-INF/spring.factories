@@ -1,4 +1,0 @@
-org.springframework.test.context.ContextCustomizerFactory = \
-    com.memoire.miabefinance.config.\
-    SqlTestContainersSpringContextCustomizerFactory,com.memoire.miabefinance.\
-    config.TestContainersSpringContextCustomizerFactory

@@ -1,8 +1,5 @@
 #!/bin/sh
 
-echo "=== Database Configuration Debug ==="
-echo "DATABASE_URL: $DATABASE_URL"
-echo "SPRING_DATASOURCE_USERNAME: $SPRING_DATASOURCE_USERNAME"
 
 # Convert postgres:// or postgresql:// to jdbc:postgresql:// and add SSL
 if [ -n "$DATABASE_URL" ]; then
@@ -59,13 +56,10 @@ if [ -n "$DATABASE_URL" ]; then
       ;;
   esac
 
-  echo "SPRING_DATASOURCE_URL: $SPRING_DATASOURCE_URL"
 else
   echo "ERROR: DATABASE_URL is not set!"
 fi
 
-echo "=== End Database Configuration ==="
-echo ""
 
 # Execute the main command
 exec "$@"

@@ -1,0 +1,569 @@
+{
+  "activate": {
+    "title": "Activation",
+    "messages": {
+      "success": "<strong>Votre compte utilisateur a été activé.</strong> Merci de vous ",
+      "error": "<strong>Votre compte utilisateur n'a pas pu être activé.</strong> Utilisez le formulaire d'enregistrement pour en créer un nouveau."
+    }
+  },
+  "miabefinanceApp": {
+    "agence": {
+      "home": {
+        "title": "Agences",
+        "refreshListLabel": "Actualiser la liste",
+        "createLabel": "Créer Une nouvelle Agence",
+        "createOrEditLabel": "Gérer une Agence",
+        "search": "Rechercher une Agence",
+        "notFound": "Aucune Agence trouvé"
+      },
+      "created": "Une nouvelle Agence a été créé ",
+      "updated": "L'Agence { nom }  a été mis à jour",
+      "deleted": "L'Agence  { nom }  a été supprimé",
+      "delete": {
+        "question": "Êtes-vous certain de vouloir supprimer le Agence { id } ?"
+      },
+      "detail": {
+        "title": "Agence"
+      },
+      "nom": "Nom",
+      "localisation": "Localisation",
+      "codeAgence": "Code Agence",
+      "contact": "Contact",
+      "ville": "Ville",
+      "agents": "Agents",
+      "gerant": "Gerant",
+      "tontines": "Tontines"
+    },
+    "agent": {
+      "home": {
+        "title": "Agents",
+        "refreshListLabel": "Actualiser la liste",
+        "createLabel": "Créer un nouvel Agent",
+        "createOrEditLabel": "Créer ou éditer un Agent",
+        "search": "Recherche pour Agent",
+        "notFound": "Aucun Agent trouvé"
+      },
+      "created": "Un nouveau Agent a été créé avec l'identifiant { param }",
+      "updated": "L'Agent a été mis à jour",
+      "deleted": "L'Agent a été supprimé",
+      "delete": {
+        "question": "Êtes-vous certain de vouloir supprimer le Agent { id } ?"
+      },
+      "detail": {
+        "title": "Agent"
+      },
+      "id": "ID",
+      "nom": "Nom",
+      "prenoms": "Prenoms",
+      "telephone": "Telephone",
+      "email": "Email",
+      "adresse": "Adresse",
+      "situationMatrimoniale": "Situation Matrimoniale",
+      "lieuNaissance": "Lieu Naissance",
+      "dateNaissance": "Date Naissance",
+      "user": "Nom d'utilisateur",
+      "agence": "Agence",
+      "prets": "Prets",
+      "clients": "Clients"
+    },
+    "client": {
+      "home": {
+        "title": "Clients",
+        "refreshListLabel": "Actualiser la liste",
+        "createLabel": "Créer un nouveau Client",
+        "createOrEditLabel": "Créer ou éditer un Client",
+        "search": "Recherche pour Client",
+        "notFound": "Aucun Client trouvé"
+      },
+      "created": "Un nouveau Client a été créé avec l'identifiant { param }",
+      "updated": "Le Client a été mis à jour",
+      "deleted": "Le Client a été supprimé",
+      "delete": {
+        "question": "Êtes-vous certain de vouloir supprimer le Client { id } ?"
+      },
+      "detail": {
+        "title": "Client"
+      },
+      "id": "ID",
+      "nom": "Nom",
+      "prenoms": "Prenoms",
+      "telephone": "Telephone",
+      "email": "Email",
+      "solde": "Solde",
+      "adresse": "Adresse",
+      "user": "Nom d'utilisateur",
+      "tontines": "Tontines",
+      "prets": "Prets",
+      "transactions": "Transactions",
+      "agent": "Agent"
+    },
+    "Frequence": {
+      "null": "",
+      "HEBDOMADAIRE": "Hebdomadaire",
+      "MENSUEL": "Mensuel",
+      "TRIMESTRIEL": "Trimestriel",
+      "SEMESTRIEL": "Semestriel",
+      "ANNUEL": "Annuel"
+    },
+    "gerant": {
+      "home": {
+        "title": "Gerants",
+        "refreshListLabel": "Actualiser la liste",
+        "createLabel": "Créer un nouveau Gerant",
+        "createOrEditLabel": "Créer ou éditer un Gerant",
+        "search": "Recherche pour Gerant",
+        "notFound": "Aucun Gerant trouvé"
+      },
+      "created": "Un nouveau Gerant a été créé avec l'identifiant { param }",
+      "updated": "Le Gerant avec l'identifiant { param } a été mis à jour",
+      "deleted": "Le Gerant avec l'identifiant { param } a été supprimé",
+      "delete": {
+        "question": "Êtes-vous certain de vouloir supprimer le Gerant { id } ?"
+      },
+      "detail": {
+        "title": "Gerant"
+      },
+      "id": "ID",
+      "nom": "Nom",
+      "prenoms": "Prenoms",
+      "email": "Email",
+      "telephone": "Telephone",
+      "user": "nom d'utilisateur",
+      "agence": "Agence"
+    },
+    "ModePaiement": {
+      "null": "",
+      "FLOOZ": "FLOOZ",
+      "TMONEY": "TMONEY",
+      "VIREMENT_BANCAIRE": "VIREMENT_BANCAIRE"
+    },
+    "pret": {
+      "home": {
+        "title": "Prets",
+        "refreshListLabel": "Actualiser la liste",
+        "createLabel": " nouveau Pret",
+        "createOrEditLabel": "Créer ou éditer un Pret",
+        "search": "Recherche pour Pret",
+        "notFound": "Aucun Pret trouvé"
+      },
+      "created": "Un nouveau Pret a été créé avec l'identifiant { param }",
+      "updated": "Le Pret avec l'identifiant { param } a été mis à jour",
+      "deleted": "Le Pret avec l'identifiant { param } a été supprimé",
+      "delete": {
+        "question": "Êtes-vous certain de vouloir supprimer le Pret { id } ?"
+      },
+      "detail": {
+        "title": "Pret"
+      },
+      "id": "ID",
+      "montant": "Montant",
+      "datedemande": "Datedemande",
+      "dateApproval": "Date Approval",
+      "tauxInteret": "Taux Interet",
+      "duree": "Duree",
+      "raison": "Raison",
+      "garanties": "Garanties",
+      "statut": "Statut",
+      "reference": "Reference",
+      "client": "Client",
+      "agent": "Agent",
+      "transactions": "Transactions"
+    },
+    "SituationMatrimoniale": {
+      "null": "",
+      "CELIBATAIRE": "CELIBATAIRE",
+      "MARIE": "MARIE"
+    },
+    "Statut": {
+      "null": "",
+      "ACTIVE": "ACTIVE",
+      "TERMINE": "TERMINE",
+      "EN_ATTENTE": "EN_ATTENTE",
+      "SUSPENDUE": "SUSPENDUE"
+    },
+    "StatutPret": {
+      "null": "",
+      "EN_ATTENTE": "EN_ATTENTE",
+      "APPROUVE": "APPROUVE",
+      "REJETE": "REJETE",
+      "REMBOURSE": "REMBOURSE"
+    },
+    "StatutTontine": {
+      "null": "",
+      "ACTIVE": "Active",
+      "TERMINE": "Terminée",
+      "TERMINEE": "Terminée",
+      "EN_ATTENTE": "En attente",
+      "SUSPENDUE": "Suspendue"
+    },
+    "StatutTransaction": {
+      "null": "",
+      "VALIDEE": "VALIDEE",
+      "ANNULEE": "ANNULEE",
+      "EN_ATTENTE": "EN_ATTENTE"
+    },
+    "tontine": {
+      "home": {
+        "title": "Tontines",
+        "refreshListLabel": "Actualiser la liste",
+        "createLabel": "Créer une nouvelle Tontine",
+        "createOrEditLabel": "Créer ou éditer une Tontine",
+        "search": "Recherche pour Tontine",
+        "notFound": "Aucune Tontine trouvé"
+      },
+      "created": "Un nouvelle Tontine a été créé ",
+      "updated": "Le Tontine a été mis à jour",
+      "deleted": "Le Tontine  a été supprimé",
+      "delete": {
+        "question": "Êtes-vous certain de vouloir supprimer la Tontine { id } ?"
+      },
+      "detail": {
+        "title": "Tontine"
+      },
+      "id": "ID",
+      "codeTontine": "Code Tontine",
+      "nom": "Nom",
+      "description": "Description",
+      "montantCotisation": "Montant Cotisation",
+      "frequence": "Frequence",
+      "dateDebut": "Date Debut",
+      "dateFin": "Date Fin",
+      "statut": "Statut",
+      "agence": "Agence",
+      "clients": "Clients",
+      "transactions": "Transactions"
+    },
+    "transaction": {
+      "home": {
+        "title": "Transactions",
+        "refreshListLabel": "Actualiser la liste",
+        "createLabel": "Créer une nouvelle Transaction",
+        "createOrEditLabel": "Créer ou éditer une Transaction",
+        "search": "Recherche pour Transaction",
+        "notFound": "Aucune Transaction trouvé"
+      },
+      "created": "Un nouveau Transaction a été créé avec l'identifiant { param }",
+      "updated": "Le Transaction avec l'identifiant { param } a été mis à jour",
+      "deleted": "Le Transaction avec l'identifiant { param } a été supprimé",
+      "delete": {
+        "question": "Êtes-vous certain de vouloir supprimer le Transaction { id } ?"
+      },
+      "detail": {
+        "title": "Transaction"
+      },
+      "id": "ID",
+      "montant": "Montant",
+      "typeTransaction": "Type Transaction",
+      "modePaiement": "Mode Paiement",
+      "client": "Client",
+      "tontine": "Tontine",
+      "pret": "Pret"
+    },
+    "TransactionType": {
+      "null": "",
+      "DEPOT": "DEPOT",
+      "RETRAIT": "RETRAIT",
+      "COTISATION": "COTISATION",
+      "VIREMENT": "VIREMENT",
+      "REMBOURSEMENT": "REMBOURSEMENT"
+    }
+  },
+  "error": {
+    "title": "Page d'erreur !",
+    "http": {
+      "400": "Mauvaise requête.",
+      "403": "Vous n'avez pas les droits pour accéder à cette page.",
+      "404": "La page n'existe pas.",
+      "405": "Le verbe HTTP que vous avez utilisé n'est pas reconnu par cet URL.",
+      "500": "Erreur interne du serveur."
+    },
+    "concurrencyFailure": "Un autre utilisateur a modifié ces données en même temps que vous. Vos changements n'ont pas été sauvegardés.",
+    "validation": "Erreur de validation côté serveur.",
+    "internalServerError": "Erreur interne du serveur",
+    "server.not.reachable": "Serveur inaccessible",
+    "url.not.found": "Non trouvé",
+    "NotNull": "Le champ { fieldName } ne peut pas être vide !",
+    "Size": "Le champ { fieldName } ne respecte pas les critères minimum et maximum !",
+    "userexists": "Login déjà utilisé !",
+    "emailexists": "Email déjà utilisé !",
+    "idexists": "Une nouvelle entité { entityName } ne peut pas avoir d'identifiant !",
+    "idnull": "Identifiant invalide",
+    "idinvalid": "Invalid Id",
+    "idnotfound": "ID cannot be found",
+    "file": {
+      "could.not.extract": "Impossible d'extraire le fichier",
+      "not.image": "Le fichier doit être une image et non du type \"{ fileType }\""
+    }
+  },
+  "global": {
+    "title": "Miabefinance",
+    "browsehappy": "Vous utilisez un <strong>ancien</strong> navigateur. Veuillez <a href=\"http://browsehappy.com/?locale=fr\">mettre à jour votre navigateur</a> pour une meilleure expérience.",
+    "menu": {
+      "home": "Accueil",
+      "entities": {
+        "main": "Entités",
+        "agence": "Agence",
+        "client": "Client",
+        "agent": "Agent",
+        "gerant": "Gerant",
+        "transaction": "Transaction",
+        "pret": "Pret",
+        "tontine": "Tontine"
+      },
+      "account": {
+        "main": "Compte",
+        "settings": "Profil",
+        "password": "Mot de passe",
+        "sessions": "Sessions",
+        "login": "S'authentifier",
+        "logout": "Déconnexion",
+        "register": "Créer un compte"
+      },
+      "admin": {
+        "main": "Administration",
+        "userManagement": "Gestion des utilisateurs",
+        "tracker": "Suivi des utilisateurs",
+        "metrics": "Métriques",
+        "health": "Diagnostics",
+        "configuration": "Configuration",
+        "logs": "Logs",
+        "apidocs": "API",
+        "database": "Base de données"
+      },
+      "language": "Langue"
+    },
+    "form": {
+      "username.label": "Nom d'utilisateur",
+      "username.placeholder": "Votre nom d'utilisateur",
+      "currentpassword.label": "Mot de passe actuel",
+      "currentpassword.placeholder": "Mot de passe actuel",
+      "newpassword.label": "Nouveau mot de passe",
+      "newpassword.placeholder": "Nouveau mot de passe",
+      "confirmpassword.label": "Confirmation du nouveau mot de passe",
+      "confirmpassword.placeholder": "Confirmation du nouveau mot de passe",
+      "email.label": "Email",
+      "email.placeholder": "Votre email"
+    },
+    "messages": {
+      "info": {
+        "authenticated": {
+          "prefix": "désirez-vous vous ",
+          "link": "connectez",
+          "suffix": " ?"
+        },
+        "register": {
+          "noaccount": "Vous n'avez pas encore de compte ?",
+          "link": "Créer un compte"
+        }
+      },
+      "error": {
+        "dontmatch": "Le nouveau mot de passe et sa confirmation ne sont pas égaux !"
+      },
+      "validate": {
+        "newpassword": {
+          "required": "Votre mot de passe est requis.",
+          "minlength": "Votre mot de passe doit comporter au moins 4 caractères.",
+          "maxlength": "Votre mot de passe ne doit pas comporter plus de 50 caractères.",
+          "strength": "Robustesse du mot de passe :"
+        },
+        "confirmpassword": {
+          "required": "Votre confirmation du mot de passe est requise.",
+          "minlength": "Votre confirmation du mot de passe doit comporter au moins 4 caractères.",
+          "maxlength": "Votre confirmation du mot de passe ne doit pas comporter plus de 50 caractères."
+        },
+        "email": {
+          "required": "Votre email est requis.",
+          "minlength": "Votre email doit comporter au moins 5 caractères.",
+          "maxlength": "Votre email ne doit pas comporter plus de 50 caractères.",
+          "invalid": "Votre email n'est pas valide."
+        }
+      }
+    },
+    "field": {
+      "id": "ID"
+    },
+    "ribbon": {
+      "dev": "Développement"
+    },
+    "item-count": "Affichage { first } - { second } de { total } items."
+  },
+  "entity": {
+    "action": {
+      "addblob": "Ajouter blob",
+      "addimage": "Ajouter image",
+      "back": "Retour",
+      "cancel": "Annuler",
+      "edit": "Editer",
+      "delete": "Supprimer",
+      "open": "Ouvrir",
+      "save": "Sauvegarder",
+      "view": "Voir",
+      "show": "Show { otherEntity }"
+    },
+    "detail": {
+      "field": "Champs",
+      "value": "Valeur"
+    },
+    "delete": {
+      "title": "Confirmation de suppression"
+    },
+    "validation": {
+      "required": "Ce champ est obligatoire.",
+      "minlength": "Ce champ doit faire au minimum { min } caractères.",
+      "maxlength": "Ce champ doit faire moins de { max } caractères.",
+      "min": "Ce champ doit être supérieur à { min }.",
+      "max": "Ce champ doit être inférieur à { max }.",
+      "minbytes": "Ce champ doit être supérieur à { min } bytes.",
+      "maxbytes": "Ce champ doit être inférieur à { max } bytes.",
+      "pattern": "Ce champ doit suivre l'expression régulière { pattern }.",
+      "number": "Ce champ doit être un nombre.",
+      "datetimelocal": "Ce champ doit être une date et une heure.",
+      "patternLogin": "Ce champ ne peut contenir que des lettres, des chiffres ou des adresses e-mail."
+    },
+    "filters": {
+      "set": "Following filters are set",
+      "clear": "Clear filter",
+      "clearAll": "Clear all filters"
+    }
+  },
+  "footer": "Ceci est votre pied de page",
+  "home": {
+    "title": "Bienvenue  \"{ username }\"!",
+    "subtitle": "Ceci est votre page d'accueil",
+    "logged": {
+      "message": "Vous êtes connecté en tant que \"{ username }\"."
+    }
+  },
+  "login": {
+    "title": "Authentification",
+    "form": {
+      "password": "Mot de passe",
+      "password.placeholder": "Votre mot de passe",
+      "rememberme": "Garder la session ouverte",
+      "button": "Connexion"
+    },
+    "messages": {
+      "error": {
+        "authentication": "<strong>Erreur d'authentification !</strong> Veuillez vérifier vos identifiants de connexion."
+      }
+    },
+    "password": {
+      "forgot": "Avez-vous oublié votre mot de passe ?"
+    }
+  },
+  "password": {
+    "title": "Changer le mot de passe pour [<strong>{ username }</strong>]",
+    "form": {
+      "button": "Sauvegarder"
+    },
+    "messages": {
+      "error": "<strong>Une erreur est survenue !</strong> Le mot de passe n'a pas pu être modifié.",
+      "success": "<strong>Le mot de passe a été modifié !</strong>"
+    }
+  },
+  "register": {
+    "title": "Création de compte utilisateur",
+    "form": {
+      "button": "Enregistrement"
+    },
+    "messages": {
+      "validate": {
+        "login": {
+          "required": "Votre nom d'utilisateur est obligatoire.",
+          "minlength": "Votre nom d'utilisateur doit contenir plus d'un caractère.",
+          "maxlength": "Votre nom d'utilisateur ne peut pas contenir plus de 50 caractères.",
+          "pattern": "Votre nom d'utilisateur est invalide."
+        }
+      },
+      "success": "<strong>Compte enregistré !</strong> Merci de vérifier votre email de confirmation.",
+      "error": {
+        "fail": "<strong>Compte non créé !</strong> Merci d'essayer à nouveau plus tard.",
+        "userexists": "<strong>Ce compte utilisateur existe déjà !</strong> Veuillez en choisir un autre.",
+        "emailexists": "<strong>Cet email est déjà utilisé !</strong> Veuillez en choisir un autre."
+      }
+    }
+  },
+  "reset": {
+    "request": {
+      "title": "Réinitialiser son mot de passe",
+      "form": {
+        "button": "Réinitialiser le mot de passe"
+      },
+      "messages": {
+        "info": "Veuillez renseigner l'adresse email utilisée pour vous enregistrer",
+        "success": "Veuillez vérifier vos nouveaux emails et suivre les instructions pour réinitialiser votre mot de passe."
+      }
+    },
+    "finish": {
+      "title": "Réinitialisation du mot de passe",
+      "form": {
+        "button": "Réinitialiser le mot de passe"
+      },
+      "messages": {
+        "info": "Choisir un nouveau mot de passe",
+        "success": "<strong>Votre mot de passe a été réinitialisé.</strong> Merci de ",
+        "keymissing": "La clef de réinitialisation est manquante",
+        "error": "Votre mot de passe n'a pas pu être réinitialisé. La demande de réinitialisation n'est valable que 24 heures."
+      }
+    }
+  },
+  "settings": {
+    "title": "Profil de l'utilisateur [<strong>{ username }</strong>]",
+    "form": {
+      "firstname": "Prénom",
+      "firstname.placeholder": "Votre prénom",
+      "lastname": "Nom",
+      "lastname.placeholder": "Votre nom",
+      "language": "Langue",
+      "button": "Sauvegarder"
+    },
+    "messages": {
+      "error": {
+        "fail": "<strong>Une erreur est survenue !</strong> Votre profil n'a pas été sauvegardé.",
+        "emailexists": "<strong>Cet email est déjà utilisé !</strong> Veuillez en choisir un autre."
+      },
+      "success": "<strong>Votre profil a été sauvegardé !</strong>",
+      "validate": {
+        "firstname": {
+          "required": "Votre prénom est requis.",
+          "minlength": "Votre prénom doit comporter au moins un caractère.",
+          "maxlength": "Votre prénom ne doit pas comporter plus de 50 caractères."
+        },
+        "lastname": {
+          "required": "Votre nom est requis.",
+          "minlength": "Votre nom doit comporter au moins un caractère.",
+          "maxlength": "Votre nom ne doit pas comporter plus de 50 caractères."
+        }
+      }
+    }
+  },
+  "userManagement": {
+    "home": {
+      "title": "Utilisateurs",
+      "refreshListLabel": "Actualiser la liste",
+      "createLabel": "Créer un nouvel utilisateur",
+      "createOrEditLabel": "Créer ou éditer un utilisateur"
+    },
+    "created": "L'utilisateur { param } a été créé.",
+    "updated": "L'utilisateur { param } a été mis à jour.",
+    "deleted": "L'utilisateur { param } a été supprimé.",
+    "delete": {
+      "question": "Êtes-vous certain de vouloir supprimer l'utilisateur { login } ?"
+    },
+    "detail": {
+      "title": "Utilisateur"
+    },
+    "login": "Login",
+    "firstName": "Prénom",
+    "lastName": "Nom",
+    "email": "Email",
+    "activated": "Activé",
+    "deactivated": "Désactivé",
+    "profiles": "Droits",
+    "langKey": "Langue",
+    "createdBy": "Créé par",
+    "createdDate": "Créé le",
+    "lastModifiedBy": "Modifié par",
+    "lastModifiedDate": "Modifié le"
+  }
+}

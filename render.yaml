@@ -19,14 +19,34 @@ services:
           property: password
       - key: SPRING_PROFILES_ACTIVE
         value: prod
-      - key: JHIPSTER_SECURITY_AUTHENTICATION_JWT_BASE64_SECRET
+      - key: JWT_BASE64_SECRET
         generateValue: true
       - key: JAVA_TOOL_OPTIONS
         value: -Xmx512m -Xms256m
-      - key: SPRING_AUTOCONFIGURE_EXCLUDE
-        value: org.springframework.boot.autoconfigure.data.elasticsearch.ElasticsearchDataAutoConfiguration,org.springframework.boot.autoconfigure.elasticsearch.ElasticsearchRestClientAutoConfiguration
+      - key: APP_BASE_URL
+        value: https://miabefinance.onrender.com
+      # Paiements FedaPay : clés à saisir dans le tableau de bord Render
       - key: FEDAPAY_ENVIRONMENT
         value: live
+      - key: FEDAPAY_PUBLIC_KEY
+        sync: false
+      - key: FEDAPAY_PRIVATE_KEY
+        sync: false
+      - key: FEDAPAY_CALLBACK_URL
+        value: https://miabefinance.onrender.com/api/paiements/webhook
+      - key: FEDAPAY_RETURN_URL
+        value: https://miabefinance.onrender.com/dashboard-client
+      # E-mails (SMTP) : à saisir dans le tableau de bord Render
+      - key: MAIL_HOST
+        sync: false
+      - key: MAIL_PORT
+        sync: false
+      - key: MAIL_USERNAME
+        sync: false
+      - key: MAIL_PASSWORD
+        sync: false
+      - key: MAIL_FROM
+        sync: false
 
 databases:
   - name: miabefinance-db

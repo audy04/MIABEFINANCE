@@ -1,3 +1,0 @@
-id;montant;statut;reference_externe;transaction_id_fedapay;moyen_paiement;numero_telephone;date_creation;date_paiement;message_erreur;description;client_id
-1;10000.00;APPROUVE;PAY-001;TXN-FP-001;T-MONEY;90123456;2025-11-26T10:00:00Z;2025-11-26T10:05:00Z;;Dépôt mensuel tontine;1
-2;5000.00;EN_ATTENTE;PAY-002;TXN-FP-002;FLOOZ;90234567;2025-11-26T11:00:00Z;;;Dépôt mensuel tontine;1

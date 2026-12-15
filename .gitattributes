@@ -148,3 +148,7 @@ Procfile        text
 *.otf           binary
 *.woff          binary
 *.woff2         binary
+
+# Scripts exécutés sous Linux (Docker)
+*.sh  text eol=lf
+mvnw  text eol=lf

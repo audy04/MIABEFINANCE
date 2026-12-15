@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:miabefinance;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  mail:
+    host: localhost
+application:
+  security:
+    jwt:
+      base64-secret: dGVzdC1zZWNyZXQtcG91ci1sZXMtdGVzdHMtbWlhYmVmaW5hbmNlLXF1aS1lc3QtYXNzZXotbG9uZy1wb3VyLWhzMjU2
+logging:
+  level:
+    ROOT: WARN
