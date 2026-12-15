@@ -109,7 +109,7 @@ application:
     private-key: ${FEDAPAY_PRIVATE_KEY:}
     environment: ${FEDAPAY_ENVIRONMENT:sandbox}
     callback-url: ${FEDAPAY_CALLBACK_URL:http://localhost:8080/api/paiements/webhook}
-    return-url: ${FEDAPAY_RETURN_URL:http://localhost:9000/#/dashboard-client}
+    return-url: ${FEDAPAY_RETURN_URL:http://localhost:9000/dashboard-client}
 
 logging:
   level:
